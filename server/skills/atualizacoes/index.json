@@ -31,5 +31,38 @@
     "academicYear": 2026,
     "ttlDays": 14,
     "updatedAt": "2026-12-08T15:06:08.934Z"
+  },
+  {
+    "key": "9-ano-ef::historia",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "História",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/9-ano-ef/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T19:06:31.310Z"
+  },
+  {
+    "key": "8-ano-ef::matematica",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Matemática",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/8-ano-ef/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T19:07:33.049Z"
+  },
+  {
+    "key": "9-ano-ef::matematica",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Matemática",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/9-ano-ef/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T19:07:34.233Z"
   }
 ]

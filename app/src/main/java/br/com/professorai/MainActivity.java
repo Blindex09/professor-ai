@@ -4353,7 +4353,7 @@ public class MainActivity extends Activity {
         final String styleKey = overrideStyleKey != null && !overrideStyleKey.isEmpty()
             ? overrideStyleKey
             : UiAccessibilityHelper.explanationStyleKeyAt(explanationStyleIndex);
-        final String lengthKey = (liveVoiceMode && "duvida".equals(mode))
+        final String lengthKey = liveVoiceMode
             ? "ao-vivo"
             : UiAccessibilityHelper.responseLengthKeyAt(responseLengthIndex);
         final String targetServer = serverUrl;

@@ -1704,12 +1704,19 @@ async function askGeminiCli(cliEntry, requestContext) {
         };
     }
 
-    const result = await runGeminiCli(
-        cliEntry,
-        composed.content,
-        buildStudentStdin(requestContext),
-        FIXED_CLI_PROMPT
-    );
+    askInFlight++;
+    let result;
+    try {
+        result = await runGeminiCli(
+            cliEntry,
+            composed.content,
+            buildStudentStdin(requestContext),
+            FIXED_CLI_PROMPT
+        );
+    } finally {
+        askInFlight--;
+        lastAskEndedAt = Date.now();
+    }
     const teacher = teachers.getTeacherForSubject(requestContext.subject);
     const fallbackPhase = requestContext.lessonStage
         || requestContext.trailStage
@@ -1921,7 +1928,14 @@ function runPythonMediaGenerator(scriptPath, specPath, outputPath, label, timeou
     });
 }
 
+let askInFlight = 0;
+let lastAskEndedAt = 0;
+
 async function generateVideoScenesWithAiIfReady({ grade, gradeData, subject, subjectData, lessonTopic, teacher }) {
+    // Nao disputa a CPU/motor com a conversa: durante e logo apos uma pergunta usa as cenas padrao.
+    if (askInFlight > 0 || Date.now() - lastAskEndedAt < 45000) {
+        return null;
+    }
     const cliEntry = resolveGeminiEntry();
     const auth = getGeminiAuthStatus();
     if (!cliEntry || !auth.authenticated) {
