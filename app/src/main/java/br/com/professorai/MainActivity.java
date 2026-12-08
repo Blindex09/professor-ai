@@ -2891,8 +2891,13 @@ public class MainActivity extends Activity {
                     setVisualStatus("Estou esperando você terminar de falar...");
                     resumeLiveClassroomListening();
                     mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-                    mainHandler.postDelayed(silentHoldTimeoutRunnable,
-                        UiAccessibilityHelper.voiceHoldMsAt(voicePatienceIndex));
+                    // Frase que parece completa (so falta pontuacao): espera pouco; fragmento solto: espera o tempo todo.
+                    boolean looksComplete = combined.trim().split("\\s+").length >= 4
+                        && !GenerousVoiceSession.endsUnfinished(combined);
+                    long holdMs = looksComplete
+                        ? Math.min(2500L, UiAccessibilityHelper.voiceHoldMsAt(voicePatienceIndex))
+                        : UiAccessibilityHelper.voiceHoldMsAt(voicePatienceIndex);
+                    mainHandler.postDelayed(silentHoldTimeoutRunnable, holdMs);
                     return;
                 }
                 heldLiveCount = 0;

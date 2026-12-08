@@ -2281,7 +2281,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && urlPath.startsWith('/api/')) {
         const reqStart = Date.now();
         res.on('finish', () => {
-            console.log(`[timing] ${urlPath} ${Date.now() - reqStart}ms status=${res.statusCode}`);
+            console.log(`[timing] ${new Date().toLocaleTimeString('pt-BR')} ${urlPath} ${Date.now() - reqStart}ms status=${res.statusCode}`);
         });
     }
 
@@ -2336,6 +2336,7 @@ const server = http.createServer(async (req, res) => {
 
         try {
             const stt = await transcribeAudioBuffer(wavBuffer);
+            console.log(`[stt] audio=${wavBuffer.length}B texto="${String((stt && (stt.text || stt.transcript)) || '').slice(0, 160)}"`);
             sendJson(res, 200, stt);
         } catch (err) {
             sendJson(res, err.status || 503, {
