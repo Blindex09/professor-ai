@@ -68,7 +68,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
@@ -109,6 +111,8 @@ public class MainActivity extends Activity {
 
     private final ExecutorService networkExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService mediaExecutor = Executors.newSingleThreadExecutor();
+    // Sintetiza as frases da resposta em paralelo (a voz comeca pela 1a enquanto as outras ficam prontas).
+    private final ExecutorService ttsPrefetchExecutor = Executors.newFixedThreadPool(3);
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final GenerousVoiceSession voiceSession = new GenerousVoiceSession();
     private final List<TutorClient.Turn> history = new ArrayList<>();
@@ -766,6 +770,7 @@ public class MainActivity extends Activity {
         mediaExecutor.shutdownNow();
         stopAndReleaseVideo();
         if (voice != null) voice.shutdown();
+        ttsPrefetchExecutor.shutdownNow();
         super.onDestroy();
     }
 
@@ -3141,6 +3146,56 @@ public class MainActivity extends Activity {
 
     private void playTeacherSpeech(String textToSpeak, String subjectName,
             Runnable onComplete, Runnable onFallbackToLocalTts) {
+        playTeacherSpeech(textToSpeak, subjectName, onComplete, onFallbackToLocalTts, null, 280L);
+    }
+
+    /** Fala a resposta frase a frase: a primeira toca assim que fica pronta, as demais ja vem sendo geradas. */
+    private void playTeacherSpeechChunked(String fullText, String subjectName,
+            Runnable onComplete, Runnable onFallbackToLocalTts) {
+        final List<String> chunks = SpeechChunker.split(fullText);
+        if (!useHumanServerVoice || chunks.size() <= 1) {
+            playTeacherSpeech(fullText, subjectName, onComplete, onFallbackToLocalTts);
+            return;
+        }
+        final String targetServer = serverUrl;
+        final String cleanSubject = subjectName == null ? "" : subjectName.trim();
+        final TeacherFaculty.TeacherProfile teacher = !cleanSubject.isEmpty()
+            ? TeacherFaculty.forSubject(cleanSubject)
+            : TeacherFaculty.FALLBACK;
+        final float rate = TeacherFaculty.effectiveRate(
+            UiAccessibilityHelper.speechRateAt(speechRateIndex), teacher, distinctTeacherVoices);
+        final List<Future<byte[]>> futures = new ArrayList<>();
+        for (final String chunk : chunks) {
+            futures.add(ttsPrefetchExecutor.submit((Callable<byte[]>) () ->
+                TutorClient.synthesizeSpeech(targetServer, chunk, cleanSubject, rate)));
+        }
+        playTeacherChunk(chunks, futures, 0, cleanSubject, onComplete, onFallbackToLocalTts);
+    }
+
+    private void playTeacherChunk(final List<String> chunks, final List<Future<byte[]>> futures,
+            final int index, final String subjectName, final Runnable onComplete,
+            final Runnable onFallbackToLocalTts) {
+        final boolean last = index >= chunks.size() - 1;
+        Runnable next = last
+            ? onComplete
+            : () -> playTeacherChunk(chunks, futures, index + 1, subjectName, onComplete, onFallbackToLocalTts);
+        Runnable fallback = () -> {
+            // Falhou no meio: o restante da resposta sai pela voz local do aparelho.
+            if (onFallbackToLocalTts == null) return;
+            if (index == 0) {
+                onFallbackToLocalTts.run();
+            } else {
+                StringBuilder rest = new StringBuilder();
+                for (int i = index; i < chunks.size(); i++) rest.append(chunks.get(i)).append(' ');
+                speakLiveAnswerLocalTts(rest.toString().trim(), false);
+            }
+        };
+        playTeacherSpeech(chunks.get(index), subjectName, next, fallback, futures.get(index), last ? 280L : 40L);
+    }
+
+    private void playTeacherSpeech(String textToSpeak, String subjectName,
+            Runnable onComplete, Runnable onFallbackToLocalTts,
+            final Future<byte[]> prefetchedAudio, final long gapAfterMs) {
         if (destroyed || isStudentListeningNow()) {
             return;
         }
@@ -3163,7 +3218,16 @@ public class MainActivity extends Activity {
         final float effectiveRate = TeacherFaculty.effectiveRate(baseRate, teacher, distinctTeacherVoices);
 
         mediaExecutor.execute(() -> {
-            byte[] audioBytes = TutorClient.synthesizeSpeech(targetServer, textToSpeak, cleanSubject, effectiveRate);
+            byte[] audioBytes = null;
+            if (prefetchedAudio != null) {
+                try {
+                    audioBytes = prefetchedAudio.get();
+                } catch (Exception ignored) {
+                    audioBytes = null;
+                }
+            } else {
+                audioBytes = TutorClient.synthesizeSpeech(targetServer, textToSpeak, cleanSubject, effectiveRate);
+            }
             File tempFile = null;
             if (audioBytes != null && audioBytes.length > 256) {
                 boolean isWav = audioBytes.length >= 4
@@ -3222,7 +3286,7 @@ public class MainActivity extends Activity {
                             if (!destroyed && !isStudentListeningNow() && onComplete != null) {
                                 onComplete.run();
                             }
-                        }, 280L);
+                        }, gapAfterMs);
                     });
                     player.setOnErrorListener((mp, what, extra) -> {
                         if (speechReqId != activeSpeechRequestId) return true;
@@ -3264,7 +3328,7 @@ public class MainActivity extends Activity {
             : "Professor falando ao vivo... Pode falar a qualquer momento para interromper.");
         updateVoiceListeningUi();
 
-        playTeacherSpeech(
+        playTeacherSpeechChunked(
             textToSpeak,
             subjName,
             () -> {

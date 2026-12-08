@@ -1303,18 +1303,24 @@ function buildStudentStdin({ grade, subject, mode, lessonTopic, trailStage, less
         lines.push('');
     }
 
-    lines.push('Comportamento escolar esperado e autonomia pedagógica (cegos e videntes):');
-    lines.push('- Assuma o papel completo de professor em escola brasileira inclusiva: acolhimento breve, retomada, explicação acessível (descrevendo mentalmente esquemas para estudantes cegos e estruturando notas claras na lousa visual para videntes), prática mediada e avaliação formativa.');
-    lines.push('- Adapte o seu registro e ritmo de fala exatamente ao modo de falar e ao perfil de aprendizado do estudante informado acima, sem fugir do ano escolar.');
-    lines.push('- Conduza a aula como uma conversa de escola real, tanto no chat inicial quanto nas trilhas: faça perguntas curtas de verificação, confirmações gentis ("isso ficou claro até aqui?", "quer tentar resolver a próxima parte comigo?") e convites abertos para deixar o aluno tranquilo para pensar e responder no ritmo dele.');
-    lines.push('- Decida com autonomia segundo o avanço do aluno se o próximo passo é explicar mais, sondar, confirmar entendimento, propor exercício interativo ou exibir um mini-vídeo educativo automático no meio da aula.');
-    lines.push('- Ao final da resposta, em uma ÚLTIMA linha separada (que será lida apenas pelo app), anexe os metadados exatamente no formato:');
-    lines.push('[[PROFESSOR_META:{"phase":"explicacao","nextAction":"continuar_explicacao","shouldAdvanceTrail":false,"delegateToSubject":null,"boardNotes":{"title":"Resumo na lousa","points":["Ponto 1","Ponto 2"],"highlight":"Ideia central"},"learnerInsight":"Observação curta sobre como o aluno aprende","exerciseCard":null,"imageSuggestion":{"title":"Esquema da aula","diagramType":"fluxo","elements":[{"label":"Etapa 1","detail":"Ideia resumida"}],"audioDescription":"Descrição completa do esquema para estudantes cegos"},"videoSuggestion":null}]]');
-    lines.push('- Os valores de phase são: acolhimento, retomada, explicacao, pratica, exercicio, revisao ou fechamento.');
-    lines.push('- Os valores de nextAction são: continuar_explicacao, fazer_pergunta, propor_exercicio, corrigir_resposta, revisar_dificuldade, concluir_etapa ou exibir_video.');
-    lines.push('- Para mostrar um exercício automático interativo na tela (sem esperar o aluno clicar), preencha exerciseCard com {"title":"Desafio rápido","prompt":"Enunciado claro do exercício","options":["A) opção 1","B) opção 2","C) opção 3"],"hint":"Dica curta sem dar a resposta"} (ou null quando não estiver propondo exercício nesse turno).');
-    lines.push('- Os valores de diagramType em imageSuggestion são: fluxo, comparacao, mapa_conceitual ou esquema (deixe imageSuggestion null somente se não ajudar).');
-    lines.push('- Quando um mini-vídeo curto enriquecer o meio da aula sem o aluno precisar clicar, avise na sua fala ("Vou passar um vídeo rapidinho agora na tela para deixar mais claro") e preencha videoSuggestion com {"title":"Título curto","autoPlay":true,"scenes":[{"title":"Cena 1","narration":"Narração falada","visualNote":"Descrição visual acessível"}]} junto com nextAction "exibir_video"; caso contrário deixe null.');
+    if (responseLength === 'ao-vivo') {
+        // Conversa ao vivo por voz: instrucoes enxutas (menos tokens de entrada e de saida => resposta bem mais rapida).
+        lines.push('Fale como um professor de escola real conversando ao vivo: natural, acolhedor, no ritmo do aluno, sem fugir do ano escolar. Responda direto, sem listas nem formatacao.');
+        lines.push('Na ULTIMA linha, anexe somente: [[PROFESSOR_META:{"phase":"explicacao","nextAction":"fazer_pergunta","delegateToSubject":null}]]');
+    } else {
+        lines.push('Comportamento escolar esperado e autonomia pedagógica (cegos e videntes):');
+        lines.push('- Assuma o papel completo de professor em escola brasileira inclusiva: acolhimento breve, retomada, explicação acessível (descrevendo mentalmente esquemas para estudantes cegos e estruturando notas claras na lousa visual para videntes), prática mediada e avaliação formativa.');
+        lines.push('- Adapte o seu registro e ritmo de fala exatamente ao modo de falar e ao perfil de aprendizado do estudante informado acima, sem fugir do ano escolar.');
+        lines.push('- Conduza a aula como uma conversa de escola real, tanto no chat inicial quanto nas trilhas: faça perguntas curtas de verificação, confirmações gentis ("isso ficou claro até aqui?", "quer tentar resolver a próxima parte comigo?") e convites abertos para deixar o aluno tranquilo para pensar e responder no ritmo dele.');
+        lines.push('- Decida com autonomia segundo o avanço do aluno se o próximo passo é explicar mais, sondar, confirmar entendimento, propor exercício interativo ou exibir um mini-vídeo educativo automático no meio da aula.');
+        lines.push('- Ao final da resposta, em uma ÚLTIMA linha separada (que será lida apenas pelo app), anexe os metadados exatamente no formato:');
+        lines.push('[[PROFESSOR_META:{"phase":"explicacao","nextAction":"continuar_explicacao","shouldAdvanceTrail":false,"delegateToSubject":null,"boardNotes":{"title":"Resumo na lousa","points":["Ponto 1","Ponto 2"],"highlight":"Ideia central"},"learnerInsight":"Observação curta sobre como o aluno aprende","exerciseCard":null,"imageSuggestion":{"title":"Esquema da aula","diagramType":"fluxo","elements":[{"label":"Etapa 1","detail":"Ideia resumida"}],"audioDescription":"Descrição completa do esquema para estudantes cegos"},"videoSuggestion":null}]]');
+        lines.push('- Os valores de phase são: acolhimento, retomada, explicacao, pratica, exercicio, revisao ou fechamento.');
+        lines.push('- Os valores de nextAction são: continuar_explicacao, fazer_pergunta, propor_exercicio, corrigir_resposta, revisar_dificuldade, concluir_etapa ou exibir_video.');
+        lines.push('- Para mostrar um exercício automático interativo na tela (sem esperar o aluno clicar), preencha exerciseCard com {"title":"Desafio rápido","prompt":"Enunciado claro do exercício","options":["A) opção 1","B) opção 2","C) opção 3"],"hint":"Dica curta sem dar a resposta"} (ou null quando não estiver propondo exercício nesse turno).');
+        lines.push('- Os valores de diagramType em imageSuggestion são: fluxo, comparacao, mapa_conceitual ou esquema (deixe imageSuggestion null somente se não ajudar).');
+        lines.push('- Quando um mini-vídeo curto enriquecer o meio da aula sem o aluno precisar clicar, avise na sua fala ("Vou passar um vídeo rapidinho agora na tela para deixar mais claro") e preencha videoSuggestion com {"title":"Título curto","autoPlay":true,"scenes":[{"title":"Cena 1","narration":"Narração falada","visualNote":"Descrição visual acessível"}]} junto com nextAction "exibir_video"; caso contrário deixe null.');
+    }
     lines.push('');
     lines.push('Solicitação atual do estudante:');
     lines.push(question.trim());
@@ -1561,7 +1567,10 @@ function runCodexCli(codexEntry, systemPromptContent, stdinText, fixedPrompt) {
         const rule = 'IMPORTANTE: Responda diretamente ao estudante em texto puro em português do Brasil, seguindo as instruções pedagógicas abaixo. Nunca execute comandos, nunca leia nem edite arquivos.';
         const tail = [rule, String(stdinText || '').trim(), String(fixedPrompt || FIXED_CLI_PROMPT).trim()]
             .filter(Boolean).join('\n\n');
-        const maxSystem = Math.max(2000, 90000 - tail.length);
+        // Conversa ao vivo: prompt enxuto => resposta muito mais rapida (o prompt completo tem ~16 mil caracteres).
+        const isLiveVoice = String(stdinText || '').includes('CONVERSA AO VIVO POR VOZ');
+        const liveCap = Number(process.env.CODEX_LIVE_SYSTEM_CHARS || 2500);
+        const maxSystem = isLiveVoice ? liveCap : Math.max(2000, 90000 - tail.length);
         const prompt = [trimAtSentenceBoundary(String(systemPromptContent || '').trim(), maxSystem), tail]
             .filter(Boolean).join('\n\n');
 
@@ -1650,6 +1659,15 @@ function isQuotaLikeError(err) {
 }
 
 async function runGeminiCli(cliEntry, systemPromptContent, stdinText, fixedPrompt) {
+    const engineStart = Date.now();
+    try {
+        return await runGeminiCliRouted(cliEntry, systemPromptContent, stdinText, fixedPrompt);
+    } finally {
+        console.log(`[timing] motor ${Date.now() - engineStart}ms (system=${String(systemPromptContent || '').length} stdin=${String(stdinText || '').length} chars)`);
+    }
+}
+
+async function runGeminiCliRouted(cliEntry, systemPromptContent, stdinText, fixedPrompt) {
     if (cliEntry && cliEntry.engine === 'codex') {
         return runCodexCli(cliEntry, systemPromptContent, stdinText, fixedPrompt);
     }
@@ -1772,6 +1790,75 @@ function cleanupOldFiles(dirPath, extension, maxFiles = 20) {
     } catch (_) {
         // Ignore cleanup failure.
     }
+}
+
+
+// ---- Worker persistente de TTS (edge-tts) para reduzir a latencia da voz do professor ----
+const TTS_WORKER_PATH = path.join(__dirname, 'tts_worker.py');
+let ttsWorkerProc = null;
+let ttsWorkerReady = null;
+let ttsWorkerBuf = '';
+let ttsWorkerNextId = 1;
+const ttsWorkerPending = new Map();
+
+function resetTtsWorker() {
+    try { if (ttsWorkerProc) ttsWorkerProc.kill(); } catch (_) { /* ignore */ }
+    ttsWorkerProc = null;
+    ttsWorkerReady = null;
+    ttsWorkerBuf = '';
+    for (const [, p] of ttsWorkerPending) p.reject(new Error('worker de voz reiniciado'));
+    ttsWorkerPending.clear();
+}
+
+function ensureTtsWorker() {
+    if (ttsWorkerReady && ttsWorkerProc && !ttsWorkerProc.killed) return ttsWorkerReady;
+    ttsWorkerReady = new Promise((resolve, reject) => {
+        if (!fs.existsSync(TTS_WORKER_PATH)) { reject(new Error('tts_worker ausente')); return; }
+        const child = spawn(process.env.PYTHON_BIN || 'python', [TTS_WORKER_PATH], {
+            cwd: __dirname, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe']
+        });
+        ttsWorkerProc = child;
+        ttsWorkerBuf = '';
+        let settled = false;
+        child.stdout.setEncoding('utf8');
+        child.stderr.resume();
+        child.stdout.on('data', chunk => {
+            ttsWorkerBuf += chunk;
+            let idx;
+            while ((idx = ttsWorkerBuf.indexOf('\n')) !== -1) {
+                const line = ttsWorkerBuf.slice(0, idx).trim();
+                ttsWorkerBuf = ttsWorkerBuf.slice(idx + 1);
+                if (!line) continue;
+                let msg; try { msg = JSON.parse(line); } catch (_) { continue; }
+                if (msg.ready) { if (!settled) { settled = true; resolve(); } continue; }
+                const pending = ttsWorkerPending.get(msg.id);
+                if (pending) {
+                    ttsWorkerPending.delete(msg.id);
+                    msg.ok ? pending.resolve() : pending.reject(new Error(msg.error || 'falha na voz'));
+                }
+            }
+        });
+        child.on('error', err => { if (!settled) { settled = true; reject(err); } resetTtsWorker(); });
+        child.on('close', () => { if (!settled) { settled = true; reject(new Error('worker de voz encerrou')); } resetTtsWorker(); });
+    });
+    ttsWorkerReady.catch(() => {});
+    return ttsWorkerReady;
+}
+
+async function synthesizeWithWorker({ text, voice, rate, pitch, output }, timeoutMs = 20000) {
+    await ensureTtsWorker();
+    const id = ttsWorkerNextId++;
+    const ratePct = Math.round((Math.max(0.7, Math.min(1.5, Number(rate) || 1)) - 1) * 100);
+    return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => { ttsWorkerPending.delete(id); reject(new Error('tempo esgotado na voz')); }, timeoutMs);
+        ttsWorkerPending.set(id, {
+            resolve: () => { clearTimeout(timer); resolve(); },
+            reject: err => { clearTimeout(timer); reject(err); }
+        });
+        ttsWorkerProc.stdin.write(JSON.stringify({
+            id, text, voice, rate: `${ratePct >= 0 ? '+' : ''}${ratePct}%`, pitch: pitch || '+0Hz', output
+        }) + '\n');
+    });
 }
 
 function runPythonMediaGenerator(scriptPath, specPath, outputPath, label, timeoutMs = 120000) {
@@ -2177,6 +2264,12 @@ function getUpdaterHelpers() {
 const server = http.createServer(async (req, res) => {
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
     const urlPath = parsedUrl.pathname;
+    if (req.method === 'POST' && urlPath.startsWith('/api/')) {
+        const reqStart = Date.now();
+        res.on('finish', () => {
+            console.log(`[timing] ${urlPath} ${Date.now() - reqStart}ms status=${res.statusCode}`);
+        });
+    }
 
     if (req.method === 'OPTIONS') {
         res.writeHead(204, {
@@ -2277,13 +2370,28 @@ const server = http.createServer(async (req, res) => {
                 rate
             }), 'utf8');
 
-            const synth = await runPythonMediaGenerator(
-                SPEECH_SCRIPT_PATH,
-                specPath,
-                outPath,
-                'a voz do professor',
-                30000
-            );
+            let synth = null;
+            if (process.env.PROFESSOR_AI_OFFLINE_MEDIA !== '1' && teacher.neuralVoice) {
+                try {
+                    await synthesizeWithWorker({
+                        text, voice: teacher.neuralVoice, rate, pitch: teacher.neuralPitch, output: outPath
+                    });
+                    synth = { engine: 'edge-tts-neural', usedVoice: teacher.neuralVoice };
+                } catch (workerErr) {
+                    console.log(`[voz] worker indisponivel (${workerErr.message}); usando o gerador padrao.`);
+                    resetTtsWorker();
+                    try { if (fs.existsSync(outPath)) fs.unlinkSync(outPath); } catch (_) { /* ignore */ }
+                }
+            }
+            if (!synth) {
+                synth = await runPythonMediaGenerator(
+                    SPEECH_SCRIPT_PATH,
+                    specPath,
+                    outPath,
+                    'a voz do professor',
+                    30000
+                );
+            }
             if (!fs.existsSync(outPath)) {
                 sendJson(res, 502, { error: 'Áudio de voz não foi gerado.' });
                 return;
@@ -3523,6 +3631,8 @@ const server = http.createServer(async (req, res) => {
 
 if (require.main === module) {
     ensureRuntimeDir();
+    ensureTtsWorker().catch(() => {});
+    ensureSttWorkerReady().catch(() => {});
     server.listen(PORT, HOST, () => {
         const cliEntry = resolveGeminiEntry();
         const engineLabel = cliEntry

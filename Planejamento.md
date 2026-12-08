@@ -58,6 +58,6 @@ O currículo é isolado por período tanto no aplicativo (`SchoolCurriculum.java
 - Auditoria WCAG 2.2, barra de navegação inferior adaptativa e validação ao vivo com TalkBack `14.2.0` em `pt-BR` no Android Studio Emulator.
 
 ### Próximas etapas
-0. **Reduzir a latência da resposta por voz:** voz sintetizada por frase (começar a falar a primeira frase enquanto o resto é gerado), prompt menor na conversa ao vivo e transcrição mais rápida; e calibrar os tempos de espera/interrupção com testes de voz em aparelho real.
+0. **Reduzir ainda mais a latência por voz:** já feitos: voz sintetizada frase a frase, prompt enxuto na conversa ao vivo (12 s → ~5 s no motor) e workers persistentes de voz e transcrição. Falta: streaming do texto do motor de IA e calibrar os tempos de espera/interrupção com voz real em aparelho.
 1. **Sincronização em nuvem e módulo de simulados:** backup remoto opcional do progresso/trilhas entre dispositivos e modo simulado cronometrado configurável (inclusive para tempo adicional em acessibilidade).
 2. **Testes presenciais com estudantes e docentes:** validação em aparelhos Android físicos junto a estudantes cegos (com e sem linha Braille), com baixa visão e videntes em rotina escolar real.
