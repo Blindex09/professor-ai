@@ -1,0 +1,35 @@
+[
+  {
+    "key": "1-serie-em::biologia",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Biologia",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "biologia",
+    "skillFile": "atualizacoes/1-serie-em/biologia.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T04:28:58.362Z"
+  },
+  {
+    "key": "1-serie-em::fisica",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Física",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "fisica",
+    "skillFile": "atualizacoes/1-serie-em/fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T05:57:21.895Z"
+  },
+  {
+    "key": "8-ano-ef::lingua-portuguesa",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Língua Portuguesa",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/8-ano-ef/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T15:06:08.934Z"
+  }
+]

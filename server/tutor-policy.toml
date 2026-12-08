@@ -1,0 +1,10 @@
+[[rule]]
+toolName = "*"
+decision = "deny"
+priority = 100
+denyMessage = "Apenas pesquisa na web e permitida no Professor AI."
+
+[[rule]]
+toolName = "google_web_search"
+decision = "allow"
+priority = 500

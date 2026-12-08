@@ -1,0 +1,19 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+**/__pycache__/
+*.pyc
+server/runtime/*
+!server/runtime/.gitkeep
+!server/runtime/.gemini/
+server/runtime/.gemini/*
+!server/runtime/.gemini/settings.json
+server/apostilas/downloads/*
+!server/apostilas/downloads/.gitkeep
+
+# Dados de estudantes e arquivos locais (nunca versionar)
+server/skills/apostilas/alunos/
+server/runtime/.gemini-quota.json
+*.apk
+.claude/
