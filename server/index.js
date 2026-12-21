@@ -2225,7 +2225,10 @@ async function vozPerguntarAoProfessor(ctx, pedido) {
     const json = await resp.json().catch(() => ({}));
     if (!resp.ok || !json.answer) throw new Error(json.error || 'O professor não respondeu.');
     let texto = sanitizePlainText(String(json.answer)).replace(/\s+/g, ' ').trim();
-    if (json.guestSpecialist && json.guestSubject) texto = `Um professor convidado de ${json.guestSubject} responde: ${texto}`;
+    if (json.guestSpecialist && json.guestSubject) {
+        const conv = json.teacher && json.teacher.name ? json.teacher.name : 'o professor convidado';
+        texto = `Quem responde é ${conv}, convidad${json.teacher && json.teacher.gender === 'female' ? 'a' : 'o'} de ${json.guestSubject}. Apresente quem entrou e diga a resposta: ${texto}`;
+    }
     if (json.guestSpecialist && json.hostReturnMessage) texto += ` ${sanitizePlainText(String(json.hostReturnMessage))}`;
     return { texto: trimAtSentenceBoundary(texto, 6000), json };
 }
@@ -3003,6 +3006,37 @@ const server = http.createServer(async (req, res) => {
                     detectedSubject = subject;
                     detectedLessonTopic = handoff.matchedLesson || '';
                     lessonTopic = detectedLessonTopic;
+                } else if (trailStage || lessonStage) {
+                    // Na trilha ninguém mais entra: só o professor da matéria. Outro professor só na conversa avulsa.
+                    const dono = teachers.getTeacherForSubject(subject);
+                    const outra = handoff.subjectData.name;
+                    const topicoTxt = lessonTopic ? ` Vamos continuar com ${sanitizePlainText(lessonTopic)}?` : ' Vamos continuar a aula?';
+                    const resposta = `Aqui é ${dono.gender === 'female' ? 'a' : 'o'} ${dono.name}. Essa dúvida é de ${outra}, mas nas trilhas não é permitido outro professor entrar: aqui só eu acompanho a aula de ${subject}. Para falar com o professor de ${outra}, use a conversa avulsa, fora da trilha, ou a conversa ao vivo.${topicoTxt}`;
+                    sendJson(res, 200, {
+                        answer: resposta,
+                        detectedSubject: subject,
+                        detectedLessonTopic: lessonTopic || '',
+                        switchedFromSubject: '',
+                        guestSpecialist: false,
+                        guestSubject: '',
+                        hostSubject: '',
+                        hostTeacherName: '',
+                        hostReturnMessage: '',
+                        blockedGuest: outra,
+                        teacher: { id: dono.id, name: dono.name, gender: dono.gender, voiceSlot: dono.voiceSlot },
+                        classroom: {
+                            phase: 'acolhimento',
+                            phaseLabel: CLASSROOM_PHASE_LABELS.acolhimento,
+                            nextAction: 'fazer_pergunta',
+                            nextActionLabel: NEXT_ACTION_LABELS.fazer_pergunta,
+                            shouldAdvanceTrail: false,
+                            boardNotes: { title: `Trilha de ${subject}`, points: ['Na trilha só o professor desta matéria acompanha a aula', 'Dúvida de outra matéria: use a conversa avulsa'], highlight: lessonTopic || subject },
+                            learnerInsight: '',
+                            imageSuggestion: null,
+                            videoSuggestion: null
+                        }
+                    });
+                    return;
                 } else {
                     guestConsultation = true;
                     hostSubject = subject;
@@ -3095,9 +3129,9 @@ const server = http.createServer(async (req, res) => {
                     hostSubject: '',
                     hostTeacherName: '',
                     hostLessonTopic: '',
-                    allowDelegation: !isAutoSubject
+                    allowDelegation: !isAutoSubject && !(trailStage || lessonStage)
                 });
-                const delegatedName = !isAutoSubject ? (askResult.delegateToSubject || '') : '';
+                const delegatedName = (!isAutoSubject && !(trailStage || lessonStage)) ? (askResult.delegateToSubject || '') : '';
                 const delegatedSubjectData = delegatedName
                     ? resolveGradeSubjectByName(grade, delegatedName)
                     : null;

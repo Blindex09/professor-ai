@@ -99,6 +99,20 @@ test('HTTP API endpoints enforce curriculum boundaries and report skills health'
     const invalidGrade = await requestJson('GET', '/api/curriculum?grade=Invalido');
     assert.equal(invalidGrade.status, 400);
 
+    const trilhaOutraMateria = await requestJson('POST', '/api/ask', {
+        grade: '1ª série do Ensino Médio',
+        subject: 'Física',
+        mode: 'aula',
+        trailStage: 'explicacao',
+        lessonTopic: 'Cinemática escalar: Movimento Retilíneo Uniforme (MRU)',
+        question: 'Me explica a Revolução Francesa'
+    });
+    assert.equal(trilhaOutraMateria.status, 200);
+    assert.equal(trilhaOutraMateria.json.guestSpecialist, false, 'na trilha nenhum outro professor entra');
+    assert.equal(trilhaOutraMateria.json.blockedGuest, 'História');
+    assert.match(trilhaOutraMateria.json.answer, /nas trilhas não é permitido outro professor/);
+    assert.match(trilhaOutraMateria.json.answer, /conversa avulsa/);
+
     const mismatchAsk = await requestJson('POST', '/api/ask', {
         grade: '8º ano do Ensino Fundamental',
         subject: 'Química',
