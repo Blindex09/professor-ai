@@ -98,6 +98,11 @@ function contextFor(studentId, { grade, subject, lessonTopic, subjectData }) {
         if (vistos.length) anteriores.push(`${lessons[i]} (${vistos.length} etapa${vistos.length > 1 ? 's' : ''} vista${vistos.length > 1 ? 's' : ''})`);
     }
     if (anteriores.length) lines.push('Tópicos anteriores que ele já estudou, que você pode retomar como ponte: ' + anteriores.slice(-5).join('; ') + '.');
+    if (mine.length === 0) {
+        lines.push('SONDAGEM INICIAL (este estudante ainda não estudou esta matéria aqui): você não conhece o nível real dele. Antes de explicar, faça uma sondagem curta e acolhedora, de 3 perguntas faladas, UMA por vez, de dificuldade crescente (base do ano anterior, conteúdo do tópico, um passo além), sem avisar que é prova. Pelas respostas, descubra o ponto de partida: se errar a base, revise o pré-requisito antes; se acertar tudo, avance mais rápido e proponha um desafio. Diga em uma frase o que você entendeu do nível dele e ajuste a explicação a isso. Se o estudante já tiver feito a sondagem nesta conversa, não repita.');
+    } else {
+        lines.push('Você já conhece este estudante: use o histórico acima (dificuldades, ritmo, o que acertou e errou) para ajustar a dificuldade, sem refazer sondagem.');
+    }
     lines.push('Regras de continuidade: 1) se já houve aula neste tópico, retome em uma frase o que foi visto e siga adiante, sem cumprimentar de novo como se fosse a primeira vez; 2) a prática usa os exemplos e a fórmula da explicação; o exercício cobra só o que foi ensinado, com a dificuldade do ano; a revisão volta ao ponto em que o estudante mais errou; 3) nunca pule para o próximo tópico sem fechar este; 4) se o estudante perguntar algo fora do fio, responda curto e devolva à trilha.');
     return lines.join('\n');
 }

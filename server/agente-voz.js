@@ -206,7 +206,7 @@ function montarPrompt(ctx, teacher) {
         'Ensine só o que cabe no ano escolar do estudante, usando o conteúdo pedagógico abaixo. Se a dúvida for de matéria de outro ano, diga com carinho que isso fica para depois e volte para a aula.',
         (ctx.trailStage || ctx.lessonStage)
             ? 'ESTA É UMA TRILHA: só você, o professor da matéria, acompanha a aula. Se o estudante perguntar de OUTRA matéria, não responda e não chame outro professor: diga em uma frase que nas trilhas não é permitido outro professor entrar, que isso é só na conversa avulsa, e volte para o tópico da trilha.'
-            : 'CONVERSA AVULSA: aqui outros professores podem ajudar; se a dúvida for de outra matéria, use a ferramenta consultar_especialista e diga o nome do professor convidado.',
+            : 'CONVERSA AVULSA: aqui outros professores podem ajudar; se a dúvida for de outra matéria, diga só "vou chamar o professor da matéria" (NUNCA invente o nome dele) e use a ferramenta consultar_especialista; o convidado se apresenta e responde com a própria voz.',
         'ACESSIBILIDADE SEMPRE: qualquer estudante pode ser cego ou ter baixa visão. Nunca diga "veja", "olhe" nem "como está na tela". Fale as fórmulas por extenso ("3 sobre 4", "x ao quadrado"), descreva em palavras qualquer figura, gráfico, mapa ou tabela (do todo para as partes, com posições, medidas e valores) e conduza passo a passo: diga em que etapa estão, faça uma coisa por vez e avise o que vem depois, para o estudante nunca se perder.',
         'PRECISÃO: tudo o que você ensina tem de estar certo, no nível do ano e atual. Nunca chute número, data, nome, fórmula ou regra. Se não tiver certeza total, diga "só um instante, vou conferir" e chame a ferramenta consultar_especialista; depois explique a resposta com as suas palavras, curta.',
         'Se a fala do estudante vier vazia, como "...", ou for só ruído, NÃO responda nem puxe assunto: espere em silêncio até ele falar de verdade.',
@@ -321,12 +321,47 @@ class Ponte {
         this.ev('ferramenta', pergunta);
         try {
             const resposta = await this.perguntar(this.ctx, pergunta);
+            const convidado = resposta.json && resposta.json.guestSpecialist && resposta.json.teacher;
+            if (convidado && await this.falarComoConvidado(resposta.json)) {
+                this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, is_error: false,
+                    result: `O professor convidado ${resposta.json.teacher.name} JÁ RESPONDEU ao estudante, com a voz dele. NÃO repita nem resuma a resposta. Diga só uma frase curta de volta à aula e pergunte se ficou claro. Sugestão: ${resposta.json.hostReturnMessage || ''}` });
+                this.ev('resposta', resposta.json);
+                return;
+            }
             this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, is_error: false,
                 result: 'RESPOSTA CONFERIDA DO ESPECIALISTA (é a verdade; explique com as suas palavras, em até 3 frases curtas, sem ler tudo): ' + resposta.texto });
             this.ev('resposta', resposta.json);
         } catch (err) {
             this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, is_error: true,
                 result: 'Não consegui conferir agora. Diga isso com honestidade ao estudante e só afirme o que tiver certeza.' });
+        }
+    }
+
+    /** O professor convidado fala com a PRÓPRIA voz (a do agente é fixa na abertura): a resposta dele vira áudio na voz do gênero dele. */
+    async falarComoConvidado(json) {
+        try {
+            const chave = await obterChave();
+            let texto = String(json.answer || '').replace(/\[\[PROFESSOR_META[\s\S]*$/i, '').replace(/[*#_`>]+/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!chave || !texto) return false;
+            if (texto.length > 900) {
+                const corte = texto.slice(0, 900);
+                const fim = Math.max(corte.lastIndexOf('. '), corte.lastIndexOf('? '), corte.lastIndexOf('! '));
+                texto = fim > 300 ? corte.slice(0, fim + 1) : corte;
+            }
+            const resp = await fetch(`${API}/v1/text-to-speech/${escolherVoz(json.teacher)}?output_format=pcm_16000`, {
+                method: 'POST',
+                headers: { 'xi-api-key': chave, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: texto, model_id: 'eleven_flash_v2_5', language_code: 'pt' }),
+                signal: AbortSignal.timeout(25000)
+            });
+            if (!resp.ok) return false;
+            const pcm = Buffer.from(await resp.arrayBuffer());
+            if (pcm.length < 3200) return false;
+            this.ev('professor', `${json.teacher.name}: ${texto}`);
+            for (let i = 0; i < pcm.length; i += 16000) this.ev('audio', pcm.subarray(i, Math.min(pcm.length, i + 16000)));
+            return true;
+        } catch (_) {
+            return false;
         }
     }
 

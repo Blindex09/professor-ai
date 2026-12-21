@@ -52,3 +52,12 @@ test('a memória de um aluno não aparece para outro, nem de outra série ou mat
     assert.doesNotMatch(memoria.contextFor('outro-aluno-123', { grade, subject: 'Matemática', lessonTopic: topico, subjectData }), /JÁ ENSINOU/);
     assert.doesNotMatch(memoria.contextFor(aluno, { grade: '9º ano do Ensino Fundamental', subject: 'Matemática', lessonTopic: topico, subjectData }), /JÁ ENSINOU/);
 });
+
+test('aluno novo na matéria recebe a sondagem inicial; quem já estudou, não', () => {
+    const outro = `teste-sondagem-${process.pid}`;
+    const novo = memoria.contextFor(outro, { grade, subject: 'Matemática', lessonTopic: subjectData.lessons[0], subjectData });
+    assert.match(novo, /SONDAGEM INICIAL/);
+    assert.match(novo, /3 perguntas/);
+    const antigo = memoria.contextFor(aluno, { grade, subject: 'Matemática', lessonTopic: subjectData.lessons[0], subjectData });
+    assert.doesNotMatch(antigo, /SONDAGEM INICIAL/);
+});
