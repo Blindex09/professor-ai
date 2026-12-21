@@ -750,7 +750,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onPause() {
         saveDrafts();
-        boolean wasLive = liveVoiceMode;
+        boolean wasLive = liveVoiceMode || livePaused;
         liveVoiceMode = false;
         stopBargeInMonitor();
         stopLiveVoiceMode("");
@@ -2756,7 +2756,7 @@ public class MainActivity extends Activity {
                     if (destroyed || !liveVoiceMode) return;
                     mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
                     updateVoiceListeningUi();
-                    refreshLiveTranscriptView("");
+                    refreshLiveTranscriptView(heldLiveText);
                     setVisualStatus("Ouvindo você falar... pode continuar no seu ritmo.");
                 }
 
@@ -2875,8 +2875,8 @@ public class MainActivity extends Activity {
                     }
                     return;
                 }
-                String combined = (!lastHalfSpokenPromptedText.isEmpty() && !draft.trim().isEmpty())
-                    ? (draft.trim() + " " + transcript)
+                String combined = !lastHalfSpokenPromptedText.isEmpty()
+                    ? (lastHalfSpokenPromptedText + " " + transcript)
                     : transcript;
                 if (!heldLiveText.isEmpty()) {
                     combined = heldLiveText + " " + combined;
@@ -3824,8 +3824,17 @@ public class MainActivity extends Activity {
 
     private void finalizeVoiceSessionNow() {
         if (liveTurnRecorder.isRunning()) {
+            if (!liveTurnRecorder.hasCapturedSpeech() && !heldLiveText.isEmpty()) {
+                liveTurnRecorder.cancel();
+                sendHeldLiveTextNow();
+                return;
+            }
             setVisualStatus("Processando sua fala...");
             liveTurnRecorder.finishNow();
+            return;
+        }
+        if (!heldLiveText.isEmpty()) {
+            sendHeldLiveTextNow();
             return;
         }
         finalizeVoiceSessionNow(true);
@@ -3900,25 +3909,31 @@ public class MainActivity extends Activity {
         GenerousVoiceSession.UtteranceClarity clarity = GenerousVoiceSession.classifyUtterance(
             finalText, lowestConf, manualFinish);
         if (clarity == GenerousVoiceSession.UtteranceClarity.UNINTELLIGIBLE_SOUND) {
-            draft = "";
-            if (question != null) question.setText("");
+            if (!wasLive) {
+                draft = "";
+                if (question != null) question.setText("");
+            }
             askStudentToClarify(clarity, finalText, wasLive);
             return;
         }
         if (clarity == GenerousVoiceSession.UtteranceClarity.LOW_CONFIDENCE) {
             pendingLowConfidenceText = finalText;
-            draft = "";
-            if (question != null) question.setText("");
+            if (!wasLive) {
+                draft = "";
+                if (question != null) question.setText("");
+            }
             askStudentToClarify(clarity, finalText, wasLive);
             return;
         }
         if (clarity == GenerousVoiceSession.UtteranceClarity.HALF_SPOKEN
                 && !finalText.equalsIgnoreCase(lastHalfSpokenPromptedText)) {
             lastHalfSpokenPromptedText = finalText;
-            draft = finalText;
-            if (question != null) {
-                question.setText(finalText);
-                question.setSelection(finalText.length());
+            if (!wasLive) {
+                draft = finalText;
+                if (question != null) {
+                    question.setText(finalText);
+                    question.setSelection(finalText.length());
+                }
             }
             askStudentToClarify(clarity, finalText, wasLive);
             return;
@@ -3926,6 +3941,10 @@ public class MainActivity extends Activity {
 
         lastHalfSpokenPromptedText = "";
         pendingLowConfidenceText = "";
+        if (wasLive) {
+            submitSpokenLiveQuestion(finalText);
+            return;
+        }
         draft = finalText;
         if (question != null) {
             question.setText(finalText);
@@ -4000,11 +4019,12 @@ public class MainActivity extends Activity {
         }
         if (finishVoiceButton != null) {
             boolean showFinish = (legacyListening && activeVoiceTarget == VOICE_TARGET_CLASSROOM)
-                || (continuousListening && liveTurnRecorder.hasCapturedSpeech());
+                || (continuousListening && (liveTurnRecorder.hasCapturedSpeech() || !heldLiveText.isEmpty()));
             finishVoiceButton.setVisibility(showFinish ? View.VISIBLE : View.GONE);
         }
         refreshLiveTranscriptView(legacyListening && activeVoiceTarget == VOICE_TARGET_CLASSROOM
-            ? voiceSession.currentText() : "");
+            ? voiceSession.currentText()
+            : heldLiveText);
         if (classroomStatePillView != null) {
             classroomStatePillView.setText(UiAccessibilityHelper.classroomStateLabel(
                 loading || transcribingLiveTurn, liveVoiceMode, listening, !exercisePrompt.isEmpty()));
@@ -4107,6 +4127,23 @@ public class MainActivity extends Activity {
         StudyTrailEngine.TrailStep step = activeTrailStep();
         String stage = step != null ? step.stage : "";
         sendRequest(currentQuestion, currentMode(), stage, "", dictated);
+    }
+
+    private void submitSpokenLiveQuestion(String spokenQuestion) {
+        if (loading) return;
+        String currentQuestion = spokenQuestion == null ? "" : spokenQuestion.trim();
+        if (currentQuestion.isEmpty()) return;
+        lastHalfSpokenPromptedText = "";
+        pendingLowConfidenceText = "";
+        learnerProfile.recordStudentTurn(currentQuestion, true, lessonTopic);
+        saveLearnerProfile();
+        if (activeLessonSession != null) {
+            activeLessonSession.recordStudentInteraction();
+            saveLessonSession();
+        }
+        StudyTrailEngine.TrailStep step = activeTrailStep();
+        String stage = step != null ? step.stage : "";
+        sendRequest(currentQuestion, currentMode(), stage, "", true);
     }
 
     private void saveLessonSession() {
@@ -4985,7 +5022,9 @@ public class MainActivity extends Activity {
     private void openConversationsScreen(Screen fromScreen) {
         if (loading) return;
         saveDrafts();
+        boolean wasLive = liveVoiceMode || livePaused;
         stopLiveVoiceMode("");
+        livePaused = wasLive;
         returnScreen = fromScreen;
         pendingStatus = "";
         pendingDeleteConversationId = "";

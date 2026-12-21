@@ -64,5 +64,16 @@
     "academicYear": 2026,
     "ttlDays": 14,
     "updatedAt": "2026-12-08T19:07:34.233Z"
+  },
+  {
+    "key": "8-ano-ef::historia",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "História",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/8-ano-ef/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 14,
+    "updatedAt": "2026-12-08T22:20:57.413Z"
   }
 ]
