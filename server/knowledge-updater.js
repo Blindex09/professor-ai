@@ -193,7 +193,7 @@ async function refreshSubjectKnowledge({ grade, subject, force = false, helpers 
             '',
             'Organize EXATAMENTE nestas 4 seções numeradas:',
             '1. Referências oficiais e mudanças recentes desta série e matéria (com datas, números de portarias, leis e habilidades da BNCC).',
-            '2. Conteúdo exato por tópico da grade: para CADA tópico informado, escreva um parágrafo com os conceitos-chave, as definições, fórmulas, datas, nomes e valores corretos, um exemplo resolvido ou fato verificado, e os erros mais comuns dos alunos nesse tópico.',
+            '2. Plano de ensino e conteúdo exato por tópico da grade: para CADA tópico informado, divida em 3 a 5 aulas curtas, na ordem em que se ensina de verdade (do pré-requisito ao mais difícil), e para cada aula escreva: o objetivo, os conceitos-chave, as definições, fórmulas, datas, nomes e valores corretos, um exemplo resolvido ou fato verificado, o que cobrar no exercício e os erros mais comuns dos alunos. O professor vai ensinar uma aula curta por vez, nessa ordem.',
             '3. Acessibilidade para estudantes cegos e com baixa visão: para cada tópico que usa figura, gráfico, mapa, tabela ou fórmula, diga como descrever em palavras (ordem da descrição, o que dizer dos eixos, medidas, cores e posições) e como falar a notação. Nunca mande "olhar" nada.',
             '4. Dados e fatos atuais (números, descobertas, eventos de 2025 e 2026) que o professor pode citar sem risco, e o que ele NUNCA deve afirmar sem certeza.'
         ].join('\n');
@@ -259,6 +259,7 @@ function readCurrentUpdateText(gradeData, subjectData) {
 // Precisa renovar já? Faltando, vencida ou passou de 70% da validade.
 function isDue(gradeData, subjectData) {
     const f = getKnowledgeFreshness(gradeData, subjectData);
+    if ((f.status === 'fresh' || f.status === 'stale') && !/Plano de ensino/i.test(readCurrentUpdateText(gradeData, subjectData))) return true;   // formato antigo, sem plano de aulas por tópico
     if (f.status === 'missing' || f.status === 'stale') return true;
     if (f.status !== 'fresh') return false;
     const updated = Date.parse(f.updatedAt);
