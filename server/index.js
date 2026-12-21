@@ -2117,9 +2117,29 @@ function vozContextoDe(payload, grade) {
         if (k !== 'grade' && typeof payload[k] === 'string') ctx[k] = payload[k].trim().slice(0, 300);
     }
     if (payload.learnerProfile && typeof payload.learnerProfile === 'object') ctx.learnerProfile = payload.learnerProfile;
+    ctx.skillsTexto = vozSkillsTexto(ctx);
     ctx.responseLength = 'ao-vivo';   // conversa falada: respostas curtas, como no modo enxuto antigo
     ctx.soTexto = process.env.PROFESSOR_AI_VOZ_SO_TEXTO === '1';
     return ctx;
+}
+
+// Conteúdo pedagógico (skills da série e da matéria + apostilas) que vai no prompt do agente de voz.
+function vozSkillsTexto(ctx) {
+    try {
+        const gradeData = curriculum.getGradeData(ctx.grade);
+        const subjectData = ctx.subject && ctx.subject.toLowerCase() !== 'auto' ? curriculum.getSubjectData(ctx.grade, ctx.subject) : null;
+        if (gradeData && subjectData) {
+            return skillLoader.composeSystemPrompt({
+                gradeData, subjectData, mode: ctx.mode === 'aula' ? 'aula' : 'duvida',
+                studentId: skillLoader.sanitizeStudentId(ctx.studentId || '')
+            }).content;
+        }
+        const raiz = skillLoader.SKILLS_ROOT;
+        return ['core/professor-base.md', `periodos/${gradeData.skillSlug}.md`]
+            .map(rel => fs.readFileSync(path.join(raiz, rel), 'utf8').trim()).join('\n\n');
+    } catch (_) {
+        return '';
+    }
 }
 
 function vozProfessorDe(ctx) {
@@ -2132,6 +2152,7 @@ function vozProfessorDe(ctx) {
 async function vozPerguntarAoProfessor(ctx, pedido) {
     const corpo = { ...ctx, question: pedido };
     delete corpo.soTexto;
+    delete corpo.skillsTexto;
     const resp = await fetch(`http://127.0.0.1:${PORT}/api/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

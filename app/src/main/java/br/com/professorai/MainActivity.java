@@ -128,8 +128,6 @@ public class MainActivity extends Activity {
     private AgenteVoz agenteVoz;
     private String fastTurnUser = "";
     private final StringBuilder fastTurnReply = new StringBuilder();
-    private boolean fastToolTurn;
-    private boolean fastIgnoreReplyText;
     private Button stopLiveButton;
     private Button clearAllConversationsButton;
 
@@ -2736,8 +2734,6 @@ public class MainActivity extends Activity {
         livePaused = false;
         fastTurnUser = "";
         fastTurnReply.setLength(0);
-        fastToolTurn = false;
-        fastIgnoreReplyText = false;
         agenteVoz = new AgenteVoz(this, serverUrl, new AgenteVoz.Ouvinte() {
             @Override public void abriu() {
                 if (destroyed || !liveVoiceMode) return;
@@ -2750,8 +2746,6 @@ public class MainActivity extends Activity {
                 flushFastDirectTurn();
                 fastTurnUser = texto == null ? "" : texto.trim();
                 fastTurnReply.setLength(0);
-                fastToolTurn = false;
-                fastIgnoreReplyText = false;
                 refreshLiveTranscriptView(fastTurnUser);
                 if (!fastTurnUser.isEmpty()) {
                     learnerProfile.recordStudentTurn(fastTurnUser, true, lessonTopic);
@@ -2764,7 +2758,7 @@ public class MainActivity extends Activity {
             }
 
             @Override public void professor(String texto) {
-                if (destroyed || !liveVoiceMode || fastIgnoreReplyText) return;
+                if (destroyed || !liveVoiceMode) return;
                 if (texto != null && !texto.trim().isEmpty()) {
                     if (fastTurnReply.length() > 0) fastTurnReply.append(' ');
                     fastTurnReply.append(texto.trim());
@@ -2775,27 +2769,17 @@ public class MainActivity extends Activity {
 
             @Override public void ferramenta(String pedido) {
                 if (destroyed || !liveVoiceMode) return;
-                fastToolTurn = true;
-                fastTurnReply.setLength(0);   // a frase de "já vejo isso" não vira resposta no histórico
-                mainHandler.removeCallbacks(flushFastDirectTurnRunnable);
-                setVisualStatus("O professor está preparando a resposta da aula...");
+                setVisualStatus("Preparando isso na sua tela enquanto o professor continua falando...");
             }
 
             @Override public void resposta(JSONObject respostaJson) {
                 if (destroyed || !liveVoiceMode) return;
                 TutorClient.Result result = TutorClient.parseAskResponse(respostaJson.toString());
-                fastIgnoreReplyText = true;   // o que o agente fala agora é a própria resposta, que já está na conversa
-                if (!result.ok) return;
-                String pergunta = fastTurnUser.isEmpty() ? "(pergunta falada)" : fastTurnUser;
-                SchoolCurriculum.Subject current = SchoolCurriculum.subjectAt(grade, subject);
-                applyTutorResult(result, pergunta, currentMode(), true, grade, subject, current,
-                    activeTrailStepId, activeLessonSession, true);
-                fastTurnUser = "";
+                if (result.ok) applyVisualsOnly(result);
             }
 
             @Override public void interrompeu() {
                 if (destroyed) return;
-                fastIgnoreReplyText = false;
                 if (page != null) performTapHaptic(page);
             }
 
@@ -2815,10 +2799,49 @@ public class MainActivity extends Activity {
 
     private final Runnable flushFastDirectTurnRunnable = this::flushFastDirectTurn;
 
+    /**
+     * Voz rápida: o professor já respondeu falando; o motor da aula só entrega o que vai para a tela (lousa, exercício,
+     * esquema, vídeo). Não mexe no histórico nem lê nada de novo.
+     */
+    private void applyVisualsOnly(TutorClient.Result result) {
+        if (result.guestSpecialist) return;
+        activeClassroomPhaseLabel = result.classroomPhaseLabel;
+        activeNextActionLabel = result.nextActionLabel;
+        suggestedVideoTitle = result.suggestedVideoTitle;
+        suggestedVideoScenesJson = result.suggestedVideoScenesJson;
+        suggestedImageJson = result.imageSuggestionJson;
+        suggestedImageDescription = result.imageAudioDescription;
+        currentImageUrl = "";
+        currentImageTitle = "";
+        currentImageDescription = "";
+        currentImageBitmap = null;
+        activeImageRequestId++;
+        boardTitle = result.boardTitle;
+        boardPoints.clear();
+        boardPoints.addAll(result.boardPoints);
+        boardHighlight = result.boardHighlight;
+        exerciseTitle = result.exerciseTitle;
+        exercisePrompt = result.exercisePrompt;
+        exerciseHint = result.exerciseHint;
+        exerciseOptions.clear();
+        exerciseOptions.addAll(result.exerciseOptions);
+        exerciseHintVisible = false;
+        if (!boardTitle.isEmpty() || !boardPoints.isEmpty()) {
+            boardDrawerExpanded = true;
+        }
+        updateClassroomUi();
+        setVisualStatus("Pronto na sua tela: " + (!exercisePrompt.isEmpty() ? "o exercício."
+            : (!boardTitle.isEmpty() ? "a lousa." : "o material da aula.")));
+        UiAccessibilityHelper.VisionPreset preset = UiAccessibilityHelper.presetForVisionMode(visionModeIndex);
+        if (preset.autoGenerateVisuals && !suggestedImageJson.isEmpty()) {
+            requestLessonImage(true);
+        }
+    }
+
     /** Resposta que o professor deu sem buscar nada (papo de sala): entra no histórico da conversa. */
     private void flushFastDirectTurn() {
         mainHandler.removeCallbacks(flushFastDirectTurnRunnable);
-        if (fastToolTurn || fastTurnReply.length() == 0) return;
+        if (fastTurnReply.length() == 0) return;
         String reply = fastTurnReply.toString();
         fastTurnReply.setLength(0);
         SchoolCurriculum.Subject current = SchoolCurriculum.subjectAt(grade, subject);
@@ -2872,7 +2895,6 @@ public class MainActivity extends Activity {
         resumeLiveAfterVideo = false;
         fastTurnUser = "";
         fastTurnReply.setLength(0);
-        fastToolTurn = false;
         if (agenteVoz != null) {
             agenteVoz.parar();
             agenteVoz = null;

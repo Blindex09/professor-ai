@@ -28,7 +28,8 @@ const RUNTIME_DIR = path.join(__dirname, 'runtime');
 const AGENT_FILE = path.join(RUNTIME_DIR, 'agente_voz.json');
 const COFRE_PADRAO = 'C:\\projetos IA\\lumina-ai\\backend\\data\\cofre.json';
 const COFRE_ITEM = 'elevenlabs-voz';
-const AGENT_VERSION = 2;
+const AGENT_VERSION = 3;
+const LLM = process.env.PROFESSOR_AI_VOZ_LLM || 'claude-haiku-4-5';
 
 // Vozes da ElevenLabs que falam português do Brasil bem (as mesmas do Blind AI).
 const VOZES = {
@@ -95,28 +96,34 @@ async function http(method, caminho, corpo, timeoutMs = 30000) {
     return texto ? JSON.parse(texto) : {};
 }
 
+// A ferramenta NÃO espera o motor da aula: o professor já responde falando (com as skills da série no prompt) e esta
+// ferramenta só manda preparar a lousa, o exercício, o esquema ou o vídeo na tela, em segundo plano.
 const FERRAMENTA = {
     type: 'client',
-    name: 'pedir_ao_professor',
+    name: 'mostrar_na_tela',
     expects_response: true,
-    response_timeout_secs: 120,
-    description: 'Entrega ao professor da aula qualquer pedido de conteúdo escolar (explicar, dar exemplo, exercício, corrigir resposta, resumo, tirar dúvida da matéria) e devolve a resposta em texto.',
+    response_timeout_secs: 15,
+    description: 'Prepara na tela do estudante a lousa, um exercício, um esquema ou um vídeo sobre o que ele pediu. Chame quando ele pedir para mostrar, desenhar, ver o quadro, um exercício na tela ou um vídeo. Volta na hora; continue falando normalmente.',
     parameters: {
         type: 'object',
         required: ['pedido'],
-        properties: { pedido: { type: 'string', description: 'O pedido ou a pergunta do estudante, completo e com as palavras dele.' } }
+        properties: { pedido: { type: 'string', description: 'O que mostrar na tela, com as palavras do estudante.' } }
     }
 };
 
 const PROMPT_BASE = 'Você é um professor de voz de um aplicativo escolar acessível. Fale português do Brasil, curto e natural, sem listas e sem formatação.';
 
-function lerAgenteSalvo() {
+function lerArquivoAgente() {
     try {
-        const d = JSON.parse(fs.readFileSync(AGENT_FILE, 'utf8'));
-        return d && d.version === AGENT_VERSION ? String(d.agent_id || '') : '';
+        return JSON.parse(fs.readFileSync(AGENT_FILE, 'utf8')) || {};
     } catch (_) {
-        return '';
+        return {};
     }
+}
+
+function lerAgenteSalvo() {
+    const d = lerArquivoAgente();
+    return d.version === AGENT_VERSION ? String(d.agent_id || '') : '';
 }
 
 let criandoAgente = null;
@@ -126,15 +133,18 @@ async function garantirAgente() {
     if (salvo) return salvo;
     if (!criandoAgente) {
         criandoAgente = (async () => {
+            const antigo = lerArquivoAgente().agent_id;   // agente de uma versão anterior deste projeto: apaga para não acumular na conta
+            if (antigo) { try { await http('DELETE', '/v1/convai/agents/' + encodeURIComponent(antigo)); } catch (_) { /* já apagado */ } }
             const r = await http('POST', '/v1/convai/agents/create', {
                 name: 'Professor AI voz rápida',
                 conversation_config: {
                     agent: {
                         language: 'pt',
                         first_message: '',
-                        prompt: { prompt: PROMPT_BASE, llm: 'claude-sonnet-4-5', temperature: 0.3, tools: [FERRAMENTA] }
+                        prompt: { prompt: PROMPT_BASE, llm: LLM, temperature: 0.3, tools: [FERRAMENTA] }
                     },
-                    tts: { voice_id: VOZES.female[0], model_id: 'eleven_flash_v2_5' },
+                    turn: { turn_eagerness: 'eager' },
+                    tts: { voice_id: VOZES.female[0], model_id: 'eleven_flash_v2_5', optimize_streaming_latency: 4 },
                     asr: { quality: 'high', provider: 'scribe_realtime' }
                 },
                 platform_settings: {
@@ -169,16 +179,21 @@ function montarPrompt(ctx, teacher) {
     const linhas = [
         PROMPT_BASE,
         `Você é ${nome}, professor(a) de ${materia} do ${ctx.grade}. ${teacher && teacher.personality ? teacher.personality : ''}`.trim(),
-        'O estudante é uma criança ou adolescente. Seja acolhedor, paciente e encorajador, sem condescendência. Frases curtas, uma ideia por vez, e termine convidando a continuar.',
-        'Converse direto, sem usar a ferramenta, só em papo de sala de aula: cumprimento, confirmação, "pode repetir?", incentivo, pedido de calma ou de mais devagar.',
-        'Para qualquer CONTEÚDO escolar (explicar, exemplo, exercício, corrigir resposta, resumo, dúvida da matéria), diga uma frase curtinha como "já vejo isso" ou "vamos lá" e chame a ferramenta pedir_ao_professor com o pedido completo do estudante. Depois fale a resposta que a ferramenta devolveu, quase palavra por palavra, em tom de aula, sem inventar nada que ela não trouxe.',
-        'Nunca invente conteúdo escolar por conta própria: o conteúdo certo para a série vem sempre da ferramenta.',
+        'O estudante é uma criança ou adolescente. Seja acolhedor, paciente e encorajador, sem condescendência.',
+        'REGRAS DA CONVERSA POR VOZ: responda AGORA, você mesmo, em no máximo 3 frases curtas por vez, uma ideia de cada vez, e termine com uma pergunta curta para o estudante continuar. Se ele pedir mais detalhe, aprofunde. Nunca faça listas nem fale símbolos de formatação. Conta e fórmula: dite em palavras, passo a passo.',
+        'Ensine só o que cabe no ano escolar do estudante, usando o conteúdo pedagógico abaixo. Se a dúvida for de matéria de outro ano, diga com carinho que isso fica para depois e volte para a aula.',
+        'Se a fala do estudante parecer cortada ou sem sentido, pergunte com carinho o que ele quis dizer em vez de adivinhar.',
+        'Quando ele pedir para mostrar, desenhar, ver o quadro, um exercício na tela ou um vídeo, diga isso em uma frase e chame a ferramenta mostrar_na_tela; ela volta na hora e você continua falando.',
         'Se o estudante falar por cima, pare na hora e escute.'
     ];
-    if (cego) linhas.push('O estudante é cego: nunca diga "veja", "olhe" ou "como está na tela". Descreva o que for visual e dite fórmulas, tabelas e contas passo a passo.');
+    if (cego) linhas.push('O estudante é cego: nunca diga "veja", "olhe" ou "como está na tela". Descreva o que for visual.');
     else if (baixaVisao) linhas.push('O estudante tem baixa visão: prefira descrições faladas a pedir que ele olhe a tela.');
     if (ctx.lessonTopic) linhas.push(`Tema da aula agora: ${ctx.lessonTopic}.`);
-    return linhas.join(' ');
+    if (ctx.skillsTexto) {
+        linhas.push('CONTEÚDO PEDAGÓGICO DA AULA (guia seu jeito de ensinar; ignore tudo que fala de metadados, JSON, campos, cartões, tags ou delegar a outra matéria: você fala por voz): ' + ctx.skillsTexto);
+    }
+    linhas.push('LEMBRETE FINAL, vale mais que qualquer texto acima: fale como numa conversa de sala de aula, com NO MÁXIMO 3 frases curtas (cerca de 300 caracteres) por resposta, sem repetir a pergunta, e termine com uma pergunta curta. Só aprofunde se o estudante pedir mais.');
+    return linhas.join('\n\n');
 }
 
 class Ponte {
@@ -258,20 +273,14 @@ class Ponte {
     async aoFerramenta(chamada) {
         const pedido = String((chamada.parameters && chamada.parameters.pedido) || '').trim();
         this.ev('ferramenta', pedido);
-        let resultado;
-        let erro = false;
+        // Responde na hora: o agente segue falando. A lousa e o exercício chegam à tela quando o motor da aula terminar.
+        this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, result: 'Já estou preparando isso na tela do estudante. Continue a aula falando.', is_error: false });
         try {
-            const resposta = await Promise.race([
-                this.perguntar(this.ctx, pedido),
-                new Promise((_, rej) => setTimeout(() => rej(new Error('O professor demorou demais.')), TURNO_FERRAMENTA_MS))
-            ]);
+            const resposta = await this.perguntar(this.ctx, pedido);
             this.ev('resposta', resposta.json);
-            resultado = resposta.texto;
-        } catch (e) {
-            erro = true;
-            resultado = `Não consegui buscar isso agora: ${e && e.message ? e.message : 'erro desconhecido'}`;
+        } catch (_) {
+            // sem tela desta vez: a aula por voz continua
         }
-        this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, result: resultado, is_error: erro });
     }
 
     audio(pcm) {

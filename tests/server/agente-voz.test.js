@@ -23,7 +23,7 @@ test('o prompt do professor de voz leva série, matéria, tema, perfil visual e 
     assert.match(prompt, /Matemática/);
     assert.match(prompt, /6º ano do Ensino Fundamental/);
     assert.match(prompt, /Frações/);
-    assert.match(prompt, /pedir_ao_professor/);
+    assert.match(prompt, /mostrar_na_tela/);
     assert.match(prompt, /cego/i);
     assert.doesNotMatch(prompt, /undefined|null/);
 
@@ -40,8 +40,8 @@ test('a voz do professor segue o gênero dele, só com vozes de português do Br
     assert.ok(agenteVoz.VOZES.female.includes(agenteVoz.escolherVoz(undefined)));
 });
 
-test('a ferramenta do agente só aceita o pedido do estudante', () => {
-    assert.equal(agenteVoz.FERRAMENTA.name, 'pedir_ao_professor');
+test('a ferramenta do agente só prepara a tela e volta na hora', () => {
+    assert.equal(agenteVoz.FERRAMENTA.name, 'mostrar_na_tela');
     assert.deepEqual(agenteVoz.FERRAMENTA.parameters.required, ['pedido']);
     assert.equal(agenteVoz.FERRAMENTA.expects_response, true);
 });
