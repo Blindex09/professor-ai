@@ -125,9 +125,11 @@ public class MainActivity extends Activity {
     private boolean confirmDeleteAllConversations;
     private boolean suppressConversationSave;
     private boolean livePaused;
-    private int liveSilentHolds;
-    private String heldLiveText = "";
-    private int heldLiveCount;
+    private AgenteVoz agenteVoz;
+    private String fastTurnUser = "";
+    private final StringBuilder fastTurnReply = new StringBuilder();
+    private boolean fastToolTurn;
+    private boolean fastIgnoreReplyText;
     private Button stopLiveButton;
     private Button clearAllConversationsButton;
 
@@ -240,15 +242,8 @@ public class MainActivity extends Activity {
 
     private TextToSpeech voice;
     private SpeechRecognizer speechRecognizer;
-    private final BargeInAudioMonitor bargeInMonitor = new BargeInAudioMonitor();
-    private final LiveVoiceTurnRecorder liveTurnRecorder = new LiveVoiceTurnRecorder();
     private final Runnable voiceSilenceCheckRunnable = this::checkVoiceSilenceTimeout;
-    private final Runnable silentHoldTimeoutRunnable = this::sendHeldLiveTextNow;
     private boolean teacherSpeakingNow;
-    private boolean transcribingLiveTurn;
-    private boolean serverLiveSttAvailable = true;
-    private int sttConsecutiveFailures;
-    private int activeSttRequestId;
     private UiAccessibilityHelper.Palette palette = UiAccessibilityHelper.palette(false);
     private LinearLayout page;
     private ScrollView classroomScrollView;
@@ -752,7 +747,6 @@ public class MainActivity extends Activity {
         saveDrafts();
         boolean wasLive = liveVoiceMode || livePaused;
         liveVoiceMode = false;
-        stopBargeInMonitor();
         stopLiveVoiceMode("");
         livePaused = wasLive;
         stopAndReleaseVideo();
@@ -2712,7 +2706,127 @@ public class MainActivity extends Activity {
     }
 
     private boolean isStudentListeningNow() {
-        return voiceSession.isActive() || liveTurnRecorder.isRunning() || transcribingLiveTurn;
+        return voiceSession.isActive();
+    }
+
+    private boolean fastVoiceActive() {
+        return agenteVoz != null && agenteVoz.ativo();
+    }
+
+    /** Conversa ao vivo = voz rápida: o microfone fica aberto e o professor responde em fluxo (ver AgenteVoz). */
+    private void startFastVoice() {
+        if (destroyed || fastVoiceActive() || screen != Screen.TAB_CLASSROOM) return;
+        SchoolCurriculum.Subject currentSubject = SchoolCurriculum.subjectAt(grade, subject);
+        JSONObject ctx = new JSONObject();
+        try {
+            ctx.put("grade", SchoolCurriculum.GRADES[grade]);
+            ctx.put("subject", currentSubject != null ? currentSubject.name : "auto");
+            ctx.put("mode", currentMode());
+            ctx.put("lessonTopic", lessonTopic);
+            ctx.put("studentId", studentId);
+            ctx.put("visionMode", UiAccessibilityHelper.visionModeKeyAt(visionModeIndex));
+            ctx.put("explanationStyle", UiAccessibilityHelper.explanationStyleKeyAt(explanationStyleIndex));
+            if (activeLessonSession != null) {
+                ctx.put("lessonStage", activeLessonSession.currentStageKey());
+                ctx.put("lessonStageTitle", activeLessonSession.currentStageTitle());
+            }
+            if (learnerProfile != null) ctx.put("learnerProfile", learnerProfile.toServerJson());
+        } catch (JSONException ignored) { }
+        liveVoiceMode = true;
+        livePaused = false;
+        fastTurnUser = "";
+        fastTurnReply.setLength(0);
+        fastToolTurn = false;
+        fastIgnoreReplyText = false;
+        agenteVoz = new AgenteVoz(this, serverUrl, new AgenteVoz.Ouvinte() {
+            @Override public void abriu() {
+                if (destroyed || !liveVoiceMode) return;
+                setVisualStatus("Conversa ao vivo ativa. Pode falar, o professor está ouvindo. Falar por cima corta a fala dele.");
+                updateVoiceListeningUi();
+            }
+
+            @Override public void voce(String texto) {
+                if (destroyed || !liveVoiceMode) return;
+                flushFastDirectTurn();
+                fastTurnUser = texto == null ? "" : texto.trim();
+                fastTurnReply.setLength(0);
+                fastToolTurn = false;
+                fastIgnoreReplyText = false;
+                refreshLiveTranscriptView(fastTurnUser);
+                if (!fastTurnUser.isEmpty()) {
+                    learnerProfile.recordStudentTurn(fastTurnUser, true, lessonTopic);
+                    saveLearnerProfile();
+                    if (activeLessonSession != null) {
+                        activeLessonSession.recordStudentInteraction();
+                        saveLessonSession();
+                    }
+                }
+            }
+
+            @Override public void professor(String texto) {
+                if (destroyed || !liveVoiceMode || fastIgnoreReplyText) return;
+                if (texto != null && !texto.trim().isEmpty()) {
+                    if (fastTurnReply.length() > 0) fastTurnReply.append(' ');
+                    fastTurnReply.append(texto.trim());
+                    mainHandler.removeCallbacks(flushFastDirectTurnRunnable);
+                    mainHandler.postDelayed(flushFastDirectTurnRunnable, 1800L);
+                }
+            }
+
+            @Override public void ferramenta(String pedido) {
+                if (destroyed || !liveVoiceMode) return;
+                fastToolTurn = true;
+                fastTurnReply.setLength(0);   // a frase de "já vejo isso" não vira resposta no histórico
+                mainHandler.removeCallbacks(flushFastDirectTurnRunnable);
+                setVisualStatus("O professor está preparando a resposta da aula...");
+            }
+
+            @Override public void resposta(JSONObject respostaJson) {
+                if (destroyed || !liveVoiceMode) return;
+                TutorClient.Result result = TutorClient.parseAskResponse(respostaJson.toString());
+                fastIgnoreReplyText = true;   // o que o agente fala agora é a própria resposta, que já está na conversa
+                if (!result.ok) return;
+                String pergunta = fastTurnUser.isEmpty() ? "(pergunta falada)" : fastTurnUser;
+                SchoolCurriculum.Subject current = SchoolCurriculum.subjectAt(grade, subject);
+                applyTutorResult(result, pergunta, currentMode(), true, grade, subject, current,
+                    activeTrailStepId, activeLessonSession, true);
+                fastTurnUser = "";
+            }
+
+            @Override public void interrompeu() {
+                if (destroyed) return;
+                fastIgnoreReplyText = false;
+                if (page != null) performTapHaptic(page);
+            }
+
+            @Override public void caiu(String motivo) {
+                if (destroyed) return;
+                flushFastDirectTurn();
+                liveVoiceMode = false;
+                livePaused = false;
+                updateVoiceListeningUi();
+                setStatus(motivo == null || motivo.isEmpty() ? "A conversa ao vivo terminou." : motivo);
+            }
+        });
+        setVisualStatus("Abrindo a conversa ao vivo...");
+        updateVoiceListeningUi();
+        agenteVoz.iniciar(ctx);
+    }
+
+    private final Runnable flushFastDirectTurnRunnable = this::flushFastDirectTurn;
+
+    /** Resposta que o professor deu sem buscar nada (papo de sala): entra no histórico da conversa. */
+    private void flushFastDirectTurn() {
+        mainHandler.removeCallbacks(flushFastDirectTurnRunnable);
+        if (fastToolTurn || fastTurnReply.length() == 0) return;
+        String reply = fastTurnReply.toString();
+        fastTurnReply.setLength(0);
+        SchoolCurriculum.Subject current = SchoolCurriculum.subjectAt(grade, subject);
+        String name = current != null ? TeacherFaculty.forSubject(current.name).name : TeacherFaculty.FALLBACK.name;
+        if (!fastTurnUser.isEmpty()) appendHistory("user", fastTurnUser, "Você (por voz)");
+        appendHistory("assistant", reply, name);
+        fastTurnUser = "";
+        updateClassroomUi();
     }
 
     private void toggleLiveClassroomVoice() {
@@ -2730,248 +2844,15 @@ public class MainActivity extends Activity {
             return;
         }
         saveDrafts();
-        liveVoiceMode = true;
-        livePaused = false;
-        activeLiveUtteranceId = "";
-        serverLiveSttAvailable = true;
-        sttConsecutiveFailures = 0;
-        resumeLiveClassroomListening();
+        startFastVoice();
     }
 
-    private void resumeLiveClassroomListening() {
-        if (destroyed || !liveVoiceMode || loading || screen != Screen.TAB_CLASSROOM || isStudentListeningNow()) {
-            return;
-        }
+    /** Botão "Interromper professor": corta a leitura em voz alta (a conversa ao vivo se interrompe falando por cima). */
+    private void interruptTeacherAndListen(boolean unused) {
+        if (destroyed || screen != Screen.TAB_CLASSROOM) return;
         stopAllVoicePlayback();
-        long patienceMs = UiAccessibilityHelper.voicePatienceMsAt(voicePatienceIndex);
-        if (!heldLiveText.isEmpty()) {
-            mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-            mainHandler.postDelayed(silentHoldTimeoutRunnable, 2500L);
-        }
-        if (serverLiveSttAvailable && hasMicPermission()) {
-            activeVoiceTarget = VOICE_TARGET_CLASSROOM;
-            long endpointMs = UiAccessibilityHelper.voiceEndpointMsAt(voicePatienceIndex);
-            boolean started = liveTurnRecorder.start(endpointMs, new LiveVoiceTurnRecorder.Listener() {
-                @Override public void onSpeechStarted() {
-                    if (destroyed || !liveVoiceMode) return;
-                    mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-                    updateVoiceListeningUi();
-                    refreshLiveTranscriptView(heldLiveText);
-                    setVisualStatus("Ouvindo você falar... pode continuar no seu ritmo.");
-                }
-
-                @Override public void onTurnCaptured(byte[] wavBytes, long speechDurationMs, boolean manualFinish) {
-                    handleCapturedLiveAudioTurn(wavBytes, speechDurationMs, manualFinish);
-                }
-
-                @Override public void onRecorderUnavailable() {
-                    if (destroyed) return;
-                    serverLiveSttAvailable = false;
-                    updateVoiceListeningUi();
-                    if (liveVoiceMode && screen == Screen.TAB_CLASSROOM && !loading) {
-                        startLegacySpeechRecognizerLiveTurn();
-                    }
-                }
-            });
-            if (started) {
-                String patienceSeconds = String.format(Locale.getDefault(), "%.1f", patienceMs / 1000.0);
-                setVisualStatus("Conversa ao vivo ativa (silenciosa, sem bipes; pausa de até "
-                    + patienceSeconds + " s). Pode falar no seu ritmo — só respondo quando você terminar.");
-                updateVoiceListeningUi();
-                return;
-            }
-            serverLiveSttAvailable = false;
-        }
-        startLegacySpeechRecognizerLiveTurn();
-    }
-
-    private void startLegacySpeechRecognizerLiveTurn() {
-        if (destroyed || !liveVoiceMode || loading || screen != Screen.TAB_CLASSROOM || voiceSession.isActive()) {
-            return;
-        }
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            liveVoiceMode = false;
-            updateVoiceListeningUi();
-            dictateFor(DICTATION,
-                "Fale com calma sua dúvida ou o assunto da escola",
-                "Ditado indisponível neste aparelho. Escreva no campo de texto.");
-            return;
-        }
-        activeVoiceTarget = VOICE_TARGET_CLASSROOM;
-        long patienceMs = UiAccessibilityHelper.voicePatienceMsAt(voicePatienceIndex);
-        voiceSession.start(draft, patienceMs, System.currentTimeMillis(), true);
-        String patienceSeconds = String.format(Locale.getDefault(), "%.1f", patienceMs / 1000.0);
-        setVisualStatus("Conversa ao vivo ativa (pausa de até " + patienceSeconds
-            + " s). Pode falar no seu ritmo — só respondo quando você terminar.");
-        updateVoiceListeningUi();
-        startRecognizerSegment();
-        mainHandler.removeCallbacks(voiceSilenceCheckRunnable);
-        mainHandler.postDelayed(voiceSilenceCheckRunnable, 250L);
-    }
-
-    private void handleCapturedLiveAudioTurn(byte[] wavBytes, long speechDurationMs, boolean manualFinish) {
-        if (destroyed || !liveVoiceMode || screen != Screen.TAB_CLASSROOM) {
-            transcribingLiveTurn = false;
-            updateVoiceListeningUi();
-            return;
-        }
-        if (wavBytes == null || wavBytes.length <= 44) {
-            updateVoiceListeningUi();
-            if (speechDurationMs >= LiveVoiceVad.MIN_VALID_SPEECH_MS) {
-                askStudentToClarify(GenerousVoiceSession.UtteranceClarity.UNINTELLIGIBLE_SOUND, "", true);
-            } else {
-                mainHandler.postDelayed(this::resumeLiveClassroomListening, 200L);
-            }
-            return;
-        }
-
-        final int sttReqId = ++activeSttRequestId;
-        final String targetServer = serverUrl;
-        transcribingLiveTurn = true;
-        updateVoiceListeningUi();
-        setVisualStatus("Entendendo o que você falou...");
-
-        networkExecutor.execute(() -> {
-            TutorClient.SttResult stt = TutorClient.transcribeAudio(targetServer, wavBytes);
-            runOnUiThread(() -> {
-                if (destroyed || sttReqId != activeSttRequestId) {
-                    return;
-                }
-                transcribingLiveTurn = false;
-                updateVoiceListeningUi();
-                if (!liveVoiceMode || screen != Screen.TAB_CLASSROOM || loading) {
-                    return;
-                }
-                if (stt.serviceUnavailable) {
-                    sttConsecutiveFailures++;
-                    if (sttConsecutiveFailures >= 2) {
-                        serverLiveSttAvailable = false;
-                        setVisualStatus("Usando reconhecimento de voz do aparelho...");
-                        startLegacySpeechRecognizerLiveTurn();
-                    } else {
-                        setVisualStatus("Preparando o reconhecimento de voz no computador... pode repetir.");
-                        mainHandler.postDelayed(this::resumeLiveClassroomListening, 1500L);
-                    }
-                    return;
-                }
-                sttConsecutiveFailures = 0;
-                if (!stt.ok) {
-                    setVisualStatus(stt.error.isEmpty()
-                        ? "Não consegui entender o áudio agora. Pode falar novamente."
-                        : stt.error);
-                    mainHandler.postDelayed(this::resumeLiveClassroomListening, 600L);
-                    return;
-                }
-                String transcript = stt.text == null ? "" : stt.text.trim();
-                if (!stt.speechDetected || transcript.isEmpty()) {
-                    if (manualFinish || speechDurationMs >= 400L) {
-                        askStudentToClarify(
-                            GenerousVoiceSession.UtteranceClarity.UNINTELLIGIBLE_SOUND,
-                            "",
-                            true
-                        );
-                    } else {
-                        resumeLiveClassroomListening();
-                    }
-                    return;
-                }
-                String combined = !lastHalfSpokenPromptedText.isEmpty()
-                    ? (lastHalfSpokenPromptedText + " " + transcript)
-                    : transcript;
-                if (!heldLiveText.isEmpty()) {
-                    combined = heldLiveText + " " + combined;
-                    heldLiveText = "";
-                    mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-                }
-                if (!manualFinish && heldLiveCount < 3
-                        && GenerousVoiceSession.shouldHoldTranscript(combined, voicePatienceIndex)) {
-                    heldLiveCount++;
-                    heldLiveText = combined;
-                    refreshLiveTranscriptView(combined);
-                    setVisualStatus("Estou esperando você terminar de falar...");
-                    resumeLiveClassroomListening();
-                    mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-                    // Frase que parece completa (so falta pontuacao): espera pouco; fragmento solto: espera o tempo todo.
-                    boolean looksComplete = combined.trim().split("\\s+").length >= 4
-                        && !GenerousVoiceSession.endsUnfinished(combined);
-                    long holdMs = looksComplete
-                        ? Math.min(2500L, UiAccessibilityHelper.voiceHoldMsAt(voicePatienceIndex))
-                        : UiAccessibilityHelper.voiceHoldMsAt(voicePatienceIndex);
-                    mainHandler.postDelayed(silentHoldTimeoutRunnable, holdMs);
-                    return;
-                }
-                heldLiveCount = 0;
-                float sttConfidence = (stt.avgLogprob <= -1.05 || stt.noSpeechProb >= 0.62) ? 0.30f : 0.92f;
-                handleClassroomVoiceTranscript(combined, sttConfidence, manualFinish, true);
-            });
-        });
-    }
-
-    /** Sends text held back during a long pause, once the silence timeout expires. */
-    private void sendHeldLiveTextNow() {
-        mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-        String held = heldLiveText == null ? "" : heldLiveText.trim();
-        heldLiveText = "";
-        heldLiveCount = 0;
-        if (held.isEmpty() || destroyed || !liveVoiceMode || screen != Screen.TAB_CLASSROOM || loading) {
-            return;
-        }
-        handleClassroomVoiceTranscript(held, 0.92f, true, true);
-    }
-
-    /** Tells the model the student cut the teacher off, so it does not assume everything was heard. */
-    private void markLastTeacherTurnInterrupted() {
-        final String mark = " (você interrompeu o professor aqui)";
-        for (int i = history.size() - 1; i >= 0; i--) {
-            TutorClient.Turn turn = history.get(i);
-            if ("user".equals(turn.role)) return;
-            if (turn.text.endsWith(mark)) return;
-            history.set(i, new TutorClient.Turn(turn.role, turn.text + mark, turn.speaker));
-            saveActiveConversation();
-            return;
-        }
-    }
-
-    private void stopBargeInMonitor() {
-        bargeInMonitor.stop();
-    }
-
-    private void startBargeInMonitorIfEligible() {
-        if (destroyed || !teacherSpeakingNow || !liveVoiceMode || screen != Screen.TAB_CLASSROOM
-                || loading || isStudentListeningNow() || !hasMicPermission()) {
-            return;
-        }
-        bargeInMonitor.start(() -> interruptTeacherAndListen(true));
-    }
-
-    private void interruptTeacherAndListen(boolean fromVoiceBargeIn) {
-        if (destroyed || loading || screen != Screen.TAB_CLASSROOM) {
-            return;
-        }
-        boolean teacherWasSpeaking = teacherSpeakingNow;
-        stopBargeInMonitor();
-        stopAllVoicePlayback();
-        if (teacherWasSpeaking) {
-            markLastTeacherTurnInterrupted();
-        }
-        if (page != null) {
-            performTapHaptic(page);
-        }
-        if (!hasMicPermission()) {
-            if (Build.VERSION.SDK_INT >= 23) {
-                requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, MIC_PERMISSION_REQUEST);
-            }
-            setStatus("Permita o uso do microfone para interromper e falar com o Professor AI.");
-            return;
-        }
-        liveVoiceMode = true;
-        activeLiveUtteranceId = "";
-        resumeLiveClassroomListening();
-        if (isStudentListeningNow()) {
-            setVisualStatus(fromVoiceBargeIn
-                ? "Você assumiu a fala. Pode falar bem devagar — só respondo quando você terminar."
-                : "Professor interrompido. Pode falar bem devagar — só respondo quando você terminar.");
-        }
+        if (page != null) performTapHaptic(page);
+        setVisualStatus("Leitura interrompida.");
     }
 
     private void pauseLiveVoiceMode(String statusMessage) {
@@ -2985,18 +2866,17 @@ public class MainActivity extends Activity {
     }
 
     private void stopLiveVoiceMode(String statusMessage) {
+        flushFastDirectTurn();
         liveVoiceMode = false;
         livePaused = false;
         resumeLiveAfterVideo = false;
-        lastHalfSpokenPromptedText = "";
-        pendingLowConfidenceText = "";
-        heldLiveText = "";
-        heldLiveCount = 0;
-        liveSilentHolds = 0;
-        mainHandler.removeCallbacks(silentHoldTimeoutRunnable);
-        activeSttRequestId++;
-        transcribingLiveTurn = false;
-        liveTurnRecorder.cancel();
+        fastTurnUser = "";
+        fastTurnReply.setLength(0);
+        fastToolTurn = false;
+        if (agenteVoz != null) {
+            agenteVoz.parar();
+            agenteVoz = null;
+        }
         stopAllVoicePlayback();
         cancelVoiceListening("");
         updateVoiceListeningUi();
@@ -3006,9 +2886,6 @@ public class MainActivity extends Activity {
     }
 
     private void stopListeningTurnOnly() {
-        activeSttRequestId++;
-        transcribingLiveTurn = false;
-        liveTurnRecorder.cancel();
         String preserved = voiceSession.currentText();
         int target = activeVoiceTarget;
         voiceSession.cancel();
@@ -3029,7 +2906,6 @@ public class MainActivity extends Activity {
                     || "tutor-speech".equals(utteranceId)
                     || utteranceId.startsWith("host-return-")) {
                 teacherSpeakingNow = false;
-                stopBargeInMonitor();
                 updateVoiceListeningUi();
             }
             if (isStudentListeningNow()) {
@@ -3045,35 +2921,19 @@ public class MainActivity extends Activity {
                 pendingHostReturnWaitForVideo = false;
                 applyVoiceSettingsForSubject(returnSubj);
                 if (screen == Screen.TAB_CLASSROOM && !loading && !returnText.isEmpty()) {
-                    if (liveVoiceMode) {
-                        speakLiveAnswer(returnText, waitVideo);
-                    } else if (waitVideo) {
+                    if (waitVideo) {
                         speakAutoVideoIntro(returnText);
                     } else if (autoRead && voiceReady && voice != null) {
                         voice.speak(returnText, TextToSpeech.QUEUE_FLUSH, null,
                             "host-return-" + (++liveUtteranceSeq));
                     }
-                } else if (liveVoiceMode && screen == Screen.TAB_CLASSROOM && !loading && !isStudentListeningNow()) {
-                    resumeLiveClassroomListening();
                 }
                 return;
             }
             if (utteranceId.equals(activeAutoVideoUtteranceId)) {
                 activeAutoVideoUtteranceId = "";
                 autoVideoSpeechFinished = true;
-                if (!maybeOpenPreloadedVideo()) {
-                    if (liveVoiceMode && activeAutoVideoRequestId > 0 && screen == Screen.TAB_CLASSROOM) {
-                        setVisualStatus("Preparando vídeo educativo da aula na sua tela...");
-                    }
-                }
-                return;
-            }
-            if (!liveVoiceMode || screen != Screen.TAB_CLASSROOM || loading || isStudentListeningNow()) {
-                return;
-            }
-            if (utteranceId.equals(activeLiveUtteranceId)) {
-                activeLiveUtteranceId = "";
-                resumeLiveClassroomListening();
+                maybeOpenPreloadedVideo();
             }
         }, delayMs);
     }
@@ -3114,7 +2974,6 @@ public class MainActivity extends Activity {
     private void releaseNeuralPlayerOnly() {
         activeSpeechRequestId++;
         teacherSpeakingNow = false;
-        stopBargeInMonitor();
         abandonNeuralAudioFocus();
         if (neuralVoicePlayer != null) {
             try {
@@ -3135,7 +2994,6 @@ public class MainActivity extends Activity {
 
     private void stopAllVoicePlayback() {
         teacherSpeakingNow = false;
-        stopBargeInMonitor();
         activeLiveUtteranceId = "";
         activeAutoVideoUtteranceId = "";
         activeGuestUtteranceId = "";
@@ -3152,50 +3010,6 @@ public class MainActivity extends Activity {
     private void playTeacherSpeech(String textToSpeak, String subjectName,
             Runnable onComplete, Runnable onFallbackToLocalTts) {
         playTeacherSpeech(textToSpeak, subjectName, onComplete, onFallbackToLocalTts, null, 280L);
-    }
-
-    /** Fala a resposta frase a frase: a primeira toca assim que fica pronta, as demais ja vem sendo geradas. */
-    private void playTeacherSpeechChunked(String fullText, String subjectName,
-            Runnable onComplete, Runnable onFallbackToLocalTts) {
-        final List<String> chunks = SpeechChunker.split(fullText);
-        if (!useHumanServerVoice || chunks.size() <= 1) {
-            playTeacherSpeech(fullText, subjectName, onComplete, onFallbackToLocalTts);
-            return;
-        }
-        final String targetServer = serverUrl;
-        final String cleanSubject = subjectName == null ? "" : subjectName.trim();
-        final TeacherFaculty.TeacherProfile teacher = !cleanSubject.isEmpty()
-            ? TeacherFaculty.forSubject(cleanSubject)
-            : TeacherFaculty.FALLBACK;
-        final float rate = TeacherFaculty.effectiveRate(
-            UiAccessibilityHelper.speechRateAt(speechRateIndex), teacher, distinctTeacherVoices);
-        final List<Future<byte[]>> futures = new ArrayList<>();
-        for (final String chunk : chunks) {
-            futures.add(ttsPrefetchExecutor.submit((Callable<byte[]>) () ->
-                TutorClient.synthesizeSpeech(targetServer, chunk, cleanSubject, rate)));
-        }
-        playTeacherChunk(chunks, futures, 0, cleanSubject, onComplete, onFallbackToLocalTts);
-    }
-
-    private void playTeacherChunk(final List<String> chunks, final List<Future<byte[]>> futures,
-            final int index, final String subjectName, final Runnable onComplete,
-            final Runnable onFallbackToLocalTts) {
-        final boolean last = index >= chunks.size() - 1;
-        Runnable next = last
-            ? onComplete
-            : () -> playTeacherChunk(chunks, futures, index + 1, subjectName, onComplete, onFallbackToLocalTts);
-        Runnable fallback = () -> {
-            // Falhou no meio: o restante da resposta sai pela voz local do aparelho.
-            if (onFallbackToLocalTts == null) return;
-            if (index == 0) {
-                onFallbackToLocalTts.run();
-            } else {
-                StringBuilder rest = new StringBuilder();
-                for (int i = index; i < chunks.size(); i++) rest.append(chunks.get(i)).append(' ');
-                speakLiveAnswerLocalTts(rest.toString().trim(), false);
-            }
-        };
-        playTeacherSpeech(chunks.get(index), subjectName, next, fallback, futures.get(index), last ? 280L : 40L);
     }
 
     private void playTeacherSpeech(String textToSpeak, String subjectName,
@@ -3280,7 +3094,6 @@ public class MainActivity extends Activity {
                         mp.start();
                         teacherSpeakingNow = true;
                         updateVoiceListeningUi();
-                        startBargeInMonitorIfEligible();
                     });
                     player.setOnCompletionListener(mp -> {
                         if (speechReqId != activeSpeechRequestId) return;
@@ -3314,97 +3127,12 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void speakLiveAnswer(String textToSpeak, boolean waitForAutoVideo) {
-        if (destroyed || isStudentListeningNow()) return;
-        stopListeningTurnOnly();
-        if (textToSpeak == null || textToSpeak.trim().isEmpty()) {
-            if (waitForAutoVideo) {
-                autoVideoSpeechFinished = true;
-                maybeOpenPreloadedVideo();
-            } else {
-                resumeLiveClassroomListening();
-            }
-            return;
-        }
-        SchoolCurriculum.Subject curSubj = SchoolCurriculum.subjectAt(grade, subject);
-        String subjName = curSubj != null ? curSubj.name : "";
-        setVisualStatus(waitForAutoVideo
-            ? "Professor apresentando vídeo da aula..."
-            : "Professor falando ao vivo... Pode falar a qualquer momento para interromper.");
-        updateVoiceListeningUi();
-
-        playTeacherSpeechChunked(
-            textToSpeak,
-            subjName,
-            () -> {
-                if (destroyed || isStudentListeningNow()) return;
-                if (waitForAutoVideo) {
-                    autoVideoSpeechFinished = true;
-                    if (!maybeOpenPreloadedVideo()) {
-                        if (liveVoiceMode && activeAutoVideoRequestId > 0 && screen == Screen.TAB_CLASSROOM) {
-                            setVisualStatus("Preparando vídeo educativo da aula na sua tela...");
-                        }
-                    }
-                } else if (liveVoiceMode && screen == Screen.TAB_CLASSROOM && !loading && !isStudentListeningNow()) {
-                    resumeLiveClassroomListening();
-                }
-            },
-            () -> speakLiveAnswerLocalTts(textToSpeak, waitForAutoVideo)
-        );
-    }
-
-    private void speakLiveAnswerLocalTts(String textToSpeak, boolean waitForAutoVideo) {
-        if (destroyed || isStudentListeningNow()) return;
-        if (!voiceReady || voice == null) {
-            if (waitForAutoVideo) {
-                autoVideoSpeechFinished = true;
-                maybeOpenPreloadedVideo();
-            } else {
-                setStatus("Resposta do professor exibida na conversa. Retomando escuta ao vivo...");
-                mainHandler.postDelayed(() -> resumeLiveClassroomListening(), 1500L);
-            }
-            return;
-        }
-        String utteranceId = waitForAutoVideo
-            ? ("auto-video-intro-" + (++liveUtteranceSeq))
-            : ("live-tutor-" + (++liveUtteranceSeq));
-        if (waitForAutoVideo) {
-            activeAutoVideoUtteranceId = utteranceId;
-            activeLiveUtteranceId = "";
-        } else {
-            activeLiveUtteranceId = utteranceId;
-            activeAutoVideoUtteranceId = "";
-        }
-        pendingSpeech = "";
-        applyVoiceSettings();
-        if (voice.speak(textToSpeak, TextToSpeech.QUEUE_FLUSH, null, utteranceId) == TextToSpeech.ERROR) {
-            activeLiveUtteranceId = "";
-            activeAutoVideoUtteranceId = "";
-            teacherSpeakingNow = false;
-            stopBargeInMonitor();
-            updateVoiceListeningUi();
-            if (waitForAutoVideo) {
-                autoVideoSpeechFinished = true;
-                maybeOpenPreloadedVideo();
-            } else {
-                setStatus("Não foi possível ler em voz alta. Retomando escuta ao vivo...");
-                mainHandler.postDelayed(() -> resumeLiveClassroomListening(), 1500L);
-            }
-        } else {
-            teacherSpeakingNow = true;
-            updateVoiceListeningUi();
-            startBargeInMonitorIfEligible();
-        }
-    }
-
     private void speakGuestThenHostReturn(String guestText, String guestSubjectName,
             String hostReturnText, String hostSubjectName, boolean waitForAutoVideo) {
         if (destroyed || isStudentListeningNow()) return;
         stopListeningTurnOnly();
         if (guestText == null || guestText.trim().isEmpty()) {
-            if (liveVoiceMode) {
-                speakLiveAnswer(hostReturnText, waitForAutoVideo);
-            } else if (waitForAutoVideo) {
+            if (waitForAutoVideo) {
                 autoVideoSpeechFinished = true;
                 maybeOpenPreloadedVideo();
             }
@@ -3421,9 +3149,7 @@ public class MainActivity extends Activity {
             () -> {
                 if (destroyed || screen != Screen.TAB_CLASSROOM || loading || isStudentListeningNow()) return;
                 if (hostReturnText != null && !hostReturnText.isEmpty()) {
-                    if (liveVoiceMode) {
-                        speakLiveAnswer(hostReturnText, waitForAutoVideo);
-                    } else if (waitForAutoVideo) {
+                    if (waitForAutoVideo) {
                         speakAutoVideoIntro(hostReturnText);
                     } else if (autoRead) {
                         playTeacherSpeech(hostReturnText, hostSubjectName, null, () -> {
@@ -3438,8 +3164,6 @@ public class MainActivity extends Activity {
                             }
                         });
                     }
-                } else if (liveVoiceMode && !isStudentListeningNow()) {
-                    resumeLiveClassroomListening();
                 }
             },
             () -> speakGuestThenHostReturnLocalTts(guestText, guestSubjectName,
@@ -3451,9 +3175,7 @@ public class MainActivity extends Activity {
             String hostReturnText, String hostSubjectName, boolean waitForAutoVideo) {
         if (destroyed || isStudentListeningNow()) return;
         if (!voiceReady || voice == null) {
-            if (liveVoiceMode) {
-                speakLiveAnswer(hostReturnText, waitForAutoVideo);
-            } else if (waitForAutoVideo) {
+            if (waitForAutoVideo) {
                 autoVideoSpeechFinished = true;
                 maybeOpenPreloadedVideo();
             }
@@ -3474,19 +3196,15 @@ public class MainActivity extends Activity {
             pendingHostReturnSubject = "";
             pendingHostReturnWaitForVideo = false;
             teacherSpeakingNow = false;
-            stopBargeInMonitor();
             updateVoiceListeningUi();
             applyVoiceSettingsForSubject(hostSubjectName);
-            if (liveVoiceMode) {
-                speakLiveAnswer(hostReturnText, waitForAutoVideo);
-            } else if (waitForAutoVideo) {
+            if (waitForAutoVideo) {
                 autoVideoSpeechFinished = true;
                 maybeOpenPreloadedVideo();
             }
         } else {
             teacherSpeakingNow = true;
             updateVoiceListeningUi();
-            startBargeInMonitorIfEligible();
         }
     }
 
@@ -3527,7 +3245,6 @@ public class MainActivity extends Activity {
                 } else {
                     teacherSpeakingNow = true;
                     updateVoiceListeningUi();
-                    startBargeInMonitorIfEligible();
                 }
             }
         );
@@ -3645,10 +3362,6 @@ public class MainActivity extends Activity {
                     voiceSession.finishNow();
                     stopRecognizerInternal();
                     setStatus("Escuta encerrada por falha no reconhecimento. Revise o texto capturado e toque em Enviar.");
-                } else if (liveVoiceMode) {
-                    stopListeningTurnOnly();
-                    setVisualStatus("Ajustando microfone na conversa ao vivo...");
-                    mainHandler.postDelayed(() -> resumeLiveClassroomListening(), 1200L);
                 } else {
                     cancelVoiceListening("Não foi possível captar áudio agora. Tente novamente ou escreva no campo de texto.");
                 }
@@ -3728,27 +3441,16 @@ public class MainActivity extends Activity {
 
     private void refreshLiveTranscriptView(String spokenText) {
         if (liveTranscriptView == null) return;
-        boolean listeningInClassroom = (voiceSession.isActive() && activeVoiceTarget == VOICE_TARGET_CLASSROOM)
-            || (liveVoiceMode && screen == Screen.TAB_CLASSROOM && (liveTurnRecorder.isRunning() || transcribingLiveTurn));
         String clean = spokenText == null ? "" : spokenText.trim();
-        if (!listeningInClassroom && clean.isEmpty()) {
-            liveTranscriptView.setVisibility(View.GONE);
-            return;
-        }
-        if (transcribingLiveTurn) {
-            liveTranscriptView.setText("Entendendo o que você falou...");
+        if (liveVoiceMode && screen == Screen.TAB_CLASSROOM) {
+            liveTranscriptView.setText(clean.isEmpty()
+                ? "Conversa ao vivo: pode falar, o professor está ouvindo."
+                : "Você disse: " + clean);
             liveTranscriptView.setVisibility(View.VISIBLE);
-        } else if (!clean.isEmpty()) {
-            liveTranscriptView.setText("Você está falando: " + clean);
-            liveTranscriptView.setVisibility(View.VISIBLE);
-        } else if (liveTurnRecorder.isRunning() && liveTurnRecorder.hasCapturedSpeech()) {
-            liveTranscriptView.setText("Ouvindo você falar... faça uma pausa ou toque em Terminei de falar.");
-            liveTranscriptView.setVisibility(View.VISIBLE);
-        } else if (liveTurnRecorder.isRunning()) {
-            liveTranscriptView.setText("Escutando ao vivo em silêncio: pode falar com calma...");
-            liveTranscriptView.setVisibility(View.VISIBLE);
-        } else if (listeningInClassroom) {
-            liveTranscriptView.setText("Escutando ao vivo: pode falar com calma...");
+        } else if (voiceSession.isActive() && activeVoiceTarget == VOICE_TARGET_CLASSROOM) {
+            liveTranscriptView.setText(clean.isEmpty()
+                ? "Escutando: pode falar com calma..."
+                : "Você está falando: " + clean);
             liveTranscriptView.setVisibility(View.VISIBLE);
         } else {
             liveTranscriptView.setVisibility(View.GONE);
@@ -3823,20 +3525,6 @@ public class MainActivity extends Activity {
     }
 
     private void finalizeVoiceSessionNow() {
-        if (liveTurnRecorder.isRunning()) {
-            if (!liveTurnRecorder.hasCapturedSpeech() && !heldLiveText.isEmpty()) {
-                liveTurnRecorder.cancel();
-                sendHeldLiveTextNow();
-                return;
-            }
-            setVisualStatus("Processando sua fala...");
-            liveTurnRecorder.finishNow();
-            return;
-        }
-        if (!heldLiveText.isEmpty()) {
-            sendHeldLiveTextNow();
-            return;
-        }
         finalizeVoiceSessionNow(true);
     }
 
@@ -3845,7 +3533,7 @@ public class MainActivity extends Activity {
         int target = activeVoiceTarget;
         boolean unintelligibleOnly = voiceSession.hadUnintelligibleAudioOnly();
         float lowestConf = voiceSession.getLowestConfidence();
-        boolean wasLive = voiceSession.isLiveMode();
+        boolean wasLive = false;
         String finalText = voiceSession.finishNow().trim();
         stopRecognizerInternal();
 
@@ -3857,9 +3545,6 @@ public class MainActivity extends Activity {
                         "",
                         wasLive
                     );
-                } else if (wasLive && liveVoiceMode) {
-                    setStatus("Não ouvi nenhuma frase ainda. Pode falar com calma quando quiser.");
-                    resumeLiveClassroomListening();
                 } else {
                     setStatus("Não ouvi nenhuma frase ainda. Toque para falar novamente quando quiser.");
                 }
@@ -3941,10 +3626,6 @@ public class MainActivity extends Activity {
 
         lastHalfSpokenPromptedText = "";
         pendingLowConfidenceText = "";
-        if (wasLive) {
-            submitSpokenLiveQuestion(finalText);
-            return;
-        }
         draft = finalText;
         if (question != null) {
             question.setText(finalText);
@@ -3973,10 +3654,7 @@ public class MainActivity extends Activity {
             scrollClassroomToView(conversationContainer.getChildAt(targetIdx));
         }
 
-        if (resumeLive && liveVoiceMode) {
-            setVisualStatus(prompt);
-            speakLiveAnswer(prompt, false);
-        } else if (autoRead) {
+        if (autoRead) {
             setVisualStatus(prompt);
             playTeacherSpeech(prompt, subjName, null, () -> speakText(prompt));
         } else {
@@ -3986,9 +3664,10 @@ public class MainActivity extends Activity {
 
     private void destroySpeechRecognizer() {
         mainHandler.removeCallbacks(voiceSilenceCheckRunnable);
-        activeSttRequestId++;
-        transcribingLiveTurn = false;
-        liveTurnRecorder.cancel();
+        if (agenteVoz != null) {
+            agenteVoz.parar();
+            agenteVoz = null;
+        }
         voiceSession.cancel();
         activeVoiceTarget = VOICE_TARGET_NONE;
         if (speechRecognizer != null) {
@@ -4001,10 +3680,9 @@ public class MainActivity extends Activity {
 
     private void updateVoiceListeningUi() {
         boolean legacyListening = voiceSession.isActive();
-        boolean continuousListening = liveTurnRecorder.isRunning();
-        boolean listening = legacyListening || continuousListening;
+        boolean listening = legacyListening || liveVoiceMode;
         if (interruptTeacherButton != null) {
-            interruptTeacherButton.setVisibility(teacherSpeakingNow && !listening && !transcribingLiveTurn
+            interruptTeacherButton.setVisibility(teacherSpeakingNow && !listening
                 && !loading && screen == Screen.TAB_CLASSROOM
                 ? View.VISIBLE : View.GONE);
         }
@@ -4018,16 +3696,15 @@ public class MainActivity extends Activity {
             stopLiveButton.setVisibility(liveVoiceMode || livePaused ? View.VISIBLE : View.GONE);
         }
         if (finishVoiceButton != null) {
-            boolean showFinish = (legacyListening && activeVoiceTarget == VOICE_TARGET_CLASSROOM)
-                || (continuousListening && (liveTurnRecorder.hasCapturedSpeech() || !heldLiveText.isEmpty()));
+            boolean showFinish = legacyListening && activeVoiceTarget == VOICE_TARGET_CLASSROOM;
             finishVoiceButton.setVisibility(showFinish ? View.VISIBLE : View.GONE);
         }
         refreshLiveTranscriptView(legacyListening && activeVoiceTarget == VOICE_TARGET_CLASSROOM
             ? voiceSession.currentText()
-            : heldLiveText);
+            : "");
         if (classroomStatePillView != null) {
             classroomStatePillView.setText(UiAccessibilityHelper.classroomStateLabel(
-                loading || transcribingLiveTurn, liveVoiceMode, listening, !exercisePrompt.isEmpty()));
+                loading, liveVoiceMode, listening, !exercisePrompt.isEmpty()));
         }
         if (searchVoiceButton != null) {
             searchVoiceButton.setEnabled(!loading);
@@ -4127,23 +3804,6 @@ public class MainActivity extends Activity {
         StudyTrailEngine.TrailStep step = activeTrailStep();
         String stage = step != null ? step.stage : "";
         sendRequest(currentQuestion, currentMode(), stage, "", dictated);
-    }
-
-    private void submitSpokenLiveQuestion(String spokenQuestion) {
-        if (loading) return;
-        String currentQuestion = spokenQuestion == null ? "" : spokenQuestion.trim();
-        if (currentQuestion.isEmpty()) return;
-        lastHalfSpokenPromptedText = "";
-        pendingLowConfidenceText = "";
-        learnerProfile.recordStudentTurn(currentQuestion, true, lessonTopic);
-        saveLearnerProfile();
-        if (activeLessonSession != null) {
-            activeLessonSession.recordStudentInteraction();
-            saveLessonSession();
-        }
-        StudyTrailEngine.TrailStep step = activeTrailStep();
-        String stage = step != null ? step.stage : "";
-        sendRequest(currentQuestion, currentMode(), stage, "", true);
     }
 
     private void saveLessonSession() {
@@ -4378,6 +4038,10 @@ public class MainActivity extends Activity {
     private void sendRequest(String messageText, String mode, String trailStage,
             String overrideStyleKey, boolean dictated) {
         if (loading || grade < 0 || grade >= SchoolCurriculum.GRADES.length) return;
+        if (fastVoiceActive()) {
+            // Pedido por botão ou texto no meio da conversa ao vivo: encerra a voz rápida e responde pelo caminho comum.
+            pauseLiveVoiceMode("");
+        }
         stopListeningTurnOnly();
         SchoolCurriculum.Subject currentSubject = SchoolCurriculum.subjectAt(grade, subject);
         int localMatchedSubjectIndex = currentSubject == null
@@ -4395,9 +4059,7 @@ public class MainActivity extends Activity {
         final String styleKey = overrideStyleKey != null && !overrideStyleKey.isEmpty()
             ? overrideStyleKey
             : UiAccessibilityHelper.explanationStyleKeyAt(explanationStyleIndex);
-        final String lengthKey = liveVoiceMode
-            ? "ao-vivo"
-            : UiAccessibilityHelper.responseLengthKeyAt(responseLengthIndex);
+        final String lengthKey = UiAccessibilityHelper.responseLengthKeyAt(responseLengthIndex);
         final String targetServer = serverUrl;
         final List<TutorClient.Turn> historySnapshot = new ArrayList<>(history.subList(
             Math.max(0, history.size() - MAX_TURNS_SENT_TO_TEACHER), history.size()));
@@ -4437,220 +4099,228 @@ public class MainActivity extends Activity {
                 if (destroyed || requestId != activeRequestId) return;
                 loading = false;
                 if (!result.ok) {
-                    if (liveVoiceMode && screen == Screen.TAB_CLASSROOM) {
-                        setStatus(result.error + " Retomando escuta ao vivo...");
-                        updateClassroomUi();
-                        mainHandler.postDelayed(() -> resumeLiveClassroomListening(), 1800L);
-                    } else {
-                        setStatus(result.error);
-                        updateClassroomUi();
-                    }
+                    setStatus(result.error);
+                    updateClassroomUi();
                     return;
                 }
-                boolean isGuestTurn = result.guestSpecialist;
-                int resolvedSubjectIndex = requestSubjectIndex;
-                String resolvedSubjectName = initialSubject != null ? initialSubject.name : "";
-                if (!isGuestTurn && !result.detectedSubject.isEmpty()) {
-                    SchoolCurriculum.Subject[] gradeSubjects = SchoolCurriculum.subjectsForGrade(requestGradeIndex);
-                    for (int i = 0; i < gradeSubjects.length; i++) {
-                        if (gradeSubjects[i].name.equalsIgnoreCase(result.detectedSubject)) {
-                            resolvedSubjectIndex = i;
-                            resolvedSubjectName = gradeSubjects[i].name;
-                            break;
-                        }
-                    }
-                }
-                boolean subjectSwitched = false;
-                if (!isGuestTurn && resolvedSubjectIndex >= 0 && grade == requestGradeIndex && subject != resolvedSubjectIndex) {
-                    subject = resolvedSubjectIndex;
-                    searchFreeSubjectIndex = resolvedSubjectIndex;
-                    subjectSwitched = true;
-                }
-                if (!isGuestTurn) {
-                    if (subjectSwitched) {
-                        lessonTopic = result.detectedLessonTopic;
-                        if (activeLessonSession != null && activeLessonSession.subjectIndex != resolvedSubjectIndex) {
-                            activeLessonSession = null;
-                            saveLessonSession();
-                        }
-                    } else if (lessonTopic.isEmpty() && !result.detectedLessonTopic.isEmpty()) {
-                        lessonTopic = result.detectedLessonTopic;
-                    }
-                    if (subjectSwitched || !result.detectedLessonTopic.isEmpty()) {
-                        preferences().edit()
-                            .putInt("subject", subject)
-                            .putString("lessonTopic", lessonTopic)
-                            .apply();
-                        applyVoiceSettings();
-                    }
-                }
-
-                lastQuestion = messageText;
-                answer = result.text;
-                suggestedVideoTitle = result.suggestedVideoTitle;
-                suggestedVideoScenesJson = result.suggestedVideoScenesJson;
-                activeAutoVideoRequestId++;
-                autoVideoReady = false;
-                autoVideoSpeechFinished = false;
-                videoAutoOpened = false;
-                pendingAutoVideoUrl = "";
-                pendingAutoVideoTitle = "";
-                pendingAutoVideoTeacher = "";
-                pendingAutoVideoTranscript = "";
-                pendingAutoVideoDurationSeconds = 0.0;
-                activeAutoVideoUtteranceId = "";
-
-                if (!isGuestTurn) {
-                    activeClassroomPhaseLabel = result.classroomPhaseLabel;
-                    activeNextActionLabel = result.nextActionLabel;
-                    teacherSuggestsAdvance = result.shouldAdvanceTrail;
-                    suggestedImageJson = result.imageSuggestionJson;
-                    suggestedImageDescription = result.imageAudioDescription;
-                    currentImageUrl = "";
-                    currentImageTitle = "";
-                    currentImageDescription = "";
-                    currentImageBitmap = null;
-                    activeImageRequestId++;
-                    boardTitle = result.boardTitle;
-                    boardPoints.clear();
-                    boardPoints.addAll(result.boardPoints);
-                    boardHighlight = result.boardHighlight;
-                    exerciseTitle = result.exerciseTitle;
-                    exercisePrompt = result.exercisePrompt;
-                    exerciseHint = result.exerciseHint;
-                    exerciseOptions.clear();
-                    exerciseOptions.addAll(result.exerciseOptions);
-                    exerciseHintVisible = false;
-                    if (activeLessonSession != null && activeLessonSession == requestSession) {
-                        activeLessonSession.recordTeacherReply();
-                        saveLessonSession();
-                    }
-                }
-                if (!result.learnerInsight.isEmpty()) {
-                    learnerProfile.recordTeacherInsight(result.learnerInsight);
-                    saveLearnerProfile();
-                }
-                draft = "";
-                if (question != null) question.setText("");
-                String guestSubjectName = isGuestTurn && !result.guestSubject.isEmpty()
-                    ? result.guestSubject
-                    : resolvedSubjectName;
-                String assistantSpeaker = !result.teacherName.isEmpty()
-                    ? result.teacherName
-                    : (!guestSubjectName.isEmpty()
-                        ? TeacherFaculty.forSubject(guestSubjectName).name
-                        : "Professor AI");
-                String hostSubjectName = isGuestTurn
-                    ? (!result.hostSubject.isEmpty() ? result.hostSubject : resolvedSubjectName)
-                    : resolvedSubjectName;
-                String hostSpeakerName = !result.hostTeacherName.isEmpty()
-                    ? result.hostTeacherName
-                    : (!hostSubjectName.isEmpty() ? TeacherFaculty.forSubject(hostSubjectName).name : "Professor AI");
-
-                appendHistory("user", messageText, dictated ? "Você (por voz)" : "Você");
-                if (isGuestTurn) {
-                    String guestLabel = guestSubjectName.isEmpty()
-                        ? (assistantSpeaker + " (especialista)")
-                        : (assistantSpeaker + " (" + guestSubjectName + " — especialista)");
-                    appendHistory("assistant", answer, guestLabel);
-                    if (!result.hostReturnMessage.isEmpty()) {
-                        appendHistory("assistant", result.hostReturnMessage, hostSpeakerName);
-                    }
-                } else {
-                    appendHistory("assistant", answer, assistantSpeaker);
-                }
-                int historySubjectIndex = resolvedSubjectIndex;
-                if (isGuestTurn && !guestSubjectName.isEmpty()) {
-                    SchoolCurriculum.Subject[] gradeSubjects = SchoolCurriculum.subjectsForGrade(requestGradeIndex);
-                    for (int i = 0; i < gradeSubjects.length; i++) {
-                        if (gradeSubjects[i].name.equalsIgnoreCase(guestSubjectName)) {
-                            historySubjectIndex = i;
-                            break;
-                        }
-                    }
-                }
-                if (historySubjectIndex >= 0 && !resolvedSubjectName.isEmpty()) {
-                    lessonHistory = LessonHistoryStore.record(
-                        lessonHistory,
-                        new LessonHistoryStore.LessonRecord(
-                            requestGradeIndex,
-                            historySubjectIndex,
-                            isGuestTurn ? guestSubjectName : resolvedSubjectName,
-                            lessonTopic,
-                            mode,
-                            messageText,
-                            answer,
-                            !isGuestTurn && !requestTrailStepId.isEmpty(),
-                            System.currentTimeMillis()
-                        )
-                    );
-                    saveLessonHistory();
-                }
-                if (isGuestTurn) {
-                    String guestNotice = "Participação especial: " + assistantSpeaker
-                        + (guestSubjectName.isEmpty() ? "" : " (" + guestSubjectName + ")")
-                        + " respondeu e devolveu para " + hostSpeakerName + ".";
-                    if (liveVoiceMode || autoRead) {
-                        setVisualStatus(guestNotice);
-                    } else {
-                        setStatus(guestNotice);
-                    }
-                } else if (subjectSwitched) {
-                    String switchMsg = !result.switchedFromSubject.isEmpty()
-                        ? ("Troca de professor: " + assistantSpeaker + " (" + resolvedSubjectName + ").")
-                        : ("Matéria identificada: " + assistantSpeaker + " (" + resolvedSubjectName + ").");
-                    if (liveVoiceMode || autoRead) {
-                        setVisualStatus(switchMsg);
-                    } else {
-                        setStatus(switchMsg);
-                    }
-                }
-                if (!isGuestTurn && (!boardTitle.isEmpty() || !boardPoints.isEmpty())) {
-                    boardDrawerExpanded = UiAccessibilityHelper
-                        .presetForVisionMode(visionModeIndex).autoGenerateVisuals;
-                }
-                updateClassroomUi();
-                if (classroomScrollView != null && conversationContainer != null) {
-                    int addedAssistantCount = (isGuestTurn && !result.hostReturnMessage.isEmpty()) ? 2 : 1;
-                    int targetIdx = Math.max(0, history.size() - addedAssistantCount);
-                    if (targetIdx < conversationContainer.getChildCount()) {
-                        scrollClassroomToView(conversationContainer.getChildAt(targetIdx));
-                    }
-                }
-                UiAccessibilityHelper.VisionPreset preset = UiAccessibilityHelper.presetForVisionMode(visionModeIndex);
-                if (!isGuestTurn && preset.autoGenerateVisuals && resolvedSubjectIndex >= 0
-                    && ("aula".equals(mode) || !suggestedImageJson.isEmpty())) {
-                    requestLessonImage(true);
-                }
-                String videoSubjectName = isGuestTurn ? guestSubjectName : resolvedSubjectName;
-                boolean shouldAutoOpenVideo = result.autoShowVideo
-                    && !result.suggestedVideoTitle.isEmpty()
-                    && !videoSubjectName.isEmpty()
-                    && screen == Screen.TAB_CLASSROOM;
-                if (shouldAutoOpenVideo) {
-                    preloadAutoLessonVideo(videoSubjectName);
-                }
-                if (isGuestTurn && !result.hostReturnMessage.isEmpty()
-                    && (liveVoiceMode || autoRead) && screen == Screen.TAB_CLASSROOM) {
-                    speakGuestThenHostReturn(answer, guestSubjectName,
-                        result.hostReturnMessage, hostSubjectName, shouldAutoOpenVideo);
-                } else if (liveVoiceMode && screen == Screen.TAB_CLASSROOM) {
-                    speakLiveAnswer(answer, shouldAutoOpenVideo);
-                } else if (shouldAutoOpenVideo && autoRead) {
-                    speakAutoVideoIntro(answer);
-                } else {
-                    if (shouldAutoOpenVideo) {
-                        autoVideoSpeechFinished = true;
-                    }
-                    if (autoRead) {
-                        speak();
-                    } else {
-                        setStatus(dictated ? "Fala enviada. Resposta do professor exibida na conversa."
-                            : "Resposta do professor exibida na conversa.");
-                    }
-                }
+                applyTutorResult(result, messageText, mode, dictated, requestGradeIndex, requestSubjectIndex,
+                    initialSubject, requestTrailStepId, requestSession, false);
             });
         });
+    }
+
+    /**
+     * Aplica na tela a resposta do motor da aula: lousa, exercício, histórico, trilha e vídeo. Com `alreadySpoken` (voz rápida)
+     * o professor já falou a resposta pelo agente de voz, então nada é lido de novo nem abre vídeo sozinho.
+     */
+    private void applyTutorResult(TutorClient.Result result, String messageText, String mode, boolean dictated,
+            int requestGradeIndex, int requestSubjectIndex, SchoolCurriculum.Subject initialSubject,
+            String requestTrailStepId, LessonSessionEngine.LessonSession requestSession, boolean alreadySpoken) {
+        boolean isGuestTurn = result.guestSpecialist;
+        int resolvedSubjectIndex = requestSubjectIndex;
+        String resolvedSubjectName = initialSubject != null ? initialSubject.name : "";
+        if (!isGuestTurn && !result.detectedSubject.isEmpty()) {
+            SchoolCurriculum.Subject[] gradeSubjects = SchoolCurriculum.subjectsForGrade(requestGradeIndex);
+            for (int i = 0; i < gradeSubjects.length; i++) {
+                if (gradeSubjects[i].name.equalsIgnoreCase(result.detectedSubject)) {
+                    resolvedSubjectIndex = i;
+                    resolvedSubjectName = gradeSubjects[i].name;
+                    break;
+                }
+            }
+        }
+        boolean subjectSwitched = false;
+        if (!isGuestTurn && resolvedSubjectIndex >= 0 && grade == requestGradeIndex && subject != resolvedSubjectIndex) {
+            subject = resolvedSubjectIndex;
+            searchFreeSubjectIndex = resolvedSubjectIndex;
+            subjectSwitched = true;
+        }
+        if (!isGuestTurn) {
+            if (subjectSwitched) {
+                lessonTopic = result.detectedLessonTopic;
+                if (activeLessonSession != null && activeLessonSession.subjectIndex != resolvedSubjectIndex) {
+                    activeLessonSession = null;
+                    saveLessonSession();
+                }
+            } else if (lessonTopic.isEmpty() && !result.detectedLessonTopic.isEmpty()) {
+                lessonTopic = result.detectedLessonTopic;
+            }
+            if (subjectSwitched || !result.detectedLessonTopic.isEmpty()) {
+                preferences().edit()
+                    .putInt("subject", subject)
+                    .putString("lessonTopic", lessonTopic)
+                    .apply();
+                applyVoiceSettings();
+            }
+        }
+
+        lastQuestion = messageText;
+        answer = result.text;
+        suggestedVideoTitle = result.suggestedVideoTitle;
+        suggestedVideoScenesJson = result.suggestedVideoScenesJson;
+        activeAutoVideoRequestId++;
+        autoVideoReady = false;
+        autoVideoSpeechFinished = false;
+        videoAutoOpened = false;
+        pendingAutoVideoUrl = "";
+        pendingAutoVideoTitle = "";
+        pendingAutoVideoTeacher = "";
+        pendingAutoVideoTranscript = "";
+        pendingAutoVideoDurationSeconds = 0.0;
+        activeAutoVideoUtteranceId = "";
+
+        if (!isGuestTurn) {
+            activeClassroomPhaseLabel = result.classroomPhaseLabel;
+            activeNextActionLabel = result.nextActionLabel;
+            teacherSuggestsAdvance = result.shouldAdvanceTrail;
+            suggestedImageJson = result.imageSuggestionJson;
+            suggestedImageDescription = result.imageAudioDescription;
+            currentImageUrl = "";
+            currentImageTitle = "";
+            currentImageDescription = "";
+            currentImageBitmap = null;
+            activeImageRequestId++;
+            boardTitle = result.boardTitle;
+            boardPoints.clear();
+            boardPoints.addAll(result.boardPoints);
+            boardHighlight = result.boardHighlight;
+            exerciseTitle = result.exerciseTitle;
+            exercisePrompt = result.exercisePrompt;
+            exerciseHint = result.exerciseHint;
+            exerciseOptions.clear();
+            exerciseOptions.addAll(result.exerciseOptions);
+            exerciseHintVisible = false;
+            if (activeLessonSession != null && activeLessonSession == requestSession) {
+                activeLessonSession.recordTeacherReply();
+                saveLessonSession();
+            }
+        }
+        if (!result.learnerInsight.isEmpty()) {
+            learnerProfile.recordTeacherInsight(result.learnerInsight);
+            saveLearnerProfile();
+        }
+        draft = "";
+        if (question != null) question.setText("");
+        String guestSubjectName = isGuestTurn && !result.guestSubject.isEmpty()
+            ? result.guestSubject
+            : resolvedSubjectName;
+        String assistantSpeaker = !result.teacherName.isEmpty()
+            ? result.teacherName
+            : (!guestSubjectName.isEmpty()
+                ? TeacherFaculty.forSubject(guestSubjectName).name
+                : "Professor AI");
+        String hostSubjectName = isGuestTurn
+            ? (!result.hostSubject.isEmpty() ? result.hostSubject : resolvedSubjectName)
+            : resolvedSubjectName;
+        String hostSpeakerName = !result.hostTeacherName.isEmpty()
+            ? result.hostTeacherName
+            : (!hostSubjectName.isEmpty() ? TeacherFaculty.forSubject(hostSubjectName).name : "Professor AI");
+
+        appendHistory("user", messageText, dictated ? "Você (por voz)" : "Você");
+        if (isGuestTurn) {
+            String guestLabel = guestSubjectName.isEmpty()
+                ? (assistantSpeaker + " (especialista)")
+                : (assistantSpeaker + " (" + guestSubjectName + " — especialista)");
+            appendHistory("assistant", answer, guestLabel);
+            if (!result.hostReturnMessage.isEmpty()) {
+                appendHistory("assistant", result.hostReturnMessage, hostSpeakerName);
+            }
+        } else {
+            appendHistory("assistant", answer, assistantSpeaker);
+        }
+        int historySubjectIndex = resolvedSubjectIndex;
+        if (isGuestTurn && !guestSubjectName.isEmpty()) {
+            SchoolCurriculum.Subject[] gradeSubjects = SchoolCurriculum.subjectsForGrade(requestGradeIndex);
+            for (int i = 0; i < gradeSubjects.length; i++) {
+                if (gradeSubjects[i].name.equalsIgnoreCase(guestSubjectName)) {
+                    historySubjectIndex = i;
+                    break;
+                }
+            }
+        }
+        if (historySubjectIndex >= 0 && !resolvedSubjectName.isEmpty()) {
+            lessonHistory = LessonHistoryStore.record(
+                lessonHistory,
+                new LessonHistoryStore.LessonRecord(
+                    requestGradeIndex,
+                    historySubjectIndex,
+                    isGuestTurn ? guestSubjectName : resolvedSubjectName,
+                    lessonTopic,
+                    mode,
+                    messageText,
+                    answer,
+                    !isGuestTurn && !requestTrailStepId.isEmpty(),
+                    System.currentTimeMillis()
+                )
+            );
+            saveLessonHistory();
+        }
+        if (isGuestTurn) {
+            String guestNotice = "Participação especial: " + assistantSpeaker
+                + (guestSubjectName.isEmpty() ? "" : " (" + guestSubjectName + ")")
+                + " respondeu e devolveu para " + hostSpeakerName + ".";
+            if (autoRead || alreadySpoken) {
+                setVisualStatus(guestNotice);
+            } else {
+                setStatus(guestNotice);
+            }
+        } else if (subjectSwitched) {
+            String switchMsg = !result.switchedFromSubject.isEmpty()
+                ? ("Troca de professor: " + assistantSpeaker + " (" + resolvedSubjectName + ").")
+                : ("Matéria identificada: " + assistantSpeaker + " (" + resolvedSubjectName + ").");
+            if (autoRead || alreadySpoken) {
+                setVisualStatus(switchMsg);
+            } else {
+                setStatus(switchMsg);
+            }
+        }
+        if (!isGuestTurn && (!boardTitle.isEmpty() || !boardPoints.isEmpty())) {
+            boardDrawerExpanded = UiAccessibilityHelper
+                .presetForVisionMode(visionModeIndex).autoGenerateVisuals;
+        }
+        updateClassroomUi();
+        if (classroomScrollView != null && conversationContainer != null) {
+            int addedAssistantCount = (isGuestTurn && !result.hostReturnMessage.isEmpty()) ? 2 : 1;
+            int targetIdx = Math.max(0, history.size() - addedAssistantCount);
+            if (targetIdx < conversationContainer.getChildCount()) {
+                scrollClassroomToView(conversationContainer.getChildAt(targetIdx));
+            }
+        }
+        UiAccessibilityHelper.VisionPreset preset = UiAccessibilityHelper.presetForVisionMode(visionModeIndex);
+        if (!isGuestTurn && preset.autoGenerateVisuals && resolvedSubjectIndex >= 0
+            && ("aula".equals(mode) || !suggestedImageJson.isEmpty())) {
+            requestLessonImage(true);
+        }
+        String videoSubjectName = isGuestTurn ? guestSubjectName : resolvedSubjectName;
+        boolean shouldAutoOpenVideo = result.autoShowVideo
+            && !alreadySpoken
+            && !result.suggestedVideoTitle.isEmpty()
+            && !videoSubjectName.isEmpty()
+            && screen == Screen.TAB_CLASSROOM;
+        if (shouldAutoOpenVideo) {
+            preloadAutoLessonVideo(videoSubjectName);
+        }
+        if (alreadySpoken) {
+            setVisualStatus("");
+            return;
+        }
+        if (isGuestTurn && !result.hostReturnMessage.isEmpty()
+            && autoRead && screen == Screen.TAB_CLASSROOM) {
+            speakGuestThenHostReturn(answer, guestSubjectName,
+                result.hostReturnMessage, hostSubjectName, shouldAutoOpenVideo);
+        } else if (shouldAutoOpenVideo && autoRead) {
+            speakAutoVideoIntro(answer);
+        } else {
+            if (shouldAutoOpenVideo) {
+                autoVideoSpeechFinished = true;
+            }
+            if (autoRead) {
+                speak();
+            } else {
+                setStatus(dictated ? "Fala enviada. Resposta do professor exibida na conversa."
+                    : "Resposta do professor exibida na conversa.");
+            }
+        }
     }
 
     private void requestLessonImage(boolean automatic) {
@@ -4923,7 +4593,7 @@ public class MainActivity extends Activity {
                     activeAutoVideoRequestId++;
                     if (liveVoiceMode && screen == Screen.TAB_CLASSROOM && !loading
                         && !voiceSession.isActive() && activeAutoVideoUtteranceId.isEmpty()) {
-                        resumeLiveClassroomListening();
+                        startFastVoice();
                     }
                     return;
                 }
@@ -4978,7 +4648,7 @@ public class MainActivity extends Activity {
         }
         render();
         if (shouldResumeLive) {
-            mainHandler.postDelayed(() -> resumeLiveClassroomListening(), 350L);
+            mainHandler.postDelayed(this::startFastVoice, 350L);
         }
     }
 

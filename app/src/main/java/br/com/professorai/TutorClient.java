@@ -438,27 +438,6 @@ final class TutorClient {
         }
     }
 
-    static final class SttResult {
-        final boolean ok;
-        final boolean serviceUnavailable;
-        final String text;
-        final boolean speechDetected;
-        final double noSpeechProb;
-        final double avgLogprob;
-        final String error;
-
-        SttResult(boolean ok, boolean serviceUnavailable, String text,
-                boolean speechDetected, double noSpeechProb, double avgLogprob, String error) {
-            this.ok = ok;
-            this.serviceUnavailable = serviceUnavailable;
-            this.text = text == null ? "" : text;
-            this.speechDetected = speechDetected;
-            this.noSpeechProb = noSpeechProb;
-            this.avgLogprob = avgLogprob;
-            this.error = error == null ? "" : error;
-        }
-    }
-
     private TutorClient() {}
 
     static String normalizeUrl(String rawUrl) {
@@ -697,8 +676,13 @@ final class TutorClient {
             return Result.failure(extractError(response.body,
                 "Erro do servidor (" + response.statusCode + ")."));
         }
+        return parseAskResponse(response.body);
+    }
+
+    /** Lê o JSON do /api/ask (também usado pela voz rápida, que recebe a mesma resposta pela ponte). */
+    static Result parseAskResponse(String body) {
         try {
-            JSONObject json = new JSONObject(response.body);
+            JSONObject json = new JSONObject(body);
             String answer = sanitizePlainText(json.optString("answer", ""));
             if (answer.isEmpty()) {
                 return Result.failure("O Gemini CLI não retornou nenhuma resposta.");
@@ -999,55 +983,88 @@ final class TutorClient {
         }
     }
 
-    static SttResult transcribeAudio(String baseUrl, byte[] wavBytes) {
-        String normalized = normalizeUrl(baseUrl);
-        if (normalized == null) {
-            return new SttResult(false, false, "", false, 1.0, -2.0,
-                "Endereço do servidor inválido.");
-        }
-        if (wavBytes == null || wavBytes.length <= 44) {
-            return new SttResult(true, false, "", false, 1.0, -2.0, "");
-        }
+    // ---- Voz rápida (ver server/agente-voz.js) ----
 
+    static final class VoiceHttp {
+        final boolean ok;
+        final int status;
+        final JSONObject json;
+        final String error;
+
+        VoiceHttp(boolean ok, int status, JSONObject json, String error) {
+            this.ok = ok;
+            this.status = status;
+            this.json = json;
+            this.error = error == null ? "" : error;
+        }
+    }
+
+    static boolean voiceAvailable(String baseUrl) {
+        String normalized = normalizeUrl(baseUrl);
+        if (normalized == null) return false;
+        HttpResult r = request("GET", normalized + "/api/voz/status", null, 4000, 6000);
+        if (!r.transportOk || r.statusCode != 200) return false;
+        try {
+            return new JSONObject(r.body).optBoolean("disponivel", false);
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    static VoiceHttp voiceOpen(String baseUrl, JSONObject context) {
+        return voiceJson(baseUrl, "POST", "/api/voz/abrir", context == null ? "{}" : context.toString(), 15000);
+    }
+
+    static VoiceHttp voiceEvents(String baseUrl, String id, int after) {
+        return voiceJson(baseUrl, "GET", "/api/voz/" + id + "/eventos?depois=" + after, null, 25000);
+    }
+
+    static VoiceHttp voiceContext(String baseUrl, String id, String text) {
+        JSONObject body = new JSONObject();
+        try { body.put("texto", text == null ? "" : text); } catch (JSONException ignored) { }
+        return voiceJson(baseUrl, "POST", "/api/voz/" + id + "/contexto", body.toString(), 6000);
+    }
+
+    static VoiceHttp voiceClose(String baseUrl, String id) {
+        return voiceJson(baseUrl, "POST", "/api/voz/" + id + "/fechar", "{}", 4000);
+    }
+
+    private static VoiceHttp voiceJson(String baseUrl, String method, String path, String body, int readTimeoutMs) {
+        String normalized = normalizeUrl(baseUrl);
+        if (normalized == null) return new VoiceHttp(false, 0, null, "Endereço do servidor inválido.");
+        HttpResult r = request(method, normalized + path, body, 8000, readTimeoutMs);
+        if (!r.transportOk) return new VoiceHttp(false, 0, null, r.error);
+        JSONObject json = null;
+        try { json = r.body == null || r.body.isEmpty() ? null : new JSONObject(r.body); } catch (JSONException ignored) { }
+        boolean ok = r.statusCode >= 200 && r.statusCode < 300;
+        return new VoiceHttp(ok, r.statusCode, json, ok ? "" : extractError(r.body, "Erro do servidor (" + r.statusCode + ")."));
+    }
+
+    /** Manda um pedaço de áudio PCM 16 bits, 16 kHz, mono, do microfone para a conversa por voz. */
+    /** Devolve o status HTTP (200 = ok, 404 = o servidor perdeu a conversa) ou 0 se não conseguiu falar com o servidor. */
+    static int voiceSendAudio(String baseUrl, String id, byte[] pcm) {
+        String normalized = normalizeUrl(baseUrl);
+        if (normalized == null || id == null || id.isEmpty() || pcm == null) return 0;
         HttpURLConnection connection = null;
         try {
-            URL url = new URL(normalized + "/api/stt");
-            connection = (HttpURLConnection) url.openConnection();
+            connection = (HttpURLConnection) new URL(normalized + "/api/voz/" + id + "/audio").openConnection();
             connection.setRequestMethod("POST");
-            connection.setConnectTimeout(5000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(4000);
+            connection.setReadTimeout(5000);
             connection.setDoOutput(true);
-            connection.setRequestProperty("Content-Type", "audio/wav");
-            connection.setRequestProperty("Accept", "application/json");
-            connection.setFixedLengthStreamingMode(wavBytes.length);
+            connection.setRequestProperty("Content-Type", "application/octet-stream");
+            connection.setFixedLengthStreamingMode(pcm.length);
             try (OutputStream out = connection.getOutputStream()) {
-                out.write(wavBytes);
+                out.write(pcm);
             }
             int status = connection.getResponseCode();
             InputStream stream = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
-            String body = readStream(stream);
-            if (status < 200 || status >= 300) {
-                boolean unavailable = status == 404 || status == 503;
-                return new SttResult(false, unavailable, "", false, 1.0, -2.0,
-                    extractError(body, "Falha ao transcrever sua fala (" + status + ")."));
-            }
-            JSONObject json = new JSONObject(body);
-            boolean ok = json.optBoolean("ok", true);
-            String text = sanitizePlainText(json.optString("text", "")).trim();
-            boolean speechDetected = json.optBoolean("speechDetected", !text.isEmpty());
-            double noSpeechProb = json.optDouble("noSpeechProb", 0.0);
-            double avgLogprob = json.optDouble("avgLogprob", -0.2);
-            return new SttResult(ok, false, text, speechDetected, noSpeechProb, avgLogprob, "");
-        } catch (SocketTimeoutException error) {
-            return new SttResult(false, false, "", false, 1.0, -2.0,
-                "Demorou demais para entender sua fala. Tente falar mais perto do microfone.");
-        } catch (IOException | JSONException error) {
-            return new SttResult(false, false, "", false, 1.0, -2.0,
-                "Não consegui enviar sua fala ao servidor: " + error.getMessage());
+            readStream(stream);
+            return status;
+        } catch (IOException e) {
+            return 0;
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            if (connection != null) connection.disconnect();
         }
     }
 

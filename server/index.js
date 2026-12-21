@@ -19,7 +19,7 @@ const GEMINI_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 90000;
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_UPLOAD_BODY_BYTES = 16 * 1024 * 1024;
 const MAX_UPLOAD_DECODED_BYTES = 10 * 1024 * 1024;
-const MAX_STT_AUDIO_BYTES = 12 * 1024 * 1024;
+const MAX_RAW_BODY_BYTES = 12 * 1024 * 1024;
 const ALLOWED_APOSTILA_EXTENSIONS = new Set([
     '.pdf', '.docx', '.txt', '.md', '.jpg', '.jpeg', '.png', '.webp', '.bmp'
 ]);
@@ -33,8 +33,8 @@ const TTS_DIR = path.join(RUNTIME_DIR, 'tts');
 const UPLOADS_DIR = path.join(RUNTIME_DIR, 'uploads');
 const VIDEO_SCRIPT_PATH = path.join(__dirname, 'generate_lesson_video.py');
 const IMAGE_SCRIPT_PATH = path.join(__dirname, 'generate_lesson_image.py');
+const agenteVoz = require('./agente-voz');
 const SPEECH_SCRIPT_PATH = path.join(__dirname, 'synthesize_speech.py');
-const STT_WORKER_PATH = path.join(__dirname, 'stt_worker.py');
 const YOUTUBE_CLIPPER_PATH = path.join(__dirname, 'youtube_clipper.py');
 const POLICY_PATH = path.join(__dirname, 'tutor-policy.toml');
 const FIXED_CLI_PROMPT = 'Atue exclusivamente como professor escolar em português do Brasil estritamente dentro da série e da matéria informadas na entrada padrão. Não dê informações erradas nem misture conteúdos de outro ano escolar. Pesquise na web quando necessário e responda somente em texto puro, sem asteriscos, Markdown ou LaTeX.';
@@ -2056,7 +2056,7 @@ function readJsonBody(req, maxBytes = MAX_BODY_BYTES) {
     });
 }
 
-function readRawBody(req, maxBytes = MAX_STT_AUDIO_BYTES) {
+function readRawBody(req, maxBytes = MAX_RAW_BODY_BYTES) {
     return new Promise((resolve, reject) => {
         const chunks = [];
         let totalBytes = 0;
@@ -2079,173 +2079,6 @@ function readRawBody(req, maxBytes = MAX_STT_AUDIO_BYTES) {
             reject({ status: 400, message: 'Falha ao receber os bytes do áudio.' });
         });
     });
-}
-
-let sttWorkerProc = null;
-let sttWorkerReadyPromise = null;
-let sttWorkerBuffer = '';
-let sttWorkerNextId = 1;
-const sttPendingRequests = new Map();
-
-function shutdownSttWorker() {
-    if (sttWorkerProc) {
-        try {
-            sttWorkerProc.kill();
-        } catch (_) {}
-        sttWorkerProc = null;
-    }
-    sttWorkerReadyPromise = null;
-    sttWorkerBuffer = '';
-    for (const entry of sttPendingRequests.values()) {
-        clearTimeout(entry.timer);
-        entry.reject({ status: 503, message: 'Reconhecedor de voz local reiniciado.' });
-    }
-    sttPendingRequests.clear();
-}
-
-process.once('exit', shutdownSttWorker);
-
-function ensureSttWorkerReady() {
-    if (sttWorkerReadyPromise && sttWorkerProc && !sttWorkerProc.killed) {
-        return sttWorkerReadyPromise;
-    }
-
-    sttWorkerReadyPromise = new Promise((resolve, reject) => {
-        if (!fs.existsSync(STT_WORKER_PATH)) {
-            reject({ status: 503, message: 'Módulo local de transcrição de voz não encontrado.' });
-            return;
-        }
-
-        const pythonCmd = process.env.PYTHON_BIN || 'python';
-        const child = spawn(pythonCmd, [STT_WORKER_PATH], {
-            cwd: __dirname,
-            windowsHide: true,
-            stdio: ['pipe', 'pipe', 'pipe']
-        });
-
-        sttWorkerProc = child;
-        sttWorkerBuffer = '';
-        let readySettled = false;
-
-        const readyTimer = setTimeout(() => {
-            if (!readySettled) {
-                readySettled = true;
-                shutdownSttWorker();
-                reject({ status: 503, message: 'Tempo esgotado ao carregar reconhecedor de voz local.' });
-            }
-        }, 30000);
-
-        child.stdout.setEncoding('utf8');
-        child.stdout.on('data', chunk => {
-            sttWorkerBuffer += chunk;
-            let nlIdx;
-            while ((nlIdx = sttWorkerBuffer.indexOf('\n')) !== -1) {
-                const line = sttWorkerBuffer.slice(0, nlIdx).trim();
-                sttWorkerBuffer = sttWorkerBuffer.slice(nlIdx + 1);
-                if (!line) continue;
-                let msg;
-                try {
-                    msg = JSON.parse(line);
-                } catch (_) {
-                    continue;
-                }
-                if (!readySettled && Object.prototype.hasOwnProperty.call(msg, 'ready')) {
-                    clearTimeout(readyTimer);
-                    readySettled = true;
-                    if (msg.ready) {
-                        resolve(child);
-                    } else {
-                        shutdownSttWorker();
-                        reject({ status: 503, message: msg.error || 'Reconhecedor de voz indisponível.' });
-                    }
-                    continue;
-                }
-                if (msg && msg.id != null && sttPendingRequests.has(msg.id)) {
-                    const pending = sttPendingRequests.get(msg.id);
-                    sttPendingRequests.delete(msg.id);
-                    clearTimeout(pending.timer);
-                    pending.resolve(msg);
-                }
-            }
-        });
-
-        child.stderr.setEncoding('utf8');
-        child.stderr.on('data', () => {
-            // Keep pipe drained without polluting stdout.
-        });
-
-        child.on('error', err => {
-            clearTimeout(readyTimer);
-            const message = `Não foi possível iniciar o reconhecedor de voz (${err.message}).`;
-            if (!readySettled) {
-                readySettled = true;
-                shutdownSttWorker();
-                reject({ status: 503, message });
-            } else {
-                shutdownSttWorker();
-            }
-        });
-
-        child.on('close', () => {
-            clearTimeout(readyTimer);
-            if (!readySettled) {
-                readySettled = true;
-                shutdownSttWorker();
-                reject({ status: 503, message: 'Reconhecedor de voz local encerrou inesperadamente.' });
-            } else {
-                shutdownSttWorker();
-            }
-        });
-    });
-
-    return sttWorkerReadyPromise;
-}
-
-async function transcribeAudioBuffer(wavBuffer) {
-    if (!Buffer.isBuffer(wavBuffer) || wavBuffer.length < 44) {
-        throw { status: 400, message: 'Áudio WAV inválido ou curto demais.' };
-    }
-    const header = wavBuffer.slice(0, 4).toString('ascii');
-    if (header !== 'RIFF') {
-        throw { status: 400, message: 'Formato de áudio esperado: WAV PCM.' };
-    }
-
-    const worker = await ensureSttWorkerReady();
-    const wavPath = path.join(os.tmpdir(), `prof_ai_stt_${process.pid}_${crypto.randomUUID()}.wav`);
-    fs.writeFileSync(wavPath, wavBuffer);
-
-    const reqId = sttWorkerNextId++;
-    try {
-        const result = await new Promise((resolve, reject) => {
-            const timer = setTimeout(() => {
-                sttPendingRequests.delete(reqId);
-                reject({ status: 504, message: 'Tempo esgotado ao transcrever a fala.' });
-            }, 25000);
-
-            sttPendingRequests.set(reqId, { resolve, reject, timer });
-            try {
-                worker.stdin.write(`${JSON.stringify({ id: reqId, wavPath })}\n`, 'utf8');
-            } catch (err) {
-                clearTimeout(timer);
-                sttPendingRequests.delete(reqId);
-                reject({ status: 503, message: `Falha ao enviar áudio para transcrição: ${err.message}` });
-            }
-        });
-        if (!result || !result.ok) {
-            throw { status: 502, message: (result && result.error) || 'Não foi possível transcrever o áudio.' };
-        }
-        return {
-            ok: true,
-            text: typeof result.text === 'string' ? result.text.trim() : '',
-            speechDetected: Boolean(result.speechDetected),
-            noSpeechProb: typeof result.noSpeechProb === 'number' ? result.noSpeechProb : 0,
-            avgLogprob: typeof result.avgLogprob === 'number' ? result.avgLogprob : 0
-        };
-    } finally {
-        try {
-            if (fs.existsSync(wavPath)) fs.unlinkSync(wavPath);
-        } catch (_) {}
-    }
 }
 
 function getLanIpv4Addresses() {
@@ -2274,6 +2107,46 @@ function getUpdaterHelpers() {
         POLICY_PATH
     };
 }
+
+const VOZ_CAMPOS = ['grade', 'subject', 'mode', 'studentId', 'lessonTopic', 'trailStage', 'lessonStage', 'lessonStageTitle',
+    'visionMode', 'explanationStyle', 'responseLength'];
+
+function vozContextoDe(payload, grade) {
+    const ctx = { grade };
+    for (const k of VOZ_CAMPOS) {
+        if (k !== 'grade' && typeof payload[k] === 'string') ctx[k] = payload[k].trim().slice(0, 300);
+    }
+    if (payload.learnerProfile && typeof payload.learnerProfile === 'object') ctx.learnerProfile = payload.learnerProfile;
+    ctx.responseLength = 'ao-vivo';   // conversa falada: respostas curtas, como no modo enxuto antigo
+    ctx.soTexto = process.env.PROFESSOR_AI_VOZ_SO_TEXTO === '1';
+    return ctx;
+}
+
+function vozProfessorDe(ctx) {
+    return ctx.subject && ctx.subject.toLowerCase() !== 'auto'
+        ? teachers.getTeacherForSubject(ctx.subject)
+        : { id: 'professor-ai', name: 'Professor AI', gender: 'male', voiceSlot: 0 };
+}
+
+// O agente de voz entrega o pedido do estudante ao mesmo motor da aula (/api/ask), com a série, a matéria e o perfil da sessão.
+async function vozPerguntarAoProfessor(ctx, pedido) {
+    const corpo = { ...ctx, question: pedido };
+    delete corpo.soTexto;
+    const resp = await fetch(`http://127.0.0.1:${PORT}/api/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo),
+        signal: AbortSignal.timeout(115000)
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (!resp.ok || !json.answer) throw new Error(json.error || 'O professor não respondeu.');
+    let texto = sanitizePlainText(String(json.answer)).replace(/\s+/g, ' ').trim();
+    if (json.guestSpecialist && json.guestSubject) texto = `Um professor convidado de ${json.guestSubject} responde: ${texto}`;
+    if (json.guestSpecialist && json.hostReturnMessage) texto += ` ${sanitizePlainText(String(json.hostReturnMessage))}`;
+    return { texto: trimAtSentenceBoundary(texto, 6000), json };
+}
+
+const vozGerente = new agenteVoz.Gerente({ perguntarAoProfessor: vozPerguntarAoProfessor, getTeacher: vozProfessorDe });
 
 const server = http.createServer(async (req, res) => {
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
@@ -2310,41 +2183,83 @@ const server = http.createServer(async (req, res) => {
             skillsCount: skillsStatus.totalFiles,
             apostilasCount: apostilas.length,
             voiceEngine: 'edge-tts-neural',
-            sttEngine: 'faster-whisper-small',
+            voiceFast: await agenteVoz.disponivel() ? 'elevenlabs-agent' : 'indisponivel',
             model: GEMINI_MODEL || 'default'
         });
         return;
     }
 
-    if (req.method === 'POST' && urlPath === '/api/stt') {
-        const contentType = String(req.headers['content-type'] || '').toLowerCase();
-        let wavBuffer;
+    // ---- Voz rápida (ElevenLabs): ver server/agente-voz.js ----
+    if (req.method === 'GET' && urlPath === '/api/voz/status') {
+        sendJson(res, 200, { ok: true, disponivel: await agenteVoz.disponivel(), nuvemLigada: agenteVoz.nuvemLigada() });
+        return;
+    }
+
+    if (req.method === 'POST' && urlPath === '/api/voz/abrir') {
+        let payload;
         try {
-            if (contentType.includes('application/json')) {
-                const payload = await readJsonBody(req, MAX_UPLOAD_BODY_BYTES);
-                const rawB64 = typeof payload.audioBase64 === 'string'
-                    ? payload.audioBase64.replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '')
-                    : '';
-                wavBuffer = rawB64 ? Buffer.from(rawB64, 'base64') : Buffer.alloc(0);
-            } else {
-                wavBuffer = await readRawBody(req, MAX_STT_AUDIO_BYTES);
-            }
+            payload = await readJsonBody(req);
         } catch (err) {
-            sendJson(res, err.status || 400, { ok: false, error: err.message || 'Falha ao ler o áudio enviado.' });
+            sendJson(res, err.status || 400, { error: err.message || 'Requisição inválida.' });
             return;
         }
-
+        const grade = typeof payload.grade === 'string' ? payload.grade.trim() : '';
+        if (!curriculum.getGradeData(grade)) {
+            sendJson(res, 400, { error: 'Selecione uma série ou período escolar válido antes de abrir a voz.' });
+            return;
+        }
+        if (!(await agenteVoz.disponivel())) {
+            sendJson(res, 503, { error: 'A voz rápida está sem a chave da ElevenLabs ou desligada.' });
+            return;
+        }
         try {
-            const stt = await transcribeAudioBuffer(wavBuffer);
-            console.log(`[stt] audio=${wavBuffer.length}B texto="${String((stt && (stt.text || stt.transcript)) || '').slice(0, 160)}"`);
-            sendJson(res, 200, stt);
+            const id = await vozGerente.abrir(vozContextoDe(payload, grade));
+            sendJson(res, 200, { ok: true, id });
         } catch (err) {
-            sendJson(res, err.status || 503, {
-                ok: false,
-                error: err.message || 'Serviço de transcrição indisponível no momento.'
-            });
+            console.log(`[voz] falha ao abrir: ${err.message}`);
+            sendJson(res, err.status || 502, { error: 'Não consegui abrir a voz rápida.' });
         }
         return;
+    }
+
+    const vozRota = /^\/api\/voz\/([0-9a-f]{12})\/(audio|eventos|texto|contexto|fechar)$/.exec(urlPath);
+    if (vozRota) {
+        const vozId = vozRota[1];
+        const acao = vozRota[2];
+        if (acao === 'audio' && req.method === 'POST') {
+            let pcm;
+            try { pcm = await readRawBody(req, 256 * 1024); } catch (err) {
+                sendJson(res, err.status || 400, { error: err.message || 'Áudio inválido.' });
+                return;
+            }
+            if (!vozGerente.audio(vozId, pcm)) { sendJson(res, 404, { error: 'Conversa de voz não encontrada.' }); return; }
+            sendJson(res, 200, { ok: true });
+            return;
+        }
+        if (acao === 'eventos' && req.method === 'GET') {
+            const depois = Number(new URL(req.url, 'http://localhost').searchParams.get('depois')) || 0;
+            const eventos = await vozGerente.eventos(vozId, depois);
+            if (eventos === null) { sendJson(res, 404, { error: 'Conversa de voz não encontrada.' }); return; }
+            sendJson(res, 200, { ok: true, eventos });
+            return;
+        }
+        if ((acao === 'texto' || acao === 'contexto') && req.method === 'POST') {
+            let payload;
+            try { payload = await readJsonBody(req); } catch (err) {
+                sendJson(res, err.status || 400, { error: err.message || 'Requisição inválida.' });
+                return;
+            }
+            const texto = typeof payload.texto === 'string' ? payload.texto.trim().slice(0, 2000) : '';
+            const feito = texto && (acao === 'texto' ? vozGerente.texto(vozId, texto) : vozGerente.contexto(vozId, texto));
+            if (!feito) { sendJson(res, 404, { error: 'Conversa de voz não encontrada.' }); return; }
+            sendJson(res, 200, { ok: true });
+            return;
+        }
+        if (acao === 'fechar' && req.method === 'POST') {
+            vozGerente.fechar(vozId);
+            sendJson(res, 200, { ok: true });
+            return;
+        }
     }
 
     if (req.method === 'POST' && urlPath === '/api/tts') {
@@ -3647,7 +3562,6 @@ const server = http.createServer(async (req, res) => {
 if (require.main === module) {
     ensureRuntimeDir();
     ensureTtsWorker().catch(() => {});
-    ensureSttWorkerReady().catch(() => {});
     server.listen(PORT, HOST, () => {
         const cliEntry = resolveGeminiEntry();
         const engineLabel = cliEntry
@@ -3667,13 +3581,6 @@ if (require.main === module) {
         }
         console.log('');
     });
-
-    if (process.env.PROFESSOR_AI_PREWARM_STT !== '0') {
-        const prewarmTimer = setTimeout(() => {
-            ensureSttWorkerReady().catch(() => {});
-        }, 1200);
-        prewarmTimer.unref();
-    }
 
     if (process.env.PROFESSOR_AI_AUTO_REFRESH !== '0') {
         const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
@@ -3709,7 +3616,6 @@ module.exports = {
     buildTrailStdin,
     checkOutOfGradeRequest,
     checkUnclearOrIncompleteInput,
-    transcribeAudioBuffer,
     validateAndFilterTrailSteps,
     runGeminiCli,
     resolveGeminiEntry,

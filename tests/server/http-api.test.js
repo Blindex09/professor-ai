@@ -164,49 +164,9 @@ test('HTTP API endpoints enforce curriculum boundaries and report skills health'
     assert.equal(unclearHalfAsk.json.clarificationKind, 'half_spoken');
     assert.ok(unclearHalfAsk.json.answer.includes('professora eu queria entender porque'));
 
-    // Verify warm server STT endpoint (/api/stt) transcribes real pt-BR speech WAV accurately
-    const tmpMp3 = path.join(os.tmpdir(), `prof_ai_test_${process.pid}.mp3`);
-    const tmpWav = path.join(os.tmpdir(), `prof_ai_test_${process.pid}.wav`);
-    try {
-        execFileSync('python', [
-            '-m', 'edge_tts',
-            '--voice', 'pt-BR-FranciscaNeural',
-            '--text', 'Oi professora, me explica fração.',
-            '--write-media', tmpMp3
-        ], { windowsHide: true });
-        execFileSync('ffmpeg', [
-            '-y', '-i', tmpMp3, '-ar', '16000', '-ac', '1', '-f', 'wav', tmpWav
-        ], { windowsHide: true, stdio: 'ignore' });
-        const wavBytes = fs.readFileSync(tmpWav);
-        const sttRes = await new Promise((resolve, reject) => {
-            const req = http.request({
-                hostname: '127.0.0.1',
-                port: TEST_PORT,
-                path: '/api/stt',
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'audio/wav',
-                    'Content-Length': wavBytes.length
-                }
-            }, res => {
-                let raw = '';
-                res.setEncoding('utf8');
-                res.on('data', chunk => { raw += chunk; });
-                res.on('end', () => resolve({ status: res.statusCode, json: JSON.parse(raw) }));
-            });
-            req.on('error', reject);
-            req.write(wavBytes);
-            req.end();
-        });
-        assert.equal(sttRes.status, 200);
-        assert.equal(sttRes.json.ok, true);
-        assert.equal(sttRes.json.speechDetected, true);
-        const lowerTranscript = sttRes.json.text.toLowerCase();
-        assert.ok(lowerTranscript.includes('professora') || lowerTranscript.includes('fra'));
-    } finally {
-        try { if (fs.existsSync(tmpMp3)) fs.unlinkSync(tmpMp3); } catch (_) {}
-        try { if (fs.existsSync(tmpWav)) fs.unlinkSync(tmpWav); } catch (_) {}
-    }
+    // A voz rápida (ElevenLabs) é testada em tests/server/agente-voz.test.js; o antigo /api/stt não existe mais.
+    const removedStt = await requestJson('POST', '/api/stt', {});
+    assert.equal(removedStt.status, 404);
 
     const unknownRoute = await requestJson('GET', '/nao-existe');
     assert.equal(unknownRoute.status, 404);
