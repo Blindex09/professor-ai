@@ -1,161 +1,169 @@
 #!/usr/bin/env python3
+"""Desenha a figura da aula a partir da especificacao feita pelo MODELO de IA.
+
+Este script nao decide nada sobre o conteudo: nao ha temas, palavras-chave nem desenhos prontos.
+Ele so traduz formas simples (retangulo, circulo, linha, poligono, texto...) em PNG.
+"""
 import argparse
 import json
+import math
 import os
-import textwrap
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from lesson_illustrator import (
-    classify_visual_theme,
-    draw_thematic_illustration,
-)
-
-
 WIDTH = 1200
 HEIGHT = 675
+MAX_ITEMS = 160
 
-FONT_CANDIDATES_BOLD = [
-    r"C:\Windows\Fonts\segoeuib.ttf",
-    r"C:\Windows\Fonts\arialbd.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-]
-FONT_CANDIDATES_REGULAR = [
-    r"C:\Windows\Fonts\segoeui.ttf",
-    r"C:\Windows\Fonts\arial.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-]
+FONT_BOLD = [r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf",
+             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+FONT_REGULAR = [r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf",
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+_font_cache = {}
+_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
-def load_font(candidates, size):
-    for candidate in candidates:
-        if os.path.exists(candidate):
-            try:
-                return ImageFont.truetype(candidate, size)
-            except Exception:
-                continue
-    return ImageFont.load_default()
+def font(bold, size):
+    key = (bold, size)
+    if key not in _font_cache:
+        loaded = None
+        for cand in (FONT_BOLD if bold else FONT_REGULAR):
+            if os.path.exists(cand):
+                try:
+                    loaded = ImageFont.truetype(cand, size)
+                    break
+                except Exception:
+                    continue
+        _font_cache[key] = loaded or ImageFont.load_default()
+    return _font_cache[key]
 
 
-def render_diagram(spec, output_path):
-    high_contrast = bool(spec.get("highContrast", False))
-    diagram_type = (spec.get("diagramType") or "esquema").strip().lower()
-    elements = [e for e in (spec.get("elements") or []) if isinstance(e, dict)][:4]
-    if not elements:
-        elements = [
-            {
-                "label": spec.get("title") or "Ideia central",
-                "detail": spec.get("highlight") or "Resumo organizado para estudar passo a passo.",
-            }
-        ]
+def num(value, default=0.0, lo=-5000.0, hi=5000.0):
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return default
+    if math.isnan(v) or math.isinf(v):
+        return default
+    return max(lo, min(hi, v))
 
-    bg = (0, 0, 0) if high_contrast else (15, 23, 42)
-    top_bar = (18, 18, 18) if high_contrast else (29, 78, 216)
-    card_bg = (16, 16, 16) if high_contrast else (30, 41, 59)
-    card_border = (255, 214, 0) if high_contrast else (56, 189, 248)
-    title_color = (255, 214, 0) if high_contrast else (255, 255, 255)
-    body_color = (255, 255, 255) if high_contrast else (226, 232, 240)
-    accent_color = (255, 214, 0) if high_contrast else (254, 240, 138)
-    stroke_w = 3 if high_contrast else 2
 
+def color(value, default):
+    if isinstance(value, str) and _COLOR.match(value.strip()):
+        return value.strip()
+    return default
+
+
+def points_of(item):
+    out = []
+    for p in (item.get("points") or [])[:80]:
+        if isinstance(p, (list, tuple)) and len(p) >= 2:
+            out.append((num(p[0], 0, -100, WIDTH + 100), num(p[1], 0, -100, HEIGHT + 100)))
+    return out
+
+
+def draw_arrow_head(draw, x1, y1, x2, y2, fill, width):
+    ang = math.atan2(y2 - y1, x2 - x1)
+    size = max(12, width * 4)
+    left = (x2 - size * math.cos(ang - 0.45), y2 - size * math.sin(ang - 0.45))
+    right = (x2 - size * math.cos(ang + 0.45), y2 - size * math.sin(ang + 0.45))
+    draw.polygon([(x2, y2), left, right], fill=fill)
+
+
+def dashed_line(draw, x1, y1, x2, y2, fill, width):
+    length = math.hypot(x2 - x1, y2 - y1)
+    if length < 1:
+        return
+    dash, gap = 14, 9
+    pos = 0.0
+    while pos < length:
+        end = min(length, pos + dash)
+        draw.line([(x1 + (x2 - x1) * pos / length, y1 + (y2 - y1) * pos / length),
+                   (x1 + (x2 - x1) * end / length, y1 + (y2 - y1) * end / length)], fill=fill, width=width)
+        pos += dash + gap
+
+
+def render_figure_image(fig):
+    fig = fig or {}
+    items = [i for i in (fig.get("items") or []) if isinstance(i, dict)][:MAX_ITEMS]
+    if not items:
+        raise ValueError("A figura nao tem nenhum item para desenhar.")
+    bg = color(fig.get("background"), "#0f172a")
+    default_ink = color(fig.get("ink"), "#ffffff")
     img = Image.new("RGB", (WIDTH, HEIGHT), bg)
     draw = ImageDraw.Draw(img)
 
-    font_header = load_font(FONT_CANDIDATES_BOLD, 22)
-    font_title = load_font(FONT_CANDIDATES_BOLD, 34 if high_contrast else 30)
-    font_box_title = load_font(FONT_CANDIDATES_BOLD, 23 if high_contrast else 21)
-    font_box_body = load_font(FONT_CANDIDATES_REGULAR, 20 if high_contrast else 18)
-    font_highlight = load_font(FONT_CANDIDATES_BOLD, 20)
+    for item in items:
+        kind = str(item.get("type") or "").lower()
+        fill = color(item.get("fill"), None) if item.get("fill") else None
+        stroke = color(item.get("stroke"), default_ink if not fill else None) if (item.get("stroke") or not fill) else None
+        sw = int(num(item.get("strokeWidth"), 3, 1, 14))
+        if kind == "rect":
+            x, y = num(item.get("x")), num(item.get("y"))
+            w, h = num(item.get("w"), 10, 1, WIDTH), num(item.get("h"), 10, 1, HEIGHT)
+            r = int(num(item.get("radius"), 0, 0, 60))
+            if r:
+                draw.rounded_rectangle([(x, y), (x + w, y + h)], radius=r, fill=fill, outline=stroke, width=sw)
+            else:
+                draw.rectangle([(x, y), (x + w, y + h)], fill=fill, outline=stroke, width=sw)
+        elif kind in ("circle", "ellipse"):
+            cx, cy = num(item.get("cx")), num(item.get("cy"))
+            rx = num(item.get("rx", item.get("r")), 20, 1, WIDTH)
+            ry = num(item.get("ry", item.get("r")), 20, 1, WIDTH)
+            draw.ellipse([(cx - rx, cy - ry), (cx + rx, cy + ry)], fill=fill, outline=stroke, width=sw)
+        elif kind == "arc":
+            cx, cy, r = num(item.get("cx")), num(item.get("cy")), num(item.get("r"), 40, 1, WIDTH)
+            draw.arc([(cx - r, cy - r), (cx + r, cy + r)], num(item.get("start"), 0, -720, 720),
+                     num(item.get("end"), 90, -720, 720), fill=stroke or fill or default_ink, width=sw)
+        elif kind == "line":
+            x1, y1, x2, y2 = (num(item.get(k)) for k in ("x1", "y1", "x2", "y2"))
+            ink = stroke or fill or default_ink
+            if item.get("dash"):
+                dashed_line(draw, x1, y1, x2, y2, ink, sw)
+            else:
+                draw.line([(x1, y1), (x2, y2)], fill=ink, width=sw)
+            if item.get("arrow"):
+                draw_arrow_head(draw, x1, y1, x2, y2, ink, sw)
+        elif kind == "polygon":
+            pts = points_of(item)
+            if len(pts) >= 3:
+                draw.polygon(pts, fill=fill, outline=stroke if stroke else None)
+                if stroke:
+                    draw.line(pts + [pts[0]], fill=stroke, width=sw)
+        elif kind == "polyline":
+            pts = points_of(item)
+            if len(pts) >= 2:
+                draw.line(pts, fill=stroke or fill or default_ink, width=sw, joint="curve")
+        elif kind == "text":
+            text = str(item.get("text") or "")[:160]
+            size = int(num(item.get("size"), 28, 14, 72))
+            f = font(bool(item.get("bold")), size)
+            x, y = num(item.get("x")), num(item.get("y"))
+            anchor = {"center": "ma", "right": "ra"}.get(str(item.get("anchor") or "left"), "la")
+            ink = color(item.get("fill"), default_ink)
+            for n, line in enumerate(text.split("\n")[:6]):
+                draw.text((x, y + n * (size + 6)), line, font=f, fill=ink, anchor=anchor)
 
-    draw.rectangle([(0, 0), (WIDTH, 66)], fill=top_bar)
-    if high_contrast:
-        draw.line([(0, 66), (WIDTH, 66)], fill=card_border, width=3)
+    return img
 
-    subject = (spec.get("subject") or "Aula").strip()
-    grade = (spec.get("grade") or "").strip()
-    teacher = (spec.get("teacherName") or "Professor AI").strip()
-    header_left = f"{subject}  •  {grade}" if grade else subject
-    draw.text((34, 19), header_left, font=font_header, fill=(255, 255, 255))
 
-    tb = draw.textbbox((0, 0), teacher, font=font_header)
-    tw = tb[2] - tb[0]
-    draw.text((max(36, WIDTH - tw - 34), 19), teacher, font=font_header, fill=accent_color)
-
-    title = (spec.get("title") or "Esquema visual da aula").strip()
-    y_cursor = 84
-    for tline in textwrap.wrap(title, width=48)[:2]:
-        draw.text((38, y_cursor), tline, font=font_title, fill=title_color)
-        y_cursor += 38
-
-    top_area = y_cursor + 12
-    bottom_area = HEIGHT - 96
-
-    # Left half: structured steps; Right half: real thematic educational illustration
-    left_x0 = 36
-    left_x1 = 684
-    illus_box = (706, top_area, WIDTH - 36, bottom_area)
-
-    all_text = " ".join(f"{e.get('label', '')} {e.get('detail', '')}" for e in elements)
-    theme = classify_visual_theme(subject, title, all_text)
-    draw_thematic_illustration(
-        img,
-        illus_box,
-        theme,
-        title=title,
-        bullets=[e.get("label", "") for e in elements],
-        high_contrast=high_contrast,
-        progress_step=len(elements) - 1,
-    )
-
-    count = len(elements)
-    row_gap = 12
-    box_h = max(72, (bottom_area - top_area - row_gap * (count - 1)) // count)
-    for i, elem in enumerate(elements):
-        y0 = top_area + i * (box_h + row_gap)
-        y1 = y0 + box_h
-        draw.rounded_rectangle([(left_x0, y0), (left_x1, y1)], radius=14, fill=card_bg, outline=card_border, width=stroke_w)
-        ey = y0 + 12
-        lbl = f"{i + 1}. {(elem.get('label') or '').strip()}"
-        draw.text((left_x0 + 16, ey), lbl[:44], font=font_box_title, fill=accent_color)
-        ey += 28
-        detail = (elem.get("detail") or "").strip()
-        for line in textwrap.wrap(detail, width=52)[:2]:
-            if ey > y1 - 24:
-                break
-            draw.text((left_x0 + 16, ey), line, font=font_box_body, fill=body_color)
-            ey += 22
-        if diagram_type == "fluxo" and i < count - 1:
-            ax = (left_x0 + left_x1) // 2
-            draw.line([(ax, y1), (ax, y1 + row_gap - 2)], fill=accent_color, width=3)
-
-    highlight = (spec.get("highlight") or "").strip()
-    if highlight:
-        draw.rounded_rectangle([(36, HEIGHT - 76), (WIDTH - 36, HEIGHT - 22)], radius=12, fill=card_bg, outline=accent_color, width=2)
-        htext = textwrap.shorten("Destaque: " + highlight, width=96, placeholder="...")
-        draw.text((54, HEIGHT - 60), htext, font=font_highlight, fill=accent_color)
-
+def render_figure(spec, output_path):
+    img = render_figure_image(spec.get("figure"))
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
     img.save(output_path, "PNG")
-    return {
-        "ok": True,
-        "outputPath": str(Path(output_path).resolve()),
-        "width": WIDTH,
-        "height": HEIGHT,
-    }
+    return {"ok": True, "outputPath": str(Path(output_path).resolve()), "width": WIDTH, "height": HEIGHT}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Gerador de imagem/esquema escolar do Professor AI")
+    parser = argparse.ArgumentParser(description="Desenha a figura da aula a partir da especificacao do modelo")
     parser.add_argument("--spec", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
-
     with open(args.spec, "r", encoding="utf-8") as sf:
         spec = json.load(sf)
-
-    result = render_diagram(spec, args.output)
-    print(json.dumps(result, ensure_ascii=False))
+    print(json.dumps(render_figure(spec, args.output), ensure_ascii=False))
 
 
 if __name__ == "__main__":

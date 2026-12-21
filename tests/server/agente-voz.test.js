@@ -29,7 +29,20 @@ test('o prompt do professor de voz leva série, matéria, tema, perfil visual e 
 
     const baixa = agenteVoz.montarPrompt({ ...ctxBase, visionMode: 'baixa-visao' }, professor);
     assert.match(baixa, /baixa visão/i);
-    assert.doesNotMatch(baixa, /nunca diga "veja"/i);
+    // acessibilidade e precisão valem para qualquer perfil, inclusive o vidente
+    const vidente = agenteVoz.montarPrompt({ ...ctxBase, visionMode: 'vidente' }, professor);
+    for (const p of [prompt, baixa, vidente]) {
+        assert.match(p, /ACESSIBILIDADE SEMPRE/);
+        assert.match(p, /consultar_especialista/);
+    }
+});
+
+test('matérias de cálculo usam o modelo maior na voz; as outras, o rápido', () => {
+    assert.equal(agenteVoz.escolherLlm({ subject: 'Matemática' }), process.env.PROFESSOR_AI_VOZ_LLM_EXATAS || 'claude-sonnet-4-5');
+    assert.equal(agenteVoz.escolherLlm({ subject: 'Física' }), process.env.PROFESSOR_AI_VOZ_LLM_EXATAS || 'claude-sonnet-4-5');
+    assert.equal(agenteVoz.escolherLlm({ subject: 'História' }), process.env.PROFESSOR_AI_VOZ_LLM || 'claude-haiku-4-5');
+    assert.equal(agenteVoz.FERRAMENTA_ESPECIALISTA.name, 'consultar_especialista');
+    assert.deepEqual(agenteVoz.FERRAMENTA_ESPECIALISTA.parameters.required, ['pergunta']);
 });
 
 test('a voz do professor segue o gênero dele, só com vozes de português do Brasil conhecidas', () => {

@@ -990,23 +990,10 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
                 title: imgTitle || (boardNotes ? boardNotes.title : 'Esquema da aula'),
                 diagramType,
                 elements: safeElements,
-                audioDescription: rawAudioDesc || `Esquema visual intitulado ${imgTitle || 'Resumo da aula'} com ${safeElements.length} blocos em sequência: ${safeElements.map((e, i) => `${i + 1}. ${e.label}: ${e.detail}`).join('; ')}.`
+                audioDescription: rawAudioDesc
             };
         }
     }
-    if (!imageSuggestion && contextInfo.mode === 'aula' && boardNotes && Array.isArray(boardNotes.points) && boardNotes.points.length >= 2) {
-        const fallbackElements = boardNotes.points.slice(0, 4).map((pt, i) => ({
-            label: `Ponto ${i + 1}`,
-            detail: pt
-        }));
-        imageSuggestion = {
-            title: boardNotes.title || 'Esquema visual da aula',
-            diagramType: 'fluxo',
-            elements: fallbackElements,
-            audioDescription: `Esquema em fluxo sobre ${boardNotes.title}: ${fallbackElements.map((e, i) => `bloco ${i + 1}, ${e.detail}`).join('; ')}.`
-        };
-    }
-
     const autoShowVideo = Boolean(videoSuggestion && videoSuggestion.autoPlay);
 
     let delegateToSubject = '';
@@ -1040,57 +1027,102 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
     };
 }
 
-function buildImageSpecFromContext({ grade, subject, lessonTopic, teacher, title, diagramType, contextText, rawElements, audioDescription, highContrast }) {
-    const safeTeacher = teacher || teachers.getTeacherForSubject(subject);
-    const safeTitle = sanitizePlainText(title || lessonTopic || `Esquema de ${subject}`).replace(/\s+/g, ' ').trim().slice(0, 90);
-    const safeDiagramType = VALID_DIAGRAM_TYPES.has(String(diagramType || '').trim().toLowerCase())
-        ? String(diagramType).trim().toLowerCase()
-        : 'esquema';
+const FIGURA_SISTEMA = [
+    'Você é o ilustrador pedagógico e o audiodescritor do Professor AI, o app de aula de uma escola brasileira. Você faz UMA figura didática para a lousa e a descrição dela, tudo a partir do conteúdo real da aula. Não existe desenho pronto nem modelo: a figura e o texto nascem do assunto de agora.',
+    '',
+    'Responda SOMENTE com um objeto JSON válido, sem texto antes ou depois, sem Markdown, neste formato:',
+    '{"title":"título curto da figura","altText":"descrição curta, até 140 caracteres, que diz o que é a figura","description":"descrição longa e completa","figure":{"background":"#RRGGBB","ink":"#RRGGBB","items":[ ... ]}}',
+    '',
+    'A figura é desenhada numa tela de 1200 por 675 pixels (x vai de 0 a 1200 para a direita, y de 0 a 675 para baixo). Itens aceitos em figure.items (cores sempre #RRGGBB):',
+    '{"type":"rect","x":0,"y":0,"w":100,"h":60,"fill":"#..","stroke":"#..","strokeWidth":3,"radius":10}',
+    '{"type":"circle","cx":0,"cy":0,"r":40,"fill":"#..","stroke":"#.."} e {"type":"ellipse","cx":0,"cy":0,"rx":60,"ry":30,...}',
+    '{"type":"arc","cx":0,"cy":0,"r":40,"start":0,"end":90,"stroke":"#..","strokeWidth":3} (graus, sentido horário a partir da direita)',
+    '{"type":"line","x1":0,"y1":0,"x2":100,"y2":0,"stroke":"#..","strokeWidth":3,"arrow":true,"dash":false}',
+    '{"type":"polygon","points":[[x,y],[x,y],[x,y]],"fill":"#..","stroke":"#.."} e {"type":"polyline","points":[[x,y],...],"stroke":"#..","strokeWidth":4} (use polyline com muitos pontos para curvas e gráficos)',
+    '{"type":"text","x":0,"y":0,"text":"texto","size":28,"bold":true,"anchor":"left|center|right","fill":"#.."} (use \n para quebrar linha; o texto NÃO quebra sozinho, então calcule a largura para caber)',
+    '',
+    'REGRAS DA FIGURA:',
+    '1. Ela precisa ensinar o ponto principal DESTA aula, com os valores, nomes, datas, medidas e relações do conteúdo real. Nada de figura decorativa, genérica ou de outro assunto.',
+    '2. Tudo certo: confira contas, proporções, ordem cronológica, nomes e fatos. Um erro numa figura de escola é grave. Desenhe em escala coerente (um gráfico de função tem os pontos certos, um triângulo tem as medidas ditas).',
+    '3. Legível: no máximo 3 a 5 ideias, textos de 24 pixels ou mais, nada sobreposto, nada fora da tela, margem de 30 pixels. Rotule diretamente os elementos.',
+    '4. Só o conteúdo do ano escolar do estudante.',
+    '',
+    'REGRAS DA DESCRIÇÃO (é a parte mais importante: o estudante pode ser cego, e a descrição tem de bastar sozinha):',
+    '1. Descreva EXATAMENTE o que foi desenhado, sem inventar nada que não esteja na figura e sem deixar de fora nada que importe.',
+    '2. Ordem fixa: primeiro o que é a figura e a ideia principal em uma ou duas frases; depois percorra de cima para baixo e da esquerda para a direita, dizendo formas, cores, posições, rótulos, valores e como as partes se ligam (setas, proporções); por fim, diga o que o estudante deve concluir.',
+    '3. Gráfico: diga os eixos, as unidades, a escala e liste os pontos (x e y) e se a curva cresce, decresce ou muda. Figura geométrica: vértices, medidas, ângulos e relações. Mapa ou linha do tempo: lugares ou datas na ordem. Esquema ou fluxo: cada etapa numerada, 1, 2, 3.',
+    '4. Nunca escreva "como você vê" nem "veja ao lado". Fale em linguagem natural, em texto puro, sem Markdown, sem símbolos soltos (escreva "3 sobre 4", "x ao quadrado", "raiz quadrada de 16").',
+    '5. Tamanho: o que for preciso para entender, normalmente entre 600 e 1600 caracteres.',
+    '',
+    'Se o estudante tem baixa visão: fundo #000000, traços e textos em branco e amarelo (#FFD600), strokeWidth 5 ou mais, textos de 32 pixels ou mais, no máximo 4 elementos.',
+    'Se o estudante é cego: a figura continua sendo feita (ele pode estudar com alguém que enxerga), mas a descrição é a parte principal e deve ser a mais completa.'
+].join('\n');
 
-    const elements = [];
-    if (Array.isArray(rawElements) && rawElements.length > 0) {
-        for (const el of rawElements) {
-            if (!el || typeof el !== 'object') continue;
-            const label = sanitizePlainText(String(el.label || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
-            const detail = sanitizePlainText(String(el.detail || '')).replace(/\s+/g, ' ').trim().slice(0, 140);
-            if (!label && !detail) continue;
-            if (grade && checkOutOfGradeRequest(grade, `${label} ${detail}`, safeTitle).blocked) continue;
-            elements.push({ label: label || `Item ${elements.length + 1}`, detail: detail || label });
-            if (elements.length >= 4) break;
-        }
+function figuraPrompt(ctx) {
+    return [
+        `Série: ${ctx.grade}`,
+        `Matéria: ${ctx.subject}`,
+        `Tema da aula: ${ctx.lessonTopic || '(o assunto da conversa)'}`,
+        `Título sugerido: ${ctx.title || '(escolha o melhor)'}`,
+        `Perfil visual do estudante: ${ctx.visionMode}`,
+        ctx.hint ? `Sugestão já feita pelo professor para a figura: ${ctx.hint}` : '',
+        '',
+        'Conteúdo da aula que a figura deve ilustrar (resposta atual do professor):',
+        (ctx.contextText || '').slice(0, 4500) || '(sem texto; use o tema da aula)'
+    ].filter(x => x !== '').join('\n');
+}
+
+function validarFigura(json) {
+    if (!json || typeof json !== 'object') return 'a resposta não veio em JSON';
+    const fig = json.figure;
+    if (!fig || !Array.isArray(fig.items) || fig.items.length < 3) return 'figure.items precisa ter pelo menos 3 itens';
+    if (typeof json.description !== 'string' || json.description.trim().length < 80) return 'description está curta demais para ser uma descrição completa';
+    if (typeof json.title !== 'string' || !json.title.trim()) return 'falta title';
+    return '';
+}
+
+// Vídeo: UMA consulta ao modelo devolve a figura e a descrição de cada cena, no mesmo estilo da figura da lousa.
+const CENAS_SISTEMA = [
+    'Você é o ilustrador pedagógico e o audiodescritor do Professor AI. Recebe as cenas de um vídeo de aula e cria, para CADA cena, uma figura didática e a descrição dela, a partir do conteúdo real da cena.',
+    '',
+    'Responda SOMENTE com JSON válido, sem Markdown: {"scenes":[{"visualNote":"descrição da figura da cena","figure":{"background":"#RRGGBB","ink":"#RRGGBB","items":[ ... ]}}]} com exatamente um objeto por cena, na mesma ordem.',
+    '',
+    FIGURA_SISTEMA.slice(FIGURA_SISTEMA.indexOf('A figura é desenhada'), FIGURA_SISTEMA.indexOf('REGRAS DA DESCRIÇÃO')).trim(),
+    '',
+    'visualNote: descreva EXATAMENTE o que a figura mostra, de cima para baixo e da esquerda para a direita, com formas, cores, posições, rótulos e valores, em texto puro, em até 450 caracteres. Nunca use "veja" nem "ao lado".',
+    'A figura ocupa um painel de 1200 por 675 pixels que será reduzido: use textos grandes (30 pixels ou mais) e poucos elementos.'
+].join('\n');
+
+async function anexarFigurasNasCenas(storyboard, ctx, skillsTexto) {
+    const cenas = storyboard.scenes.map((sc, i) => `Cena ${i + 1}: ${sc.title}\nNarração: ${sc.narration}`).join('\n\n');
+    const stdin = [`Série: ${ctx.grade}`, `Matéria: ${ctx.subject}`, `Tema: ${ctx.lessonTopic || storyboard.title}`,
+        `Perfil visual do estudante: ${ctx.visionMode}`, '', cenas].join('\n');
+    const r = await perguntarAoModelo(CENAS_SISTEMA + (skillsTexto ? '\n\nCONTEÚDO PEDAGÓGICO (guia de precisão e de nível):\n' + skillsTexto : ''),
+        stdin, 'Crie a figura e a descrição de cada cena e responda somente o JSON.');
+    const json = extractJsonObject(r.responseText) || extractJsonObject(r.rawStdout);
+    const lista = json && Array.isArray(json.scenes) ? json.scenes : [];
+    storyboard.scenes.forEach((sc, i) => {
+        const feita = lista[i];
+        if (!feita || !feita.figure || !Array.isArray(feita.figure.items) || feita.figure.items.length < 2) return;
+        sc.figure = feita.figure;
+        const nota = sanitizePlainText(String(feita.visualNote || '')).replace(/\s+/g, ' ').trim();
+        if (nota.length >= 40) sc.visualNote = nota;
+    });
+}
+
+// Pede ao modelo (Gemini; se falhar, Codex) e devolve o JSON da figura. Tenta de novo uma vez dizendo o que faltou.
+async function gerarFiguraPeloModelo(ctx, skillsTexto) {
+    const system = FIGURA_SISTEMA + (skillsTexto ? '\n\nCONTEÚDO PEDAGÓGICO DA SÉRIE E DA MATÉRIA (guia de precisão e de nível):\n' + skillsTexto : '');
+    let stdin = figuraPrompt(ctx);
+    let ultimoErro = '';
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+        const r = await perguntarAoModelo(system, stdin, 'Crie a figura e a descrição acessível desta aula e responda somente o JSON.');
+        const json = extractJsonObject(r.responseText) || extractJsonObject(r.rawStdout);
+        ultimoErro = validarFigura(json);
+        if (!ultimoErro) return json;
+        stdin = figuraPrompt(ctx) + `\n\nA sua resposta anterior não serviu (${ultimoErro}). Responda de novo, só o JSON completo.`;
     }
-
-    if (elements.length === 0) {
-        const boardFallback = buildFallbackBoardNotes(contextText, subject, lessonTopic, grade);
-        for (let i = 0; i < boardFallback.points.length; i++) {
-            elements.push({
-                label: `Passo ${i + 1}`,
-                detail: boardFallback.points[i]
-            });
-            if (elements.length >= 4) break;
-        }
-    }
-
-    const cleanAudioDesc = sanitizePlainText(audioDescription || '').replace(/\s+/g, ' ').trim();
-    const generatedAudioDesc = cleanAudioDesc || (
-        `Esquema visual de ${subject} para o ${grade}, preparado por ${safeTeacher.name}, `
-        + `com o título ${safeTitle}. São ${elements.length} blocos organizados na tela: `
-        + elements.map((el, i) => `bloco ${i + 1}, ${el.label}: ${el.detail}`).join('; ') + '.'
-    );
-
-    const highlight = elements.length > 0 ? elements[0].detail : safeTitle;
-    return {
-        title: safeTitle,
-        grade,
-        subject,
-        teacherName: safeTeacher.name,
-        diagramType: elements.length >= 2 && safeDiagramType === 'esquema' ? 'fluxo' : safeDiagramType,
-        elements,
-        highlight: highlight.slice(0, 110),
-        highContrast: Boolean(highContrast),
-        altText: `${safeTitle} — esquema didático de ${subject} com ${elements.length} blocos.`,
-        audioDescription: generatedAudioDesc
-    };
+    throw { status: 502, message: `O professor não conseguiu montar a figura agora (${ultimoErro}). Tente de novo.` };
 }
 
 function buildVideoStoryboardFromContext({ grade, subject, lessonTopic, teacher, title, contextText, rawScenes, subjectData }) {
@@ -1688,6 +1720,22 @@ async function runGeminiCliRouted(cliEntry, systemPromptContent, stdinText, fixe
     }
 }
 
+// Pergunta direta ao modelo (Gemini; se faltar ou falhar, Codex). Usado pela figura e pelo curador de conhecimento.
+async function perguntarAoModelo(systemPromptContent, stdinText, fixedPrompt) {
+    const cli = resolveGeminiEntry();
+    let ultimoErro = null;
+    if (cli) {
+        try {
+            return await runGeminiCli(cli, systemPromptContent, stdinText, fixedPrompt);
+        } catch (err) {
+            ultimoErro = err;
+        }
+    }
+    const codex = resolveCodexEntry();
+    if (codex) return runCodexCli(codex, systemPromptContent, stdinText, fixedPrompt);
+    throw ultimoErro || { status: 503, message: 'Nenhum motor de IA foi encontrado neste computador.' };
+}
+
 async function askGeminiCli(cliEntry, requestContext) {
     let composed;
     try {
@@ -2099,6 +2147,8 @@ function getUpdaterHelpers() {
     return {
         runGeminiCli,
         resolveGeminiEntry,
+        perguntarAoModelo,
+        isBusy: () => askInFlight > 0,
         getGeminiAuthStatus,
         sanitizePlainText,
         trimAtSentenceBoundary,
@@ -2205,6 +2255,7 @@ const server = http.createServer(async (req, res) => {
             apostilasCount: apostilas.length,
             voiceEngine: 'edge-tts-neural',
             voiceFast: await agenteVoz.disponivel() ? 'elevenlabs-agent' : 'indisponivel',
+            knowledge: knowledgeUpdater.getCoverage(),
             model: GEMINI_MODEL || 'default'
         });
         return;
@@ -3360,6 +3411,13 @@ const server = http.createServer(async (req, res) => {
                 }
             }
 
+            try {
+                const skillsVideo = skillLoader.composeSystemPrompt({ gradeData, subjectData, mode: 'aula', studentId: '' }).content;
+                await anexarFigurasNasCenas(storyboard, { grade, subject, lessonTopic, visionMode }, skillsVideo);
+            } catch (_) {
+                // sem figura do modelo desta vez: o vídeo sai só com o texto e a descrição das cenas
+            }
+
             fs.writeFileSync(specPath, JSON.stringify({
                 title: storyboard.title,
                 grade,
@@ -3400,7 +3458,7 @@ const server = http.createServer(async (req, res) => {
                 usedVoice: genResult.usedVoice || '',
                 voiceEngine: genResult.voiceEngine || 'local',
                 transcript: sanitizePlainText(transcriptLines.join('\n\n')),
-                scenes: storyboard.scenes
+                scenes: storyboard.scenes.map(({ figure, ...resto }) => resto)
             });
         } catch (err) {
             sendJson(res, err.status || 500, {
@@ -3491,10 +3549,8 @@ const server = http.createServer(async (req, res) => {
         const lessonTopic = typeof payload.lessonTopic === 'string' ? payload.lessonTopic.trim() : '';
         const title = typeof payload.title === 'string' ? payload.title.trim() : '';
         const contextText = typeof payload.contextText === 'string' ? payload.contextText.trim() : '';
-        const diagramType = typeof payload.diagramType === 'string' ? payload.diagramType.trim() : 'esquema';
-        const rawElements = Array.isArray(payload.elements) ? payload.elements : null;
         const audioDescription = typeof payload.audioDescription === 'string' ? payload.audioDescription.trim() : '';
-        const rawVisionMode = typeof payload.visionMode === 'string' ? payload.visionMode.trim().toLowerCase() : '';
+        const rawVisionMode = typeof payload.visionMode === 'string' ? payload.visionMode.trim().toLowerCase().replace('-', '_') : '';
         const visionMode = VISION_MODES[rawVisionMode] ? rawVisionMode : 'vidente';
 
         const lockCheck = checkOutOfGradeRequest(grade, `${title} ${contextText} ${audioDescription}`, lessonTopic);
@@ -3504,18 +3560,12 @@ const server = http.createServer(async (req, res) => {
         }
 
         const teacher = teachers.getTeacherForSubject(subject);
-        const imageSpec = buildImageSpecFromContext({
-            grade,
-            subject,
-            lessonTopic,
-            teacher,
-            title,
-            diagramType,
-            contextText,
-            rawElements,
-            audioDescription,
-            highContrast: visionMode === 'baixa_visao'
-        });
+        const dica = [payload.diagramType, audioDescription,
+            Array.isArray(payload.elements) ? JSON.stringify(payload.elements).slice(0, 800) : ''].filter(Boolean).join(' | ');
+        let skillsTexto = '';
+        try {
+            skillsTexto = skillLoader.composeSystemPrompt({ gradeData, subjectData, mode: 'aula', studentId: '' }).content;
+        } catch (_) { /* sem skills, segue só com o conteúdo da aula */ }
 
         ensureRuntimeDir();
         const imageId = `img-${crypto.randomUUID()}`;
@@ -3523,24 +3573,30 @@ const server = http.createServer(async (req, res) => {
         const outputPath = path.join(IMAGES_DIR, `${imageId}.png`);
 
         try {
-            fs.writeFileSync(specPath, JSON.stringify(imageSpec, null, 2), 'utf8');
-            await runPythonMediaGenerator(
-                IMAGE_SCRIPT_PATH,
-                specPath,
-                outputPath,
-                'o esquema visual da aula'
-            );
+            const feita = await gerarFiguraPeloModelo({
+                grade, subject, lessonTopic, title, visionMode, contextText, hint: dica
+            }, skillsTexto);
+            const figTitle = sanitizePlainText(String(feita.title || title || lessonTopic)).replace(/\s+/g, ' ').trim().slice(0, 100);
+            const longDesc = sanitizePlainText(String(feita.description || '')).replace(/\s+/g, ' ').trim();
+            const altText = sanitizePlainText(String(feita.altText || figTitle)).replace(/\s+/g, ' ').trim().slice(0, 160);
+            const lockFig = checkOutOfGradeRequest(grade, `${figTitle} ${longDesc}`, lessonTopic);
+            if (lockFig.blocked) {
+                sendJson(res, 400, { error: lockFig.reason });
+                return;
+            }
+            fs.writeFileSync(specPath, JSON.stringify({ figure: feita.figure }, null, 2), 'utf8');
+            await runPythonMediaGenerator(IMAGE_SCRIPT_PATH, specPath, outputPath, 'a figura da aula');
             cleanupOldFiles(IMAGES_DIR, '.png', 30);
 
             sendJson(res, 200, {
                 ok: true,
                 imageId,
                 imageUrl: `/api/images/${imageId}.png`,
-                title: imageSpec.title,
+                title: figTitle,
                 teacherName: teacher.name,
-                diagramType: imageSpec.diagramType,
-                altText: imageSpec.altText,
-                audioDescription: imageSpec.audioDescription
+                diagramType: 'modelo',
+                altText,
+                audioDescription: longDesc
             });
         } catch (err) {
             sendJson(res, err.status || 500, {
@@ -3604,23 +3660,13 @@ if (require.main === module) {
     });
 
     if (process.env.PROFESSOR_AI_AUTO_REFRESH !== '0') {
-        const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
-        const updaterTimer = setInterval(() => {
-            const auth = getGeminiAuthStatus();
-            if (!resolveGeminiEntry() || !auth.authenticated) return;
-            const tracked = skillLoader.listSubjectUpdates();
-            for (const entry of tracked) {
-                if (entry && entry.grade && entry.subject && skillLoader.isSubjectUpdateStale(entry)) {
-                    knowledgeUpdater.scheduleBackgroundRefreshIfStale(
-                        entry.grade,
-                        entry.subject,
-                        getUpdaterHelpers()
-                    );
-                    break;
-                }
-            }
-        }, SIX_HOURS_MS);
-        updaterTimer.unref();
+        // Curador: mantém as skills de TODAS as séries e matérias atualizadas, sem ninguém pedir.
+        const passada = () => {
+            if (!resolveGeminiEntry() && !resolveCodexEntry()) return;
+            knowledgeUpdater.runCuratorPass(getUpdaterHelpers()).catch(() => {});
+        };
+        setTimeout(passada, 45 * 1000).unref();
+        setInterval(passada, 2 * 60 * 60 * 1000).unref();
     }
 }
 
@@ -3630,9 +3676,10 @@ module.exports = {
     buildAgyCombinedPrompt,
     parseProfessorMeta,
     buildHostReturnMessage,
+    validarFigura,
+    FIGURA_SISTEMA,
     resolveGradeSubjectByName,
     buildVideoStoryboardFromContext,
-    buildImageSpecFromContext,
     buildStudentStdin,
     buildTrailStdin,
     checkOutOfGradeRequest,

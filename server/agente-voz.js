@@ -28,8 +28,11 @@ const RUNTIME_DIR = path.join(__dirname, 'runtime');
 const AGENT_FILE = path.join(RUNTIME_DIR, 'agente_voz.json');
 const COFRE_PADRAO = 'C:\\projetos IA\\lumina-ai\\backend\\data\\cofre.json';
 const COFRE_ITEM = 'elevenlabs-voz';
-const AGENT_VERSION = 3;
+const AGENT_VERSION = 4;
 const LLM = process.env.PROFESSOR_AI_VOZ_LLM || 'claude-haiku-4-5';
+// Matérias de cálculo e precisão rodam no modelo maior; a conversa continua rápida (o modelo menor só fica nas demais).
+const LLM_EXATAS = process.env.PROFESSOR_AI_VOZ_LLM_EXATAS || 'claude-sonnet-4-5';
+const MATERIAS_EXATAS = ['matemática', 'física', 'química'];
 
 // Vozes da ElevenLabs que falam português do Brasil bem (as mesmas do Blind AI).
 const VOZES = {
@@ -111,6 +114,20 @@ const FERRAMENTA = {
     }
 };
 
+// Outro modelo (o motor da aula, com busca na web e as skills completas) para o que o professor da voz não sabe com certeza.
+const FERRAMENTA_ESPECIALISTA = {
+    type: 'client',
+    name: 'consultar_especialista',
+    expects_response: true,
+    response_timeout_secs: 60,
+    description: 'Consulta o professor especialista (outro modelo de IA, com pesquisa na web) e devolve a resposta certa. Chame ANTES de responder quando a pergunta for uma conta de várias etapas, uma data, um dado, uma fórmula, uma regra ou um fato que você não tem 100% de certeza, ou algo que não está no material da aula. Diga ao estudante "só um instante, vou conferir" antes de chamar.',
+    parameters: {
+        type: 'object',
+        required: ['pergunta'],
+        properties: { pergunta: { type: 'string', description: 'A pergunta completa, com os números e o contexto, como o estudante colocou.' } }
+    }
+};
+
 const PROMPT_BASE = 'Você é um professor de voz de um aplicativo escolar acessível. Fale português do Brasil, curto e natural, sem listas e sem formatação.';
 
 function lerArquivoAgente() {
@@ -141,7 +158,7 @@ async function garantirAgente() {
                     agent: {
                         language: 'pt',
                         first_message: '',
-                        prompt: { prompt: PROMPT_BASE, llm: LLM, temperature: 0.3, tools: [FERRAMENTA] }
+                        prompt: { prompt: PROMPT_BASE, llm: LLM, temperature: 0.3, tools: [FERRAMENTA, FERRAMENTA_ESPECIALISTA] }
                     },
                     turn: { turn_eagerness: 'eager' },
                     tts: { voice_id: VOZES.female[0], model_id: 'eleven_flash_v2_5', optimize_streaming_latency: 4 },
@@ -150,7 +167,7 @@ async function garantirAgente() {
                 platform_settings: {
                     overrides: {
                         conversation_config_override: {
-                            agent: { prompt: { prompt: true }, first_message: true, language: true },
+                            agent: { prompt: { prompt: true, llm: true }, first_message: true, language: true },
                             tts: { voice_id: true },
                             conversation: { text_only: true }
                         }
@@ -163,6 +180,11 @@ async function garantirAgente() {
         })().finally(() => { criandoAgente = null; });
     }
     return criandoAgente;
+}
+
+function escolherLlm(ctx) {
+    const materia = String((ctx && ctx.subject) || '').toLowerCase();
+    return MATERIAS_EXATAS.some(m => materia.includes(m)) ? LLM_EXATAS : LLM;
 }
 
 function escolherVoz(teacher) {
@@ -182,6 +204,8 @@ function montarPrompt(ctx, teacher) {
         'O estudante é uma criança ou adolescente. Seja acolhedor, paciente e encorajador, sem condescendência.',
         'REGRAS DA CONVERSA POR VOZ: responda AGORA, você mesmo, em no máximo 3 frases curtas por vez, uma ideia de cada vez, e termine com uma pergunta curta para o estudante continuar. Se ele pedir mais detalhe, aprofunde. Nunca faça listas nem fale símbolos de formatação. Conta e fórmula: dite em palavras, passo a passo.',
         'Ensine só o que cabe no ano escolar do estudante, usando o conteúdo pedagógico abaixo. Se a dúvida for de matéria de outro ano, diga com carinho que isso fica para depois e volte para a aula.',
+        'ACESSIBILIDADE SEMPRE: qualquer estudante pode ser cego ou ter baixa visão. Nunca diga "veja", "olhe" nem "como está na tela". Fale as fórmulas por extenso ("3 sobre 4", "x ao quadrado"), descreva em palavras qualquer figura, gráfico, mapa ou tabela (do todo para as partes, com posições, medidas e valores) e conduza passo a passo: diga em que etapa estão, faça uma coisa por vez e avise o que vem depois, para o estudante nunca se perder.',
+        'PRECISÃO: tudo o que você ensina tem de estar certo, no nível do ano e atual. Nunca chute número, data, nome, fórmula ou regra. Se não tiver certeza total, diga "só um instante, vou conferir" e chame a ferramenta consultar_especialista; depois explique a resposta com as suas palavras, curta.',
         'Se a fala do estudante parecer cortada ou sem sentido, pergunte com carinho o que ele quis dizer em vez de adivinhar.',
         'Quando ele pedir para mostrar, desenhar, ver o quadro, um exercício na tela ou um vídeo, diga isso em uma frase e chame a ferramenta mostrar_na_tela; ela volta na hora e você continua falando.',
         'Se o estudante falar por cima, pare na hora e escute.'
@@ -219,7 +243,7 @@ class Ponte {
                 ws.send(JSON.stringify({
                     type: 'conversation_initiation_client_data',
                     conversation_config_override: {
-                        agent: { prompt: { prompt: montarPrompt(this.ctx, teacher) }, first_message: '', language: 'pt' },
+                        agent: { prompt: { prompt: montarPrompt(this.ctx, teacher), llm: escolherLlm(this.ctx) }, first_message: '', language: 'pt' },
                         tts: { voice_id: escolherVoz(teacher) },
                         ...(this.ctx.soTexto ? { conversation: { text_only: true } } : {})
                     }
@@ -271,6 +295,7 @@ class Ponte {
     }
 
     async aoFerramenta(chamada) {
+        if (chamada.tool_name === FERRAMENTA_ESPECIALISTA.name) return this.aoEspecialista(chamada);
         const pedido = String((chamada.parameters && chamada.parameters.pedido) || '').trim();
         this.ev('ferramenta', pedido);
         // Responde na hora: o agente segue falando. A lousa e o exercício chegam à tela quando o motor da aula terminar.
@@ -280,6 +305,20 @@ class Ponte {
             this.ev('resposta', resposta.json);
         } catch (_) {
             // sem tela desta vez: a aula por voz continua
+        }
+    }
+
+    async aoEspecialista(chamada) {
+        const pergunta = String((chamada.parameters && chamada.parameters.pergunta) || '').trim();
+        this.ev('ferramenta', pergunta);
+        try {
+            const resposta = await this.perguntar(this.ctx, pergunta);
+            this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, is_error: false,
+                result: 'RESPOSTA CONFERIDA DO ESPECIALISTA (é a verdade; explique com as suas palavras, em até 3 frases curtas, sem ler tudo): ' + resposta.texto });
+            this.ev('resposta', resposta.json);
+        } catch (err) {
+            this.enviar({ type: 'client_tool_result', tool_call_id: chamada.tool_call_id, is_error: true,
+                result: 'Não consegui conferir agora. Diga isso com honestidade ao estudante e só afirme o que tiver certeza.' });
         }
     }
 
@@ -399,4 +438,4 @@ class Gerente {
     }
 }
 
-module.exports = { Gerente, Ponte, disponivel, nuvemLigada, montarPrompt, escolherVoz, obterChave, VOZES, FERRAMENTA };
+module.exports = { Gerente, Ponte, disponivel, nuvemLigada, montarPrompt, escolherVoz, obterChave, VOZES, FERRAMENTA, FERRAMENTA_ESPECIALISTA, escolherLlm };

@@ -10,10 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from lesson_illustrator import (
-    classify_visual_theme,
-    draw_thematic_illustration,
-)
+from generate_lesson_image import render_figure_image
 from synthesize_speech import (
     find_ffmpeg,
     measure_wav_seconds,
@@ -119,20 +116,31 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4):
 
     # Right illustration panel
     illus_box = (746, 98, WIDTH - 34, HEIGHT - 156)
-    theme = classify_visual_theme(
-        subject,
-        scene_title,
-        f"{scene.get('narration', '')} {scene.get('visualNote', '')}",
-    )
-    draw_thematic_illustration(
-        img,
-        illus_box,
-        theme,
-        title=scene_title,
-        bullets=bullets,
-        high_contrast=high_contrast,
-        progress_step=max(0, reveal_count - 1),
-    )
+    panel_w = illus_box[2] - illus_box[0]
+    panel_h = illus_box[3] - illus_box[1]
+    figure = scene.get("figure")
+    drawn = False
+    if isinstance(figure, dict):
+        try:
+            fig_img = render_figure_image(figure)
+            scale = min(panel_w / fig_img.width, panel_h / fig_img.height)   # mantem a proporcao (circulo continua circulo)
+            new_w, new_h = max(1, int(fig_img.width * scale)), max(1, int(fig_img.height * scale))
+            fig_img = fig_img.resize((new_w, new_h))
+            draw.rectangle([(illus_box[0], illus_box[1]), (illus_box[2], illus_box[3])], fill=fig_img.getpixel((2, 2)))
+            img.paste(fig_img, (illus_box[0] + (panel_w - new_w) // 2, illus_box[1] + (panel_h - new_h) // 2))
+            draw.rounded_rectangle([(illus_box[0], illus_box[1]), (illus_box[2], illus_box[3])],
+                                   radius=14, outline=accent_color, width=3)
+            drawn = True
+        except Exception:
+            drawn = False
+    if not drawn:
+        # Sem figura do modelo: o painel mostra a descricao visual (tambem escrita pelo modelo), nunca um desenho pronto.
+        draw.rounded_rectangle([(illus_box[0], illus_box[1]), (illus_box[2], illus_box[3])],
+                               radius=14, fill=card_fill, outline=card_outline, width=2)
+        ty = illus_box[1] + 20
+        for line in textwrap.wrap((scene.get("visualNote") or scene_title), width=30)[:9]:
+            draw.text((illus_box[0] + 18, ty), line, font=font_body, fill=body_color)
+            ty += 34
 
     # Accessible bottom visual description / caption strip
     visual_note = (scene.get("visualNote") or scene.get("narration") or "").strip()

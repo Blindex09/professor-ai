@@ -75,5 +75,16 @@
     "academicYear": 2026,
     "ttlDays": 14,
     "updatedAt": "2026-12-08T22:20:57.413Z"
+  },
+  {
+    "key": "6-ano-ef::matematica",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Matemática",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/6-ano-ef/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T15:39:46.088Z"
   }
 ]
