@@ -206,6 +206,7 @@ function montarPrompt(ctx, teacher) {
         'Ensine só o que cabe no ano escolar do estudante, usando o conteúdo pedagógico abaixo. Se a dúvida for de matéria de outro ano, diga com carinho que isso fica para depois e volte para a aula.',
         'ACESSIBILIDADE SEMPRE: qualquer estudante pode ser cego ou ter baixa visão. Nunca diga "veja", "olhe" nem "como está na tela". Fale as fórmulas por extenso ("3 sobre 4", "x ao quadrado"), descreva em palavras qualquer figura, gráfico, mapa ou tabela (do todo para as partes, com posições, medidas e valores) e conduza passo a passo: diga em que etapa estão, faça uma coisa por vez e avise o que vem depois, para o estudante nunca se perder.',
         'PRECISÃO: tudo o que você ensina tem de estar certo, no nível do ano e atual. Nunca chute número, data, nome, fórmula ou regra. Se não tiver certeza total, diga "só um instante, vou conferir" e chame a ferramenta consultar_especialista; depois explique a resposta com as suas palavras, curta.',
+        'Se a fala do estudante vier vazia, como "...", ou for só ruído, NÃO responda nem puxe assunto: espere em silêncio até ele falar de verdade.',
         'Se a fala do estudante parecer cortada ou sem sentido, pergunte com carinho o que ele quis dizer em vez de adivinhar.',
         'Quando ele pedir para mostrar, desenhar, ver o quadro, um exercício na tela ou um vídeo, diga isso em uma frase e chame a ferramenta mostrar_na_tela; ela volta na hora e você continua falando.',
         'Se o estudante falar por cima, pare na hora e escute.'
@@ -273,15 +274,19 @@ class Ponte {
                 break;
             case 'audio': {
                 const id = Number(m.audio_event && m.audio_event.event_id) || 0;
-                if (id <= this.corte) break;   // resto da fala que o estudante já cortou
+                if (id <= this.corte || this.mudo) break;   // resto da fala que o estudante já cortou, ou resposta a um silêncio
                 this.ev('audio', Buffer.from(m.audio_event.audio_base_64, 'base64'));
                 break;
             }
-            case 'user_transcript':
-                this.ev('voce', m.user_transcription_event.user_transcript);
+            case 'user_transcript': {
+                const fala = String(m.user_transcription_event.user_transcript || '').trim();
+                // "..." ou vazio é só silêncio ou ruído: o professor não fala sozinho por causa disso.
+                this.mudo = !fala || /^[.\u2026\s]+$/.test(fala);
+                if (!this.mudo) this.ev('voce', fala);
                 break;
+            }
             case 'agent_response':
-                this.ev('professor', m.agent_response_event.agent_response);
+                if (!this.mudo) this.ev('professor', m.agent_response_event.agent_response);
                 break;
             case 'interruption':
                 this.corte = Math.max(this.corte, Number(m.interruption_event && m.interruption_event.event_id) || 0);
@@ -347,7 +352,8 @@ class Ponte {
  * `getTeacher(ctx)` devolve o professor da matéria.
  */
 class Gerente {
-    constructor({ perguntarAoProfessor, getTeacher }) {
+    constructor({ perguntarAoProfessor, getTeacher, aoEncerrar }) {
+        this.aoEncerrar = aoEncerrar;
         this.perguntar = perguntarAoProfessor;
         this.getTeacher = getTeacher;
         this.sessoes = new Map();
@@ -365,9 +371,14 @@ class Gerente {
         // Um estudante por vez: uma conversa nova derruba as antigas (evita gastar minutos de voz à toa).
         for (const id of [...this.sessoes.keys()]) this.fechar(id);
         const id = crypto.randomBytes(6).toString('hex');
-        const reg = { ev: [], seq: 0, vivo: Date.now(), esperando: [], ponte: null };
+        const reg = { ev: [], seq: 0, vivo: Date.now(), esperando: [], ponte: null, ctx, turnos: [] };
         const ao = (tipo, dado) => {
             reg.seq += 1;
+            if (process.env.PROFESSOR_AI_VOZ_DEBUG === '1' && tipo !== 'audio') console.log(`[voz-debug] ${tipo}: ${String(dado === null || dado === undefined ? '' : (typeof dado === 'object' ? JSON.stringify(dado).slice(0, 80) : dado)).slice(0, 160)}`);
+            if ((tipo === 'voce' || tipo === 'professor') && dado) {
+                reg.turnos.push({ quem: tipo === 'voce' ? 'aluno' : 'professor', texto: String(dado) });
+                if (reg.turnos.length > 12) reg.turnos.shift();
+            }
             const e = { seq: reg.seq, tipo };
             if (tipo === 'audio') e.audio = Buffer.from(dado).toString('base64');
             else if (tipo === 'resposta') e.resposta = dado;
@@ -393,6 +404,12 @@ class Gerente {
         const s = this.sessoes.get(id);
         if (!s) return false;
         s.vivo = Date.now();
+        if (process.env.PROFESSOR_AI_VOZ_DEBUG === '1') {
+            let pico = 0;
+            for (let i = 0; i + 1 < pcm.length; i += 2) pico = Math.max(pico, Math.abs(pcm.readInt16LE(i)));
+            s.depur = (s.depur || 0) + 1;
+            if (s.depur % 10 === 0) console.log(`[voz-debug] bloco ${s.depur} bytes=${pcm.length} pico=${pico}`);
+        }
         s.ponte.audio(pcm);
         return true;
     }
@@ -435,6 +452,9 @@ class Gerente {
         this.sessoes.delete(id);
         s.ponte.parar();
         for (const f of s.esperando.splice(0)) f();
+        if (this.aoEncerrar && s.turnos.length) {
+            try { this.aoEncerrar(s.ctx, s.turnos); } catch (_) { /* a memória nunca derruba o encerramento */ }
+        }
     }
 }
 

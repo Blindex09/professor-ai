@@ -11,6 +11,7 @@ const skillLoader = require('./skill-loader');
 const teachers = require('./teachers');
 const ingestApostila = require('./ingest-apostila');
 const knowledgeUpdater = require('./knowledge-updater');
+const trailMemory = require('./trail-memory');
 
 const PORT = Number(process.env.PORT) || 8787;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -1228,7 +1229,7 @@ function buildVideoStoryboardFromContext({ grade, subject, lessonTopic, teacher,
     };
 }
 
-function buildStudentStdin({ grade, subject, mode, lessonTopic, trailStage, lessonStage, lessonStageTitle, learnerProfile, visionMode, explanationStyle, responseLength, question, history, gradeData, subjectData, handoffFromSubject, handoffFromTeacher, guestConsultation, hostSubject, hostTeacherName, hostLessonTopic, allowDelegation }) {
+function buildStudentStdin({ trailMemoryText, grade, subject, mode, lessonTopic, trailStage, lessonStage, lessonStageTitle, learnerProfile, visionMode, explanationStyle, responseLength, question, history, gradeData, subjectData, handoffFromSubject, handoffFromTeacher, guestConsultation, hostSubject, hostTeacherName, hostLessonTopic, allowDelegation }) {
     const modeLabel = mode === 'aula' ? 'Aula guiada de escola' : 'Tirar dúvida escolar';
     const styleDesc = EXPLANATION_STYLES[explanationStyle] || EXPLANATION_STYLES['passo-a-passo'];
     const lengthDesc = RESPONSE_LENGTHS[responseLength] || RESPONSE_LENGTHS.media;
@@ -1285,6 +1286,10 @@ function buildStudentStdin({ grade, subject, mode, lessonTopic, trailStage, less
 
     if (lessonTopic) {
         lines.push(`Tema da aula selecionado: ${lessonTopic}`);
+    }
+
+    if (trailMemoryText) {
+        lines.push(trailMemoryText);
     }
 
     if (handoffFromSubject && handoffFromTeacher) {
@@ -1737,6 +1742,11 @@ async function perguntarAoModelo(systemPromptContent, stdinText, fixedPrompt) {
 }
 
 async function askGeminiCli(cliEntry, requestContext) {
+    try {
+        requestContext.trailMemoryText = trailMemory.contextFor(requestContext.studentId || '', requestContext);
+    } catch (_) {
+        requestContext.trailMemoryText = '';
+    }
     let composed;
     try {
         composed = skillLoader.composeSystemPrompt({
@@ -2179,10 +2189,13 @@ function vozSkillsTexto(ctx) {
         const gradeData = curriculum.getGradeData(ctx.grade);
         const subjectData = ctx.subject && ctx.subject.toLowerCase() !== 'auto' ? curriculum.getSubjectData(ctx.grade, ctx.subject) : null;
         if (gradeData && subjectData) {
-            return skillLoader.composeSystemPrompt({
+            const base = skillLoader.composeSystemPrompt({
                 gradeData, subjectData, mode: ctx.mode === 'aula' ? 'aula' : 'duvida',
                 studentId: skillLoader.sanitizeStudentId(ctx.studentId || '')
             }).content;
+            const memoria = trailMemory.contextFor(skillLoader.sanitizeStudentId(ctx.studentId || ''),
+                { grade: ctx.grade, subject: ctx.subject, lessonTopic: ctx.lessonTopic || '', subjectData });
+            return memoria ? base + '\n\n' + memoria : base;
         }
         const raiz = skillLoader.SKILLS_ROOT;
         return ['core/professor-base.md', `periodos/${gradeData.skillSlug}.md`]
@@ -2217,7 +2230,20 @@ async function vozPerguntarAoProfessor(ctx, pedido) {
     return { texto: trimAtSentenceBoundary(texto, 6000), json };
 }
 
-const vozGerente = new agenteVoz.Gerente({ perguntarAoProfessor: vozPerguntarAoProfessor, getTeacher: vozProfessorDe });
+// Ao encerrar a conversa por voz, o que o professor ensinou entra na memória da trilha do estudante.
+function vozGuardarMemoria(ctx, turnos) {
+    const studentId = skillLoader.sanitizeStudentId(ctx.studentId || '');
+    if (!studentId || !ctx.lessonTopic || !ctx.subject) return;
+    const falas = turnos.filter(t => t.quem === 'professor').slice(-3).map(t => t.texto).join(' ');
+    const ultimaPergunta = [...turnos].reverse().find(t => t.quem === 'aluno');
+    if (!falas) return;
+    trailMemory.record(studentId, {
+        grade: ctx.grade, subject: ctx.subject, lessonTopic: ctx.lessonTopic, stage: 'conversa ao vivo',
+        question: ultimaPergunta ? ultimaPergunta.texto : ''
+    }, { answer: falas, classroom: {} });
+}
+
+const vozGerente = new agenteVoz.Gerente({ perguntarAoProfessor: vozPerguntarAoProfessor, getTeacher: vozProfessorDe, aoEncerrar: vozGuardarMemoria });
 
 const server = http.createServer(async (req, res) => {
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
@@ -3133,6 +3159,11 @@ const server = http.createServer(async (req, res) => {
                     askResult.switchedFromSubject = handoffFromSubject || '';
                 }
             }
+            try {
+                if (studentId && lessonTopic && !askResult.guestSpecialist) {
+                    trailMemory.record(studentId, { grade, subject, lessonTopic, stage: lessonStage || trailStage, question: rawQuestion }, askResult);
+                }
+            } catch (_) { /* a memória nunca derruba a aula */ }
             const activeSubjectData = subjectData || (subject ? curriculum.getSubjectData(grade, subject) : null);
             const freshness = knowledgeUpdater.getKnowledgeFreshness(gradeData, activeSubjectData);
             const studentApCount = studentId && activeSubjectData

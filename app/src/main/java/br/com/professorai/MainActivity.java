@@ -2848,6 +2848,7 @@ public class MainActivity extends Activity {
         String name = current != null ? TeacherFaculty.forSubject(current.name).name : TeacherFaculty.FALLBACK.name;
         if (!fastTurnUser.isEmpty()) appendHistory("user", fastTurnUser, "Você (por voz)");
         appendHistory("assistant", reply, name);
+        answer = reply;   // os botões da aula (imagem, vídeo, exercício) e o texto-base da figura passam a existir também depois da voz
         fastTurnUser = "";
         updateClassroomUi();
     }

@@ -111,3 +111,15 @@ test('rotas /api/voz: desligada por variável, recusa abrir e não conhece conve
     assert.equal((await request('POST', '/api/voz/aaaaaaaaaaaa/texto', { texto: 'oi' })).status, 404);
     assert.equal((await request('POST', '/api/voz/aaaaaaaaaaaa/fechar', {})).status, 200);
 });
+
+test('todo professor fala com voz do próprio gênero: voz rápida, voz neural da leitura e nome', () => {
+    const teachersMod = require('../../server/teachers.js');
+    const femininas = ['pt-BR-FranciscaNeural', 'pt-BR-ThalitaMultilingualNeural'];
+    for (const t of teachersMod.listTeachers()) {
+        const feminino = /^Professora /.test(t.name);
+        assert.equal(t.gender, feminino ? 'female' : 'male', `${t.name}: gênero do cadastro`);
+        assert.equal(femininas.includes(t.neuralVoice), feminino, `${t.name}: voz neural`);
+        const lista = feminino ? agenteVoz.VOZES.female : agenteVoz.VOZES.male;
+        assert.ok(lista.includes(agenteVoz.escolherVoz(t)), `${t.name}: voz rápida`);
+    }
+});

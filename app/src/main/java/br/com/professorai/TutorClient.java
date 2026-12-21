@@ -668,7 +668,7 @@ final class TutorClient {
             return Result.failure("Não foi possível preparar sua pergunta.");
         }
 
-        HttpResult response = request("POST", normalized + "/api/ask", payload.toString(), 10000, 95000);
+        HttpResult response = request("POST", normalized + "/api/ask", payload.toString(), 10000, 150000);
         if (!response.transportOk) {
             return Result.failure(response.error);
         }
@@ -818,7 +818,7 @@ final class TutorClient {
             return VideoResult.failure("Não foi possível preparar o pedido de vídeo.");
         }
 
-        HttpResult response = request("POST", normalized + "/api/video/generate", payload.toString(), 10000, 120000);
+        HttpResult response = request("POST", normalized + "/api/video/generate", payload.toString(), 10000, 300000);
         if (!response.transportOk) {
             return VideoResult.failure(response.error);
         }
@@ -881,7 +881,7 @@ final class TutorClient {
             return ImageResult.failure("Não foi possível preparar o pedido da imagem educativa.");
         }
 
-        HttpResult response = request("POST", normalized + "/api/image/generate", payload.toString(), 10000, 60000);
+        HttpResult response = request("POST", normalized + "/api/image/generate", payload.toString(), 10000, 150000);
         if (!response.transportOk) {
             return ImageResult.failure(response.error);
         }
