@@ -33,6 +33,7 @@ import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
 import android.text.InputType;
 import android.text.TextUtils;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
@@ -1124,6 +1125,11 @@ public class MainActivity extends Activity {
             tab.setSingleLine(true);
             tab.setEllipsize(TextUtils.TruncateAt.END);
             tab.setTextSize(tabTextSp);
+            float sistemaFs = getResources().getConfiguration().fontScale;
+            if (sistemaFs > 1.15f) {
+                // letra grande do sistema: o nome da aba cresce só até 1,15x para aparecer inteiro (nunca "Matér…")
+                tab.setTextSize(TypedValue.COMPLEX_UNIT_DIP, tabTextSp * 1.15f);
+            }
             tab.setMinHeight(dp(useSideRail ? 64 : 52));
             tab.setGravity(Gravity.CENTER);
             tab.setPadding(dp(4), dp(6), dp(4), dp(6));
@@ -1480,8 +1486,7 @@ public class MainActivity extends Activity {
         mainHeading.setPadding(0, dp(1), 0, dp(1));
         classroomTopicSummaryView = secondaryTextIn(headerTarget, "", 13);
         classroomTopicSummaryView.setPadding(0, dp(1), 0, dp(2));
-        classroomTopicSummaryView.setMaxLines(2);
-        classroomTopicSummaryView.setEllipsize(TextUtils.TruncateAt.END);
+        // sem reticências: o nome completo da aula atual sempre aparece (baixa visão com letra grande)
 
         LinearLayout pillsRow = new LinearLayout(this);
         pillsRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -1788,6 +1793,10 @@ public class MainActivity extends Activity {
 
         sendButton = buttonIn(composerRow, "Enviar", false, () -> submit(false));
         sendButton.setMinWidth(dp(84));
+        limitarFonteDoRodape(16, interruptTeacherButton, dictateButton, stopLiveButton, finishVoiceButton, sendButton);
+        limitarFonteDoRodape(16, question);
+        limitarFonteDoRodape(13, status);
+        limitarFonteDoRodape(14, liveTranscriptView);
         sendButton.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
 
         updateClassroomUi();
@@ -6076,6 +6085,14 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Com a letra do sistema muito grande, os controles fixos do rodapé param de crescer em 1,3x para sobrar tela para a aula. */
+    private void limitarFonteDoRodape(float baseSp, TextView... views) {
+        float sistema = getResources().getConfiguration().fontScale;
+        if (sistema <= 1.3f) return;
+        float tam = baseSp * Math.min(sistema, 1.3f) * UiAccessibilityHelper.textScaleAt(textScaleIndex);
+        for (TextView v : views) if (v != null) v.setTextSize(TypedValue.COMPLEX_UNIT_DIP, tam);
+    }
+
     private float scaledSp(float baseSp) {
         return baseSp * UiAccessibilityHelper.textScaleAt(textScaleIndex);
     }
@@ -6130,6 +6147,7 @@ public class MainActivity extends Activity {
         field.setHintTextColor(palette.textSecondary);
         field.setBackground(roundedBox(palette.inputBg, palette.inputBorder, 12, 1));
         field.setPadding(dp(12), dp(10), dp(12), dp(10));
+        field.setMinHeight(dp(52));   // alvo de toque de pelo menos 48 dp
         if (multiLine) {
             field.setMinLines(2);
             field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
