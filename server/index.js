@@ -35,6 +35,7 @@ const UPLOADS_DIR = path.join(RUNTIME_DIR, 'uploads');
 const VIDEO_SCRIPT_PATH = path.join(__dirname, 'generate_lesson_video.py');
 const IMAGE_SCRIPT_PATH = path.join(__dirname, 'generate_lesson_image.py');
 const agenteVoz = require('./agente-voz');
+agenteVoz.obterChave().then(k => { if (k && !process.env.ELEVENLABS_API_KEY) process.env.ELEVENLABS_API_KEY = k; }).catch(() => {});
 const SPEECH_SCRIPT_PATH = path.join(__dirname, 'synthesize_speech.py');
 const YOUTUBE_CLIPPER_PATH = path.join(__dirname, 'youtube_clipper.py');
 const POLICY_PATH = path.join(__dirname, 'tutor-policy.toml');
@@ -2398,11 +2399,22 @@ const server = http.createServer(async (req, res) => {
                 neuralVoice: teacher.neuralVoice,
                 neuralPitch: teacher.neuralPitch,
                 sapiHints: teacher.sapiHints,
+                elevenVoice: agenteVoz.escolherVoz(teacher),
                 rate
             }), 'utf8');
 
             let synth = null;
-            if (process.env.PROFESSOR_AI_OFFLINE_MEDIA !== '1' && teacher.neuralVoice) {
+            if (process.env.PROFESSOR_AI_OFFLINE_MEDIA !== '1' && await agenteVoz.disponivel()) {
+                try {
+                    const mp3 = await agenteVoz.sintetizarMp3(text, teacher, rate);
+                    fs.writeFileSync(outPath, mp3);
+                    synth = { engine: 'elevenlabs', usedVoice: agenteVoz.escolherVoz(teacher) };
+                } catch (elErr) {
+                    console.log(`[voz] ElevenLabs indisponivel (${elErr.message}); usando a voz local.`);
+                    try { if (fs.existsSync(outPath)) fs.unlinkSync(outPath); } catch (_) { /* ignore */ }
+                }
+            }
+            if (!synth && process.env.PROFESSOR_AI_OFFLINE_MEDIA !== '1' && teacher.neuralVoice) {
                 try {
                     await synthesizeWithWorker({
                         text, voice: teacher.neuralVoice, rate, pitch: teacher.neuralPitch, output: outPath
@@ -3492,6 +3504,7 @@ const server = http.createServer(async (req, res) => {
                 neuralVoice: teacher.neuralVoice,
                 neuralPitch: teacher.neuralPitch,
                 sapiHints: teacher.sapiHints,
+                elevenVoice: agenteVoz.escolherVoz(teacher),
                 includeAudioDescription: visionMode !== 'vidente',
                 highContrast: visionMode === 'baixa_visao',
                 scenes: storyboard.scenes

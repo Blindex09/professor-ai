@@ -200,6 +200,7 @@ def build_video(spec, output_path):
                 "neuralVoice": spec.get("neuralVoice", ""),
                 "neuralPitch": spec.get("neuralPitch", "+0Hz"),
                 "sapiHints": spec.get("sapiHints", []),
+                "elevenVoice": spec.get("elevenVoice", ""),
                 "rate": 1.0,
                 "items": synth_items,
             }

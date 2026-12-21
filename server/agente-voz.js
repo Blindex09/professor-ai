@@ -187,6 +187,27 @@ function escolherLlm(ctx) {
     return MATERIAS_EXATAS.some(m => materia.includes(m)) ? LLM_EXATAS : LLM;
 }
 
+/** Voz da ElevenLabs para ler textos fora da conversa ao vivo (resposta, lousa, audiodescrição): MP3 na voz do gênero do professor. */
+async function sintetizarMp3(texto, teacher, velocidade) {
+    const chave = await obterChave();
+    if (!chave) throw new Error('sem a chave da ElevenLabs');
+    const resp = await fetch(`${API}/v1/text-to-speech/${escolherVoz(teacher)}?output_format=mp3_44100_64`, {
+        method: 'POST',
+        headers: { 'xi-api-key': chave, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            text: String(texto).slice(0, 4500),
+            model_id: 'eleven_flash_v2_5',
+            language_code: 'pt',
+            voice_settings: { speed: Math.max(0.7, Math.min(1.2, Number(velocidade) || 1)) }
+        }),
+        signal: AbortSignal.timeout(30000)
+    });
+    if (!resp.ok) throw new Error(`ElevenLabs ${resp.status}`);
+    const mp3 = Buffer.from(await resp.arrayBuffer());
+    if (mp3.length < 512) throw new Error('áudio vazio');
+    return mp3;
+}
+
 function escolherVoz(teacher) {
     const lista = teacher && teacher.gender === 'male' ? VOZES.male : VOZES.female;
     const slot = Number(teacher && teacher.voiceSlot) || 0;
@@ -497,4 +518,4 @@ class Gerente {
     }
 }
 
-module.exports = { Gerente, Ponte, disponivel, nuvemLigada, montarPrompt, escolherVoz, obterChave, VOZES, FERRAMENTA, FERRAMENTA_ESPECIALISTA, escolherLlm };
+module.exports = { sintetizarMp3, Gerente, Ponte, disponivel, nuvemLigada, montarPrompt, escolherVoz, obterChave, VOZES, FERRAMENTA, FERRAMENTA_ESPECIALISTA, escolherLlm };

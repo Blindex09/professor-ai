@@ -251,5 +251,16 @@
     "academicYear": 2026,
     "ttlDays": 7,
     "updatedAt": "2026-12-21T18:54:36.087Z"
+  },
+  {
+    "key": "7-ano-ef::lingua-portuguesa",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Língua Portuguesa",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/7-ano-ef/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:59:49.453Z"
   }
 ]

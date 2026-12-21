@@ -84,6 +84,35 @@ def format_rate_percent(rate_float):
     return f"+{pct}%" if pct >= 0 else f"{pct}%"
 
 
+def synthesize_elevenlabs_batch(items, voice_id, speed, ffmpeg):
+    import urllib.request
+    key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not key or not voice_id:
+        raise RuntimeError("sem chave ou voz da ElevenLabs")
+    with tempfile.TemporaryDirectory() as tmp:
+        for idx, item in enumerate(items):
+            out_path = item["output"]
+            os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+            mp3_tmp = out_path if out_path.lower().endswith(".mp3") else os.path.join(tmp, f"el_{idx}.mp3")
+            body = json.dumps({
+                "text": item["text"][:2500],
+                "model_id": "eleven_flash_v2_5",
+                "language_code": "pt",
+                "voice_settings": {"speed": max(0.7, min(1.2, float(speed or 1.0)))},
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_64",
+                data=body, headers={"xi-api-key": key, "Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = resp.read()
+            if len(data) < 512:
+                raise RuntimeError("ElevenLabs retornou áudio vazio")
+            with open(mp3_tmp, "wb") as fh:
+                fh.write(data)
+            if mp3_tmp != out_path and not convert_audio(ffmpeg, mp3_tmp, out_path):
+                raise RuntimeError("ffmpeg falhou ao converter a voz da ElevenLabs")
+
+
 async def synthesize_edge_tts_batch(items, neural_voice, rate_str, pitch_str, ffmpeg):
     import edge_tts
 
@@ -228,6 +257,22 @@ def synthesize_batch(spec, default_output=None):
                 items.append({"text": txt, "output": out})
         if not items:
             raise ValueError("Lista de itens vazia para síntese de voz.")
+
+    # Tier 0: voz da ElevenLabs (a mesma da conversa ao vivo), na voz do gênero do professor
+    eleven_voice = (spec.get("elevenVoice") or "").strip()
+    if eleven_voice and os.environ.get("PROFESSOR_AI_OFFLINE_MEDIA") != "1":
+        try:
+            synthesize_elevenlabs_batch(items, eleven_voice, spec.get("rate", 1.0), ffmpeg)
+            total_dur = sum(measure_wav_seconds(x["output"]) for x in items if x["output"].lower().endswith(".wav"))
+            return {
+                "ok": True,
+                "engine": "elevenlabs",
+                "usedVoice": eleven_voice,
+                "durationSeconds": round(total_dur, 2),
+                "outputPath": str(Path(items[0]["output"]).resolve()),
+            }
+        except Exception:
+            pass
 
     # Tier 1: Microsoft Edge Neural pt-BR voice (free, realistic human speech, no key)
     offline_mode = os.environ.get("PROFESSOR_AI_OFFLINE_MEDIA") == "1"
