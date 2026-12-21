@@ -86,5 +86,170 @@
     "academicYear": 2026,
     "ttlDays": 7,
     "updatedAt": "2026-12-21T15:39:46.088Z"
+  },
+  {
+    "key": "5-ano-ef::lingua-portuguesa",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "Língua Portuguesa",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/5-ano-ef/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T17:55:52.602Z"
+  },
+  {
+    "key": "5-ano-ef::matematica",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "Matemática",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/5-ano-ef/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T17:57:04.072Z"
+  },
+  {
+    "key": "5-ano-ef::ciencias",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "Ciências",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "ciencias",
+    "skillFile": "atualizacoes/5-ano-ef/ciencias.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T17:58:43.872Z"
+  },
+  {
+    "key": "5-ano-ef::historia",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "História",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/5-ano-ef/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:00:00.184Z"
+  },
+  {
+    "key": "5-ano-ef::geografia",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "Geografia",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/5-ano-ef/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:01:22.285Z"
+  },
+  {
+    "key": "5-ano-ef::arte",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "Arte",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/5-ano-ef/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:02:52.930Z"
+  },
+  {
+    "key": "5-ano-ef::educacao-fisica",
+    "grade": "5º ano do Ensino Fundamental",
+    "subject": "Educação Física",
+    "periodSlug": "5-ano-ef",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/5-ano-ef/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:04:28.900Z"
+  },
+  {
+    "key": "6-ano-ef::lingua-portuguesa",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Língua Portuguesa",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/6-ano-ef/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:06:04.771Z"
+  },
+  {
+    "key": "6-ano-ef::ciencias",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Ciências",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "ciencias",
+    "skillFile": "atualizacoes/6-ano-ef/ciencias.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:07:39.046Z"
+  },
+  {
+    "key": "6-ano-ef::historia",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "História",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/6-ano-ef/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:09:04.018Z"
+  },
+  {
+    "key": "1-serie-em::historia",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "História",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/1-serie-em/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:13:05.659Z"
+  },
+  {
+    "key": "6-ano-ef::geografia",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Geografia",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/6-ano-ef/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:50:36.945Z"
+  },
+  {
+    "key": "6-ano-ef::lingua-inglesa",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Língua Inglesa",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/6-ano-ef/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:51:49.671Z"
+  },
+  {
+    "key": "6-ano-ef::lingua-espanhola",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Língua Espanhola",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/6-ano-ef/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:53:04.934Z"
+  },
+  {
+    "key": "6-ano-ef::arte",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Arte",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/6-ano-ef/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T18:54:36.087Z"
   }
 ]

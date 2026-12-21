@@ -1768,7 +1768,7 @@ public class MainActivity extends Activity {
             ? "Conte o assunto de hoje"
             : "Escreva sua dúvida";
         question = inputFieldIn(composerRow, fieldHint, draft, true);
-        question.setMinLines(1);
+        question.setMinHeight(dp(52));   // alvo de toque de 48 dp ou mais (setMinLines(1) apagava a altura mínima)
         question.setMaxLines(3);
         question.setImeOptions(EditorInfo.IME_ACTION_SEND);
         question.setOnEditorActionListener((v, actionId, event) -> {
@@ -2733,7 +2733,10 @@ public class MainActivity extends Activity {
             ctx.put("studentId", studentId);
             ctx.put("visionMode", UiAccessibilityHelper.visionModeKeyAt(visionModeIndex));
             ctx.put("explanationStyle", UiAccessibilityHelper.explanationStyleKeyAt(explanationStyleIndex));
-            if (activeLessonSession != null) {
+            // Só a TRILHA manda etapa: na conversa avulsa nenhum rótulo de trilha vai, e assim outros professores podem entrar.
+            StudyTrailEngine.TrailStep etapaDaTrilha = activeTrailStep();
+            if (etapaDaTrilha != null) ctx.put("trailStage", etapaDaTrilha.stage);
+            if (etapaDaTrilha != null && activeLessonSession != null) {
                 ctx.put("lessonStage", activeLessonSession.currentStageKey());
                 ctx.put("lessonStageTitle", activeLessonSession.currentStageTitle());
             }

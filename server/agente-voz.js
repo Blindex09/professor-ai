@@ -357,6 +357,7 @@ class Ponte {
             if (!resp.ok) return false;
             const pcm = Buffer.from(await resp.arrayBuffer());
             if (pcm.length < 3200) return false;
+            if (process.env.PROFESSOR_AI_VOZ_DEBUG === '1') console.log(`[voz-debug] convidado ${json.teacher.name} (${json.teacher.gender}) voz ${escolherVoz(json.teacher)} áudio ${pcm.length} bytes`);
             this.ev('professor', `${json.teacher.name}: ${texto}`);
             for (let i = 0; i < pcm.length; i += 16000) this.ev('audio', pcm.subarray(i, Math.min(pcm.length, i + 16000)));
             return true;
