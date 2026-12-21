@@ -1136,7 +1136,7 @@ public class MainActivity extends Activity {
             tab.setTypeface(null, isSelected
                 ? android.graphics.Typeface.BOLD
                 : android.graphics.Typeface.NORMAL);
-            tab.setBackground(roundedBox(
+            tab.setBackground(roundedBoxComFoco(
                 isSelected ? palette.activeTabBg : palette.inactiveTabBg,
                 isSelected ? palette.activeTabBg : palette.controlBorder,
                 12,
@@ -1743,7 +1743,17 @@ public class MainActivity extends Activity {
         LinearLayout liveRow = new LinearLayout(this);
         liveRow.setOrientation(LinearLayout.HORIZONTAL);
         liveRow.setGravity(Gravity.CENTER_VERTICAL);
-        footerTarget.addView(liveRow, new LinearLayout.LayoutParams(-1, -2));
+        final boolean paisagem = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        final LinearLayout linhaPaisagem = paisagem ? new LinearLayout(this) : null;
+        if (paisagem) {
+            // Em paisagem a tela é baixa: conversa ao vivo e campo de dúvida dividem a mesma linha e sobra espaço para a aula.
+            linhaPaisagem.setOrientation(LinearLayout.HORIZONTAL);
+            linhaPaisagem.setGravity(Gravity.CENTER_VERTICAL);
+            footerTarget.addView(linhaPaisagem, new LinearLayout.LayoutParams(-1, -2));
+            linhaPaisagem.addView(liveRow, new LinearLayout.LayoutParams(0, -2, 1f));
+        } else {
+            footerTarget.addView(liveRow, new LinearLayout.LayoutParams(-1, -2));
+        }
         dictateButton = buttonIn(liveRow, "Iniciar conversa ao vivo", true, this::toggleLiveClassroomVoice);
         LinearLayout.LayoutParams dictateParams = new LinearLayout.LayoutParams(0, -2, 1f);
         dictateParams.setMargins(0, dp(4), dp(8), dp(6));
@@ -1762,7 +1772,13 @@ public class MainActivity extends Activity {
         LinearLayout composerRow = new LinearLayout(this);
         composerRow.setOrientation(LinearLayout.HORIZONTAL);
         composerRow.setGravity(Gravity.CENTER_VERTICAL);
-        footerTarget.addView(composerRow, new LinearLayout.LayoutParams(-1, -2));
+        if (paisagem) {
+            LinearLayout.LayoutParams pc = new LinearLayout.LayoutParams(0, -2, 1.4f);
+            pc.setMargins(dp(8), 0, 0, 0);
+            linhaPaisagem.addView(composerRow, pc);
+        } else {
+            footerTarget.addView(composerRow, new LinearLayout.LayoutParams(-1, -2));
+        }
 
         String fieldHint = currentSubject == null
             ? "Conte o assunto de hoje"
@@ -6100,6 +6116,14 @@ public class MainActivity extends Activity {
         return baseSp * UiAccessibilityHelper.textScaleAt(textScaleIndex);
     }
 
+    /** Caixa que, com o foco do teclado (ou de Switch Access), ganha uma borda grossa de alto contraste: foco sempre visível (WCAG 2.4.7). */
+    private android.graphics.drawable.Drawable roundedBoxComFoco(int fillColor, int borderColor, int radiusDp, int strokeDp) {
+        android.graphics.drawable.StateListDrawable lista = new android.graphics.drawable.StateListDrawable();
+        lista.addState(new int[] { android.R.attr.state_focused }, roundedBox(fillColor, palette.textPrimary, radiusDp, 4));
+        lista.addState(new int[] {}, roundedBox(fillColor, borderColor, radiusDp, strokeDp));
+        return lista;
+    }
+
     private GradientDrawable roundedBox(int fillColor, int borderColor, int radiusDp, int strokeDp) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setShape(GradientDrawable.RECTANGLE);
@@ -6148,7 +6172,7 @@ public class MainActivity extends Activity {
         field.setTextSize(scaledSp(16));
         field.setTextColor(palette.textPrimary);
         field.setHintTextColor(palette.textSecondary);
-        field.setBackground(roundedBox(palette.inputBg, palette.inputBorder, 12, 1));
+        field.setBackground(roundedBoxComFoco(palette.inputBg, palette.inputBorder, 12, 1));
         field.setPadding(dp(12), dp(10), dp(12), dp(10));
         field.setMinHeight(dp(52));   // alvo de toque de pelo menos 48 dp
         if (multiLine) {
@@ -6330,7 +6354,7 @@ public class MainActivity extends Activity {
 
     private void styleButtonTone(Button button, boolean primary) {
         if (button == null) return;
-        button.setBackground(roundedBox(
+        button.setBackground(roundedBoxComFoco(
             primary ? palette.primaryButtonBg : palette.secondaryButtonBg,
             primary ? palette.primaryButtonBg : palette.controlBorder,
             12,
@@ -6346,7 +6370,7 @@ public class MainActivity extends Activity {
         button.setTextSize(scaledSp(16));
         button.setMinHeight(dp(52));
         button.setPadding(dp(14), dp(10), dp(14), dp(10));
-        button.setBackground(roundedBox(
+        button.setBackground(roundedBoxComFoco(
             primary ? palette.primaryButtonBg : palette.secondaryButtonBg,
             primary ? palette.primaryButtonBg : palette.controlBorder,
             12,

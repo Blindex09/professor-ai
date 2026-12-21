@@ -142,18 +142,25 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4):
             draw.text((illus_box[0] + 18, ty), line, font=font_body, fill=body_color)
             ty += 34
 
-    # Accessible bottom visual description / caption strip
-    visual_note = (scene.get("visualNote") or scene.get("narration") or "").strip()
-    if visual_note:
-        note_text = textwrap.shorten("Audiodescrição: " + visual_note, width=96, placeholder="...")
+    # Legenda sincronizada: o que o professor fala nesta cena aparece escrito (WCAG 1.2.2); a audiodescrição visual vai na voz
+    # e no painel da figura.
+    fala = (scene.get("narration") or scene.get("visualNote") or "").strip()
+    if fala:
+        linhas = textwrap.wrap(fala, width=100)
+        if len(linhas) > 3:
+            linhas = linhas[:3]
+            linhas[-1] = textwrap.shorten(linhas[-1] + " ...", width=100, placeholder="...")
+        alto = 18 + 30 * len(linhas)
+        topo = HEIGHT - 84 - alto
         draw.rounded_rectangle(
-            [(34, HEIGHT - 140), (WIDTH - 34, HEIGHT - 84)],
+            [(34, topo), (WIDTH - 34, HEIGHT - 84)],
             radius=12,
-            fill=card_fill,
+            fill=(0, 0, 0) if high_contrast else card_fill,
             outline=accent_color,
             width=2,
         )
-        draw.text((52, HEIGHT - 122), note_text, font=font_small, fill=accent_color)
+        for k, linha in enumerate(linhas):
+            draw.text((52, topo + 10 + 30 * k), linha, font=font_small, fill=(255, 255, 255) if high_contrast else accent_color)
 
     draw.text((40, HEIGHT - 54), f"Cena {idx + 1} de {total}", font=font_small, fill=body_color if high_contrast else (148, 163, 184))
     bar_x0, bar_y0 = 210, HEIGHT - 46
