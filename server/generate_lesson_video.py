@@ -51,7 +51,13 @@ def _resolve_scene_bullets(scene):
     return bullets[:4]
 
 
-def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4):
+def dividir_legenda(texto, largura=100, linhas_por_quadro=3):
+    """Divide a fala da cena em quadros de legenda de até 3 linhas, para aparecer inteira, trecho a trecho."""
+    linhas = textwrap.wrap((texto or "").strip(), width=largura)
+    return [linhas[i:i + linhas_por_quadro] for i in range(0, len(linhas), linhas_por_quadro)] or [[]]
+
+
+def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4, caption_lines=None, caption_total=1):
     high_contrast = bool(spec.get("highContrast", False))
     bg_color = (0, 0, 0) if high_contrast else (15, 23, 42)
     bar_color = (18, 18, 18) if high_contrast else (30, 64, 175)
@@ -144,12 +150,8 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4):
 
     # Legenda sincronizada: o que o professor fala nesta cena aparece escrito (WCAG 1.2.2); a audiodescrição visual vai na voz
     # e no painel da figura.
-    fala = (scene.get("narration") or scene.get("visualNote") or "").strip()
-    if fala:
-        linhas = textwrap.wrap(fala, width=100)
-        if len(linhas) > 3:
-            linhas = linhas[:3]
-            linhas[-1] = textwrap.shorten(linhas[-1] + " ...", width=100, placeholder="...")
+    linhas = caption_lines if caption_lines is not None else dividir_legenda(scene.get("narration") or scene.get("visualNote") or "")[0]
+    if linhas:
         alto = 18 + 30 * len(linhas)
         topo = HEIGHT - 84 - alto
         draw.rounded_rectangle(
@@ -166,7 +168,7 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4):
     bar_x0, bar_y0 = 210, HEIGHT - 46
     bar_x1, bar_y1 = WIDTH - 40, HEIGHT - 30
     draw.rounded_rectangle([(bar_x0, bar_y0), (bar_x1, bar_y1)], radius=8, fill=(38, 38, 38) if high_contrast else (51, 65, 85))
-    sub_progress = ((idx + min(1.0, reveal_count / float(max(1, len(bullets))))) / float(max(1, total)))
+    sub_progress = ((idx + min(1.0, reveal_count / float(max(1, caption_total)))) / float(max(1, total)))
     progress_w = int(sub_progress * (bar_x1 - bar_x0))
     draw.rounded_rectangle([(bar_x0, bar_y0), (bar_x0 + max(16, progress_w), bar_y1)], radius=8, fill=line_color)
 
@@ -188,6 +190,7 @@ def build_video(spec, output_path):
 
     with tempfile.TemporaryDirectory() as temp_dir:
         synth_items = []
+        falas = []
         wav_paths = []
         for idx, scene in enumerate(scenes):
             wav_path = os.path.join(temp_dir, f"scene_{idx}.wav")
@@ -198,6 +201,7 @@ def build_video(spec, output_path):
                 spoken = f"{spoken}. Descrição visual: {visual_note}" if spoken else visual_note
             if not spoken:
                 spoken = scene.get("title") or "Aula do Professor AI"
+            falas.append(spoken)
             synth_items.append({"text": spoken, "output": wav_path})
             wav_paths.append(wav_path)
 
@@ -225,8 +229,13 @@ def build_video(spec, output_path):
             total_duration += dur
 
             bullets = _resolve_scene_bullets(scene)
-            steps = max(2, min(4, len(bullets) if bullets else 2))
-            step_dur = dur / float(steps)
+            quadros = dividir_legenda(falas[idx] or scene.get("narration") or scene.get("visualNote") or "")
+            steps = max(len(quadros), 2 if len(quadros) < 2 and bullets else len(quadros))
+            pesos = [max(1, sum(len(l) for l in q)) for q in quadros]
+            while len(pesos) < steps:
+                pesos.append(1)
+                quadros.append(quadros[-1])
+            soma_pesos = float(sum(pesos))
 
             frame_list_path = os.path.join(temp_dir, f"frames_{idx}.txt")
             frame_paths = []
@@ -240,11 +249,13 @@ def build_video(spec, output_path):
                         spec,
                         png_path,
                         reveal_count=step_i + 1,
+                        caption_lines=quadros[step_i],
+                        caption_total=steps,
                     )
                     frame_paths.append(png_path)
                     escaped_png = png_path.replace("'", "'\\''")
                     flf.write(f"file '{escaped_png}'\n")
-                    flf.write(f"duration {step_dur:.3f}\n")
+                    flf.write(f"duration {dur * pesos[step_i] / soma_pesos:.3f}\n")
                 escaped_last = frame_paths[-1].replace("'", "'\\''")
                 flf.write(f"file '{escaped_last}'\n")
 
