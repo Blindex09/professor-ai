@@ -128,3 +128,18 @@ test('todo professor fala com voz do próprio gênero: voz rápida, voz neural d
         assert.ok(lista.includes(agenteVoz.escolherVoz(t)), `${t.name}: voz rápida`);
     }
 });
+
+test('em cada ano escolar, matérias de professores diferentes têm vozes diferentes', () => {
+    const teachersMod = require('../../server/teachers.js');
+    const curriculum = require('../../server/curriculum.js');
+    for (const grade of curriculum.GRADES) {
+        const nome = typeof grade === 'string' ? grade : grade.name;
+        const vozDe = new Map();
+        for (const materia of curriculum.getGradeData(nome).subjects) {
+            const professor = teachersMod.getTeacherForSubject(materia.name);
+            const voz = agenteVoz.escolherVoz(professor);
+            assert.equal(vozDe.get(voz) || professor.name, professor.name, `${nome}: voz repetida em ${materia.name}`);
+            vozDe.set(voz, professor.name);
+        }
+    }
+});

@@ -93,6 +93,7 @@ const VALID_TRAIL_STAGES = new Set(['explicacao', 'pratica', 'exercicio', 'revis
 const VISION_MODES = {
     cego: 'Estudante cego (leitor de tela TalkBack e voz): descreva verbalmente qualquer esquema, gráfico, figura ou movimento em linguagem linear clara e gere audioDescription rica; nunca suponha que o aluno está vendo uma imagem.',
     baixa_visao: 'Estudante com baixa visão: combine explicações curtas e claras com notas visuais objetivas de alto contraste e descrições de imagens e esquemas BEM CONCISAS (uma ou duas frases, só o essencial).',
+    cego_curta: 'Estudante cego (leitor de tela TalkBack e voz) que pediu audiodescrição CURTA: descreva esquemas e figuras em uma ou duas frases, só o essencial; nunca suponha que o aluno está vendo uma imagem.',
     vidente: 'Estudante vidente: combine explicação clara com lousa visual organizada, sugestões de esquemas visuais (imageSuggestion) e vídeos educativos. Ele enxerga: NÃO descreva verbalmente imagens, figuras nem cores, e deixe audioDescription vazio.'
 };
 
@@ -100,7 +101,7 @@ const VISION_MODES = {
 function descricaoPorModo(texto, modo) {
     const limpo = String(texto || '').replace(/\s+/g, ' ').trim();
     if (modo === 'vidente') return '';
-    if (modo !== 'baixa_visao' || limpo.length <= 220) return limpo;
+    if ((modo !== 'baixa_visao' && modo !== 'cego_curta') || limpo.length <= 220) return limpo;
     const frases = limpo.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*/g) || [limpo];
     let curto = '';
     for (const f of frases.slice(0, 2)) {
@@ -1069,7 +1070,7 @@ const FIGURA_SISTEMA = [
     '2. Ordem fixa: primeiro o que é a figura e a ideia principal em uma ou duas frases; depois percorra de cima para baixo e da esquerda para a direita, dizendo formas, cores, posições, rótulos, valores e como as partes se ligam (setas, proporções); por fim, diga o que o estudante deve concluir.',
     '3. Gráfico: diga os eixos, as unidades, a escala e liste os pontos (x e y) e se a curva cresce, decresce ou muda. Figura geométrica: vértices, medidas, ângulos e relações. Mapa ou linha do tempo: lugares ou datas na ordem. Esquema ou fluxo: cada etapa numerada, 1, 2, 3.',
     '4. Nunca escreva "como você vê" nem "veja ao lado". Fale em linguagem natural, em texto puro, sem Markdown, sem símbolos soltos (escreva "3 sobre 4", "x ao quadrado", "raiz quadrada de 16").',
-    '5. Tamanho conforme o perfil visual: estudante cego, o que for preciso para entender, normalmente entre 600 e 1600 caracteres; baixa visão, BEM concisa, uma ou duas frases entre 80 e 220 caracteres; vidente, uma frase só (não será mostrada).',
+    '5. Tamanho conforme o perfil visual: estudante cego, o que for preciso para entender, normalmente entre 600 e 1600 caracteres; baixa visão ou perfil cego_curta, BEM concisa, uma ou duas frases entre 80 e 220 caracteres; vidente, uma frase só (não será mostrada).',
     '',
     'Se o estudante tem baixa visão: fundo #000000, traços e textos em branco e amarelo (#FFD600), strokeWidth 5 ou mais, textos de 32 pixels ou mais, no máximo 4 elementos.',
     'Se o estudante é cego: a figura continua sendo feita (ele pode estudar com alguém que enxerga), mas a descrição é a parte principal e deve ser a mais completa.'
@@ -1315,6 +1316,8 @@ function buildStudentStdin({ trailMemoryText, grade, subject, mode, lessonTopic,
     if (guestConsultation && hostSubject && hostTeacherName) {
         const topicHint = hostLessonTopic ? ` (${hostLessonTopic})` : '';
         lines.push(`Participação especial na chamada ao vivo: o estudante está em uma aula de ${hostSubject} com ${hostTeacherName}${topicHint}, mas trouxe uma dúvida específica da sua área (${subject}). Entre falando diretamente como ${teacher.name} com uma saudação bem curta e natural (por exemplo: Oi! Aqui é ${teacher.name}, de ${subject}, entrei rapidinho para te explicar isso), responda a dúvida com clareza de especialista dentro da série atual e encerre devolvendo a palavra para ${hostTeacherName}.`);
+    } else if (trailStage || lessonStage) {
+        lines.push(`REGRA DA TRILHA: você ensina somente ${subject}. Se a pergunta for de outra matéria, NÃO a ensine e deixe delegateToSubject nulo: diga que nas trilhas não entra outro professor, que essa dúvida pode ser tirada na conversa avulsa, e volte ao tópico.`);
     } else if (allowDelegation && gradeData && Array.isArray(gradeData.subjects)) {
         const otherSubjects = gradeData.subjects
             .map(s => s && s.name ? s.name : '')
@@ -3451,7 +3454,7 @@ const server = http.createServer(async (req, res) => {
 
         try {
             const allowYoutube = payload.allowYoutube !== false
-                && visionMode !== 'cego'
+                && !visionMode.startsWith('cego')
                 && process.env.PROFESSOR_AI_OFFLINE_MEDIA !== '1'
                 && Boolean(lessonTopic || title)
                 && (payload.preferYoutube === true || !rawScenes || rawScenes.length === 0);

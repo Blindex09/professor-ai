@@ -36,8 +36,10 @@ const MATERIAS_EXATAS = ['matemática', 'física', 'química'];
 
 // Vozes da ElevenLabs que falam português do Brasil bem (as mesmas do Blind AI).
 const VOZES = {
-    female: ['Xb7hH8MSUJpSbSDYk0k2', 'XrExE9yKIg1WjnnlVkGX'],   // Alice, Matilda
-    male: ['cjVigY5qzO86Huf0OWal', 'onwK4e9ZLuTAKqWW03F9']      // Eric, Daniel
+    // Alice, Matilda, Jessica, Sarah, Bella, Laura, Lily
+    female: ['Xb7hH8MSUJpSbSDYk0k2', 'XrExE9yKIg1WjnnlVkGX', 'cgSgspJ2msm6clMCkdW9', 'EXAVITQu4vr4xnSDxMaL', 'hpp4J3VqNfWAUOO0d1Us', 'FGY2WhTYpPnrIDTdsKH5', 'pFZP5JQG7iQjIQuC4Bku'],
+    // Eric, Daniel, Chris, Liam, George, Brian, Bill
+    male: ['cjVigY5qzO86Huf0OWal', 'onwK4e9ZLuTAKqWW03F9', 'iP95p4xoKVk53GoZ742B', 'TX3LPaxmHKxFdv7VOQHJ', 'JBFqnCBsd6RMkjVDRZzb', 'nPczCjzI2devNBz1zQrb', 'pqHfZKP75CvOlQylNhV4']
 };
 
 const EXPIRA_MS = 15 * 60 * 1000;
@@ -209,6 +211,7 @@ async function sintetizarMp3(texto, teacher, velocidade) {
 }
 
 function escolherVoz(teacher) {
+    if (teacher && teacher.elevenVoice) return teacher.elevenVoice;   // cada professor tem a sua voz
     const lista = teacher && teacher.gender === 'male' ? VOZES.male : VOZES.female;
     const slot = Number(teacher && teacher.voiceSlot) || 0;
     return lista[slot % lista.length];

@@ -143,11 +143,14 @@ public class MainActivity extends Activity {
     private int draftTrailMinutes = 30;
     private int draftTrailGoalIndex = 0;
     private int searchFreeSubjectIndex = 0;
-    private int visionModeIndex = UiAccessibilityHelper.VISION_MODE_BLIND;
+    private int visionModeIndex = UiAccessibilityHelper.VISION_MODE_SIGHTED;
+    /** Só para o perfil cego, nas aulas em texto: audiodescrição curta em vez de detalhada. */
+    private boolean audioDescriptionShort;
+    private boolean autoVisuals = true;
     private int activeVoiceTarget = VOICE_TARGET_NONE;
     private Screen screen = Screen.WELCOME;
     private Screen returnScreen = Screen.GOOGLE_LOGIN;
-    private boolean autoRead = true;
+    private boolean autoRead = false;
     private boolean useHumanServerVoice = true;
     private boolean distinctTeacherVoices = true;
     private boolean visionModeChosen;
@@ -353,13 +356,17 @@ public class MainActivity extends Activity {
         }
         subject = prefs.getInt("subject", -1);
         lessonTopic = prefs.getString("lessonTopic", "");
-        autoRead = prefs.getBoolean("autoRead", true);
         useHumanServerVoice = prefs.getBoolean("useHumanServerVoice", true);
         distinctTeacherVoices = prefs.getBoolean("distinctTeacherVoices", true);
         visionModeChosen = prefs.getBoolean("visionModeChosen", false);
-        int defaultVision = UiAccessibilityHelper.VISION_MODE_BLIND;
+        int defaultVision = UiAccessibilityHelper.VISION_MODE_SIGHTED;
         visionModeIndex = UiAccessibilityHelper.clampVisionModeIndex(
             prefs.getInt("visionModeIndex", defaultVision));
+        autoRead = prefs.getBoolean("autoRead",
+            UiAccessibilityHelper.presetForVisionMode(visionModeIndex).autoRead);
+        audioDescriptionShort = prefs.getBoolean("audioDescriptionShort", false);
+        autoVisuals = prefs.getBoolean("autoVisuals",
+            UiAccessibilityHelper.presetForVisionMode(visionModeIndex).autoGenerateVisuals);
         highContrastDark = prefs.getBoolean("highContrastDark", false);
         hapticEnabled = prefs.getBoolean("hapticEnabled", true);
         keepScreenOn = prefs.getBoolean("keepScreenOn", true);
@@ -408,7 +415,8 @@ public class MainActivity extends Activity {
             if (!welcomeSeen || !hasMicPermission()) {
                 screen = Screen.WELCOME;
                 returnScreen = Screen.WELCOME;
-                if (autoRead && !isTouchExplorationEnabled()) {
+                // Antes da escolha do perfil a apresentação é falada, para quem não enxerga conseguir escolher.
+                if ((autoRead || !visionModeChosen) && !isTouchExplorationEnabled()) {
                     speakText(UiAccessibilityHelper.WELCOME_SPEECH);
                 }
             } else {
@@ -1289,11 +1297,28 @@ public class MainActivity extends Activity {
         buttonIn(actions, "Ouvir boas-vindas novamente", false, () -> speakText(UiAccessibilityHelper.WELCOME_SPEECH));
     }
 
+    private void setTextLessonVoice(boolean ligada) {
+        autoRead = ligada;
+        preferences().edit().putBoolean("autoRead", ligada).apply();
+        if (!ligada) stopAllVoicePlayback();
+    }
+
+    private String textLessonVoiceLabel() {
+        return autoRead ? "Desligar voz das respostas" : "Ligar voz das respostas";
+    }
+
+    /** Perfil visual enviado nas aulas em texto, imagens e vídeos (a conversa ao vivo não muda). */
+    private String textVisionModeKey() {
+        String key = UiAccessibilityHelper.visionModeKeyAt(visionModeIndex);
+        return "cego".equals(key) && audioDescriptionShort ? "cego_curta" : key;
+    }
+
     private void applyVisionModePreset(int modeIndex, boolean announce) {
         visionModeIndex = UiAccessibilityHelper.clampVisionModeIndex(modeIndex);
         visionModeChosen = true;
         UiAccessibilityHelper.VisionPreset preset = UiAccessibilityHelper.presetForVisionMode(visionModeIndex);
         autoRead = preset.autoRead;
+        autoVisuals = preset.autoGenerateVisuals;
         highContrastDark = preset.highContrastDark;
         textScaleIndex = preset.textScaleIndex;
         hapticEnabled = preset.hapticEnabled;
@@ -1302,6 +1327,7 @@ public class MainActivity extends Activity {
             .putInt("visionModeIndex", visionModeIndex)
             .putBoolean("visionModeChosen", true)
             .putBoolean("autoRead", autoRead)
+            .putBoolean("autoVisuals", autoVisuals)
             .putBoolean("highContrastDark", highContrastDark)
             .putInt("textScaleIndex", textScaleIndex)
             .putBoolean("hapticEnabled", hapticEnabled)
@@ -1532,6 +1558,14 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams convParams = new LinearLayout.LayoutParams(-1, -2);
         convParams.setMargins(0, dp(4), 0, dp(8));
         conversationCard.addView(conversationContainer, convParams);
+
+        final Button[] vozDaConversa = new Button[1];
+        vozDaConversa[0] = buttonIn(conversationCard, textLessonVoiceLabel(), false, () -> {
+            setTextLessonVoice(!autoRead);
+            vozDaConversa[0].setText(textLessonVoiceLabel());
+            vozDaConversa[0].announceForAccessibility(textLessonVoiceLabel());
+            if (autoRead && !answer.isEmpty()) speak();
+        });
 
         LinearLayout audioRow = new LinearLayout(this);
         audioRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -2406,9 +2440,25 @@ public class MainActivity extends Activity {
             applySelectableButton(profileBtn, modeLabel, i == visionModeIndex);
         }
 
-        // 1. Estilo de ensino
+        // 1. Aulas em texto
         LinearLayout teachCard = card(page);
-        headingIn(teachCard, "Estilo de ensino");
+        headingIn(teachCard, "Aulas em texto");
+        secondaryTextIn(teachCard, "A conversa ao vivo continua sempre com voz.", 14);
+        switchIn(teachCard, "Falar as respostas em voz alta", autoRead, this::setTextLessonVoice);
+        if (visionModeIndex == UiAccessibilityHelper.VISION_MODE_BLIND) {
+            buttonIn(teachCard,
+                "Audiodescrição: " + (audioDescriptionShort ? "curta" : "detalhada"),
+                false,
+                () -> {
+                    audioDescriptionShort = !audioDescriptionShort;
+                    preferences().edit().putBoolean("audioDescriptionShort", audioDescriptionShort).apply();
+                    render();
+                    if (status != null) {
+                        status.announceForAccessibility(
+                            "Audiodescrição " + (audioDescriptionShort ? "curta" : "detalhada"));
+                    }
+                });
+        }
         explanationStyleButton = buttonIn(teachCard,
             "Explicação: " + UiAccessibilityHelper.explanationStyleLabelAt(explanationStyleIndex),
             false,
@@ -2417,16 +2467,25 @@ public class MainActivity extends Activity {
             "Tamanho da resposta: " + UiAccessibilityHelper.responseLengthLabelAt(responseLengthIndex),
             false,
             this::cycleResponseLength);
-
-        // 2. Voz e leitura
-        LinearLayout voiceCard = card(page);
-        headingIn(voiceCard, "Voz e leitura");
-        switchIn(voiceCard, "Ler resposta em voz alta", autoRead, checked -> {
-            autoRead = checked;
-            preferences().edit().putBoolean("autoRead", checked).apply();
-            if (!checked) stopAllVoicePlayback();
+        switchIn(teachCard, "Criar figuras sozinho nas aulas", autoVisuals, checked -> {
+            autoVisuals = checked;
+            preferences().edit().putBoolean("autoVisuals", checked).apply();
         });
-        switchIn(voiceCard, "Voz humana natural", useHumanServerVoice, checked -> {
+
+        // 2. Voz do professor
+        LinearLayout voiceCard = card(page);
+        headingIn(voiceCard, "Voz do professor");
+        speechRateButton = buttonIn(voiceCard,
+            "Velocidade da voz: " + UiAccessibilityHelper.speechRateLabelAt(speechRateIndex),
+            false,
+            this::cycleSpeechRate);
+        voicePitchButton = buttonIn(voiceCard,
+            "Tom da voz: " + UiAccessibilityHelper.voicePitchLabelAt(voicePitchIndex),
+            false,
+            this::cycleVoicePitch);
+        buttonIn(voiceCard, "Ouvir um exemplo da voz", false, () -> speakTextWithTeacherVoice(
+            "Olá! É assim que o professor vai falar com você, nesta velocidade e neste tom."));
+        switchIn(voiceCard, "Voz natural (precisa de internet)", useHumanServerVoice, checked -> {
             useHumanServerVoice = checked;
             preferences().edit().putBoolean("useHumanServerVoice", checked).apply();
             if (!checked) releaseNeuralPlayerOnly();
@@ -2436,22 +2495,14 @@ public class MainActivity extends Activity {
             preferences().edit().putBoolean("distinctTeacherVoices", checked).apply();
             applyVoiceSettings();
         });
-        speechRateButton = buttonIn(voiceCard,
-            "Velocidade da voz: " + UiAccessibilityHelper.speechRateLabelAt(speechRateIndex),
-            false,
-            this::cycleSpeechRate);
-        voicePitchButton = buttonIn(voiceCard,
-            "Tom da voz: " + UiAccessibilityHelper.voicePitchLabelAt(voicePitchIndex),
-            false,
-            this::cycleVoicePitch);
         voicePatienceButton = buttonIn(voiceCard,
             "Paciência na escuta de voz: " + UiAccessibilityHelper.voicePatienceLabelAt(voicePatienceIndex),
             false,
             this::cycleVoicePatience);
 
-        // 3. Visual e conforto
+        // 3. Tela e toque
         LinearLayout visualCard = card(page);
-        headingIn(visualCard, "Visual e conforto");
+        headingIn(visualCard, "Tela e toque");
         textScaleButton = buttonIn(visualCard,
             "Tamanho do texto: " + UiAccessibilityHelper.textScaleLabelAt(textScaleIndex),
             false,
@@ -2494,9 +2545,15 @@ public class MainActivity extends Activity {
             }
         });
 
-        // 4.5 Apostila da minha escola
+        // 4.5 Minha escola: série e apostila
         LinearLayout apostilaSettingsCard = card(page);
-        headingIn(apostilaSettingsCard, "Apostila da minha escola");
+        headingIn(apostilaSettingsCard, "Minha escola");
+        buttonIn(apostilaSettingsCard, grade >= 0 && grade < SchoolCurriculum.GRADES.length
+            ? "Trocar de série (" + SchoolCurriculum.GRADES[grade] + ")" : "Escolher a série", false, () -> {
+            if (loading) return;
+            choosingGrade = true;
+            switchToTab(Screen.TAB_SUBJECTS);
+        });
         secondaryTextIn(apostilaSettingsCard,
             "Envie PDFs ou fotos da apostila ou caderno da sua escola para estudar exatamente com o seu material.",
             14);
@@ -2568,7 +2625,38 @@ public class MainActivity extends Activity {
                 setStatus("Todas as conversas foram apagadas.");
             });
 
+        buttonIn(accountCard, "Restaurar ajustes padrão", false, this::restoreDefaultSettings);
+
         updateServerSettingsUi();
+    }
+
+    /** Volta voz, textos e aulas ao padrão do perfil atual; não apaga conversas, trilha nem conta. */
+    private void restoreDefaultSettings() {
+        if (loading) return;
+        stopAllVoicePlayback();
+        speechRateIndex = 1;
+        voicePitchIndex = 1;
+        voicePatienceIndex = 2;
+        explanationStyleIndex = 0;
+        responseLengthIndex = 1;
+        useHumanServerVoice = true;
+        audioDescriptionShort = false;
+        keepScreenOn = true;
+        preferences().edit()
+            .putInt("speechRateIndex", speechRateIndex)
+            .putInt("voicePitchIndex", voicePitchIndex)
+            .putInt("voicePatienceIndex", voicePatienceIndex)
+            .putInt("explanationStyleIndex", explanationStyleIndex)
+            .putInt("responseLengthIndex", responseLengthIndex)
+            .putBoolean("useHumanServerVoice", true)
+            .putBoolean("audioDescriptionShort", false)
+            .putBoolean("keepScreenOn", true)
+            .apply();
+        applyKeepScreenOn();
+        applyVisionModePreset(visionModeIndex, false);
+        pendingStatus = "Ajustes restaurados para o padrão.";
+        render();
+        if (status != null) status.announceForAccessibility(pendingStatus);
     }
 
     private void renderServerSettings() {
@@ -2639,6 +2727,14 @@ public class MainActivity extends Activity {
             }
         }
         if (!isTouchExplorationEnabled()) speakText("Velocidade " + label);
+    }
+
+    private static void applyPlaybackSpeed(MediaPlayer player, float speed, float pitch) {
+        try {
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed).setPitch(pitch));
+        } catch (IllegalStateException | IllegalArgumentException ignored) {
+            // Aparelho sem suporte: toca na velocidade normal.
+        }
     }
 
     private void cycleVoicePitch() {
@@ -2867,7 +2963,7 @@ public class MainActivity extends Activity {
         setVisualStatus("Pronto na sua tela: " + (!exercisePrompt.isEmpty() ? "o exercício."
             : (!boardTitle.isEmpty() ? "a lousa." : "o material da aula.")));
         UiAccessibilityHelper.VisionPreset preset = UiAccessibilityHelper.presetForVisionMode(visionModeIndex);
-        if (preset.autoGenerateVisuals && !suggestedImageJson.isEmpty()) {
+        if (autoVisuals && !suggestedImageJson.isEmpty()) {
             requestLessonImage(true);
         }
     }
@@ -3092,6 +3188,7 @@ public class MainActivity extends Activity {
             : TeacherFaculty.FALLBACK;
         float baseRate = UiAccessibilityHelper.speechRateAt(speechRateIndex);
         final float effectiveRate = TeacherFaculty.effectiveRate(baseRate, teacher, distinctTeacherVoices);
+        final float effectivePitch = UiAccessibilityHelper.voicePitchAt(voicePitchIndex);
 
         mediaExecutor.execute(() -> {
             byte[] audioBytes = null;
@@ -3102,7 +3199,8 @@ public class MainActivity extends Activity {
                     audioBytes = null;
                 }
             } else {
-                audioBytes = TutorClient.synthesizeSpeech(targetServer, textToSpeak, cleanSubject, effectiveRate);
+                // O áudio vem em velocidade normal; a velocidade escolhida é aplicada no aparelho (vai além do limite do serviço).
+                audioBytes = TutorClient.synthesizeSpeech(targetServer, textToSpeak, cleanSubject, 1.0f);
             }
             File tempFile = null;
             if (audioBytes != null && audioBytes.length > 256) {
@@ -3148,6 +3246,7 @@ public class MainActivity extends Activity {
                             return;
                         }
                         requestNeuralAudioFocus();
+                        applyPlaybackSpeed(mp, effectiveRate, effectivePitch);
                         mp.start();
                         teacherSpeakingNow = true;
                         updateVoiceListeningUi();
@@ -4123,7 +4222,7 @@ public class MainActivity extends Activity {
         final String currentLessonStageKey = activeLessonSession != null ? activeLessonSession.currentStageKey() : "";
         final String currentLessonStageTitle = activeLessonSession != null ? activeLessonSession.currentStageTitle() : "";
         final JSONObject profileSnapshot = learnerProfile != null ? learnerProfile.toServerJson() : null;
-        final String visionModeKey = UiAccessibilityHelper.visionModeKeyAt(visionModeIndex);
+        final String visionModeKey = textVisionModeKey();
         final LessonSessionEngine.LessonSession requestSession = activeLessonSession;
         final boolean allowSubjectSwitch = activeTrailStepId.isEmpty();
         final int requestId = ++activeRequestId;
@@ -4344,7 +4443,7 @@ public class MainActivity extends Activity {
             }
         }
         UiAccessibilityHelper.VisionPreset preset = UiAccessibilityHelper.presetForVisionMode(visionModeIndex);
-        if (!isGuestTurn && preset.autoGenerateVisuals && resolvedSubjectIndex >= 0
+        if (!isGuestTurn && autoVisuals && resolvedSubjectIndex >= 0
             && ("aula".equals(mode) || !suggestedImageJson.isEmpty())) {
             requestLessonImage(true);
         }
@@ -4393,7 +4492,7 @@ public class MainActivity extends Activity {
         final String contextText = answer;
         final String suggestionJson = suggestedImageJson;
         final String targetServer = serverUrl;
-        final String visionModeKey = UiAccessibilityHelper.visionModeKeyAt(visionModeIndex);
+        final String visionModeKey = textVisionModeKey();
         final int imgReqId = ++activeImageRequestId;
 
         if (!automatic) {
@@ -4462,7 +4561,7 @@ public class MainActivity extends Activity {
             : (topic.isEmpty() ? "Vídeo de " + subjectName : topic);
         final String contextText = answer;
         final String scenesJson = suggestedVideoScenesJson;
-        final String visionModeKey = UiAccessibilityHelper.visionModeKeyAt(visionModeIndex);
+        final String visionModeKey = textVisionModeKey();
         final String targetServer = serverUrl;
         final int requestId = ++activeRequestId;
 
@@ -4546,6 +4645,7 @@ public class MainActivity extends Activity {
                 videoPlayPauseButton.setText("Pausar vídeo");
             }
             if (!videoPausedByUser) {
+                applyPlaybackSpeed(mp, UiAccessibilityHelper.speechRateAt(speechRateIndex), 1.0f);
                 videoView.start();
             }
         });
@@ -4632,7 +4732,7 @@ public class MainActivity extends Activity {
             : (topic.isEmpty() ? "Vídeo de " + subjectName : topic);
         final String contextText = answer;
         final String scenesJson = suggestedVideoScenesJson;
-        final String visionModeKey = UiAccessibilityHelper.visionModeKeyAt(visionModeIndex);
+        final String visionModeKey = textVisionModeKey();
         final String targetServer = serverUrl;
         final int autoVidReqId = ++activeAutoVideoRequestId;
 

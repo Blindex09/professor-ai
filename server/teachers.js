@@ -4,6 +4,7 @@ const PROFESSORES = {
     helena: {
         id: 'helena',
         name: 'Professora Helena',
+        elevenVoice: 'Xb7hH8MSUJpSbSDYk0k2',
         gender: 'female',
         voiceSlot: 0,
         pitchOffset: 0.04,
@@ -17,6 +18,7 @@ const PROFESSORES = {
     renata: {
         id: 'renata',
         name: 'Professora Renata',
+        elevenVoice: 'XrExE9yKIg1WjnnlVkGX',
         gender: 'female',
         voiceSlot: 1,
         pitchOffset: 0.08,
@@ -30,6 +32,7 @@ const PROFESSORES = {
     carlos: {
         id: 'carlos',
         name: 'Professor Carlos',
+        elevenVoice: 'cjVigY5qzO86Huf0OWal',
         gender: 'male',
         voiceSlot: 2,
         pitchOffset: -0.10,
@@ -43,6 +46,7 @@ const PROFESSORES = {
     clara: {
         id: 'clara',
         name: 'Professora Clara',
+        elevenVoice: 'cgSgspJ2msm6clMCkdW9',
         gender: 'female',
         voiceSlot: 3,
         pitchOffset: 0.06,
@@ -56,6 +60,7 @@ const PROFESSORES = {
     beatriz: {
         id: 'beatriz',
         name: 'Professora Beatriz',
+        elevenVoice: 'cgSgspJ2msm6clMCkdW9',
         gender: 'female',
         voiceSlot: 4,
         pitchOffset: 0.02,
@@ -69,6 +74,7 @@ const PROFESSORES = {
     eduardo: {
         id: 'eduardo',
         name: 'Professor Eduardo',
+        elevenVoice: 'JBFqnCBsd6RMkjVDRZzb',
         gender: 'male',
         voiceSlot: 5,
         pitchOffset: -0.06,
@@ -82,6 +88,7 @@ const PROFESSORES = {
     marcelo: {
         id: 'marcelo',
         name: 'Professor Marcelo',
+        elevenVoice: 'nPczCjzI2devNBz1zQrb',
         gender: 'male',
         voiceSlot: 6,
         pitchOffset: -0.12,
@@ -95,6 +102,7 @@ const PROFESSORES = {
     antonio: {
         id: 'antonio',
         name: 'Professor Antônio',
+        elevenVoice: 'onwK4e9ZLuTAKqWW03F9',
         gender: 'male',
         voiceSlot: 7,
         pitchOffset: -0.14,
@@ -108,6 +116,7 @@ const PROFESSORES = {
     mariana: {
         id: 'mariana',
         name: 'Professora Mariana',
+        elevenVoice: 'EXAVITQu4vr4xnSDxMaL',
         gender: 'female',
         voiceSlot: 8,
         pitchOffset: 0.05,
@@ -121,6 +130,7 @@ const PROFESSORES = {
     sergio: {
         id: 'sergio',
         name: 'Professor Sérgio',
+        elevenVoice: 'pqHfZKP75CvOlQylNhV4',
         gender: 'male',
         voiceSlot: 9,
         pitchOffset: -0.11,
@@ -134,6 +144,7 @@ const PROFESSORES = {
     patricia: {
         id: 'patricia',
         name: 'Professora Patrícia',
+        elevenVoice: 'pFZP5JQG7iQjIQuC4Bku',
         gender: 'female',
         voiceSlot: 10,
         pitchOffset: 0.03,
@@ -147,6 +158,7 @@ const PROFESSORES = {
     lucas: {
         id: 'lucas',
         name: 'Professor Lucas',
+        elevenVoice: 'TX3LPaxmHKxFdv7VOQHJ',
         gender: 'male',
         voiceSlot: 11,
         pitchOffset: -0.04,
@@ -160,6 +172,7 @@ const PROFESSORES = {
     camila: {
         id: 'camila',
         name: 'Professora Camila',
+        elevenVoice: 'FGY2WhTYpPnrIDTdsKH5',
         gender: 'female',
         voiceSlot: 12,
         pitchOffset: 0.10,
@@ -173,6 +186,7 @@ const PROFESSORES = {
     sofia: {
         id: 'sofia',
         name: 'Professora Sofia',
+        elevenVoice: 'hpp4J3VqNfWAUOO0d1Us',
         gender: 'female',
         voiceSlot: 13,
         pitchOffset: 0.09,
@@ -186,6 +200,7 @@ const PROFESSORES = {
     bruno: {
         id: 'bruno',
         name: 'Professor Bruno',
+        elevenVoice: 'iP95p4xoKVk53GoZ742B',
         gender: 'male',
         voiceSlot: 14,
         pitchOffset: -0.05,
