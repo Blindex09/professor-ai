@@ -307,6 +307,7 @@ public class MainActivity extends Activity {
     private Button dictateButton;
     private Button interruptTeacherButton;
     private Button finishVoiceButton;
+    private TextView trailErrorView;
     /** Ditar e anexar: só na conversa; na trilha não aparecem. */
     private LinearLayout conversaExtrasRow;
     private Button searchVoiceButton;
@@ -2049,6 +2050,10 @@ public class MainActivity extends Activity {
                 this::requestAiTrail
             );
             generateBtn.setEnabled(!loading);
+            // Erro de preenchimento escrito junto do botão e anunciado (WCAG 3.3.1 e 4.1.3).
+            trailErrorView = textIn(builderCard, "", 15);
+            trailErrorView.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            trailErrorView.setVisibility(View.GONE);
         }
     }
 
@@ -5464,7 +5469,15 @@ public class MainActivity extends Activity {
     private void requestAiTrail() {
         if (loading) return;
         if (draftTrailSubjects.isEmpty()) {
-            setStatus("Selecione pelo menos uma matéria para montar a trilha.");
+            String erro = "Selecione pelo menos uma matéria para montar a trilha.";
+            setStatus(erro);
+            if (trailErrorView != null) {
+                trailErrorView.setText(erro);
+                trailErrorView.setVisibility(View.VISIBLE);
+                final TextView aviso = trailErrorView;
+                aviso.post(() -> aviso.requestRectangleOnScreen(
+                    new android.graphics.Rect(0, 0, aviso.getWidth(), aviso.getHeight()), false));
+            }
             return;
         }
         if (voice != null) voice.stop();
@@ -6312,7 +6325,6 @@ public class MainActivity extends Activity {
         field.setHintTextColor(palette.textSecondary);
         field.setBackground(roundedBoxComFoco(palette.inputBg, palette.inputBorder, 12, 1));
         field.setPadding(dp(12), dp(10), dp(12), dp(10));
-        field.setMinHeight(dp(52));   // alvo de toque de pelo menos 48 dp
         if (multiLine) {
             field.setMinLines(2);
             field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
@@ -6320,6 +6332,8 @@ public class MainActivity extends Activity {
         } else {
             field.setSingleLine(true);
         }
+        // Depois de setSingleLine, que zera a altura mínima: alvo de toque de pelo menos 48 dp.
+        field.setMinimumHeight(dp(52));
         field.setHint(hint);
         field.setText(value);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
