@@ -307,6 +307,8 @@ public class MainActivity extends Activity {
     private Button dictateButton;
     private Button interruptTeacherButton;
     private Button finishVoiceButton;
+    /** Ditar e anexar: só na conversa; na trilha não aparecem. */
+    private LinearLayout conversaExtrasRow;
     private Button searchVoiceButton;
     private Button searchFinishVoiceButton;
     private Button freeDoubtVoiceButton;
@@ -896,6 +898,7 @@ public class MainActivity extends Activity {
         confirmDeleteAllConversations = false;
         interruptTeacherButton = null;
         finishVoiceButton = null;
+        conversaExtrasRow = null;
         searchVoiceButton = null;
         searchFinishVoiceButton = null;
         freeDoubtVoiceButton = null;
@@ -1823,6 +1826,27 @@ public class MainActivity extends Activity {
         String fieldHint = currentSubject == null
             ? "Conte o assunto de hoje"
             : "Escreva sua dúvida";
+        conversaExtrasRow = new LinearLayout(this);
+        conversaExtrasRow.setOrientation(LinearLayout.HORIZONTAL);
+        conversaExtrasRow.setBaselineAligned(false);
+        Button ditar = buttonIn(conversaExtrasRow, "Ditar", false, () -> startVoiceForTarget(VOICE_TARGET_CLASSROOM,
+            "Dite sua dúvida", "Não há reconhecimento de voz neste aparelho. Escreva sua dúvida."));
+        ditar.setContentDescription("Ditar sua dúvida por voz");
+        LinearLayout.LayoutParams ditarParams = new LinearLayout.LayoutParams(0, -2, 1f);
+        ditarParams.setMargins(0, dp(4), dp(8), dp(4));
+        ditar.setLayoutParams(ditarParams);
+        Button anexar = buttonIn(conversaExtrasRow, "Anexar arquivo", false,
+            () -> openApostilasScreen(Screen.TAB_CLASSROOM));
+        anexar.setContentDescription("Anexar arquivo ou foto da matéria para o professor ajudar");
+        LinearLayout.LayoutParams anexarParams = new LinearLayout.LayoutParams(0, -2, 1f);
+        anexarParams.setMargins(0, dp(4), 0, dp(4));
+        anexar.setLayoutParams(anexarParams);
+        limitarFonteDoRodape(16, ditar, anexar);
+        conversaExtrasRow.setVisibility(activeTrailStep() != null ? View.GONE : View.VISIBLE);
+        if (paisagem) liveRow.addView(conversaExtrasRow, new LinearLayout.LayoutParams(0, -2, 1.3f));
+        else footerTarget.addView(conversaExtrasRow, footerTarget.indexOfChild(composerRow),
+            new LinearLayout.LayoutParams(-1, -2));
+
         question = inputFieldIn(composerRow, fieldHint, draft, true);
         question.setMinHeight(dp(52));   // alvo de toque de 48 dp ou mais (setMinLines(1) apagava a altura mínima)
         question.setMaxLines(3);
@@ -3851,6 +3875,9 @@ public class MainActivity extends Activity {
         if (stopLiveButton != null) {
             stopLiveButton.setVisibility(liveVoiceMode || livePaused ? View.VISIBLE : View.GONE);
         }
+        if (conversaExtrasRow != null) {
+            conversaExtrasRow.setVisibility(activeTrailStep() != null ? View.GONE : View.VISIBLE);
+        }
         if (finishVoiceButton != null) {
             boolean showFinish = legacyListening && activeVoiceTarget == VOICE_TARGET_CLASSROOM;
             finishVoiceButton.setVisibility(showFinish ? View.VISIBLE : View.GONE);
@@ -5575,7 +5602,8 @@ public class MainActivity extends Activity {
     }
 
     private void saveActiveConversation() {
-        if (suppressConversationSave || history.isEmpty() || grade < 0) return;
+        // A trilha tem o próprio registro (progresso e histórico de aulas) e não entra em "Minhas conversas".
+        if (suppressConversationSave || history.isEmpty() || grade < 0 || activeTrailStep() != null) return;
         SchoolCurriculum.Subject subj = SchoolCurriculum.subjectAt(grade, subject);
         String subjName = subj != null ? subj.name : "";
         String teacher = !subjName.isEmpty() ? TeacherFaculty.forSubject(subjName).name : "";

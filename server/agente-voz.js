@@ -28,7 +28,7 @@ const RUNTIME_DIR = path.join(__dirname, 'runtime');
 const AGENT_FILE = path.join(RUNTIME_DIR, 'agente_voz.json');
 const COFRE_PADRAO = 'C:\\projetos IA\\lumina-ai\\backend\\data\\cofre.json';
 const COFRE_ITEM = 'elevenlabs-voz';
-const AGENT_VERSION = 4;
+const AGENT_VERSION = 5;
 const LLM = process.env.PROFESSOR_AI_VOZ_LLM || 'claude-haiku-4-5';
 // Matérias de cálculo e precisão rodam no modelo maior; a conversa continua rápida (o modelo menor só fica nas demais).
 const LLM_EXATAS = process.env.PROFESSOR_AI_VOZ_LLM_EXATAS || 'claude-sonnet-4-5';
@@ -162,7 +162,8 @@ async function garantirAgente() {
                         first_message: '',
                         prompt: { prompt: PROMPT_BASE, llm: LLM, temperature: 0.3, tools: [FERRAMENTA, FERRAMENTA_ESPECIALISTA] }
                     },
-                    turn: { turn_eagerness: 'eager' },
+                    // O estudante pode pensar e pausar no meio da fala: o agente é paciente e não corta.
+                    turn: { turn_eagerness: 'patient', turn_timeout: 30 },
                     tts: { voice_id: VOZES.female[0], model_id: 'eleven_flash_v2_5', optimize_streaming_latency: 4 },
                     asr: { quality: 'high', provider: 'scribe_realtime' }
                 },
@@ -237,11 +238,19 @@ function montarPrompt(ctx, teacher) {
         'Se a fala do estudante vier vazia, como "...", ou for só ruído, NÃO responda nem puxe assunto: espere em silêncio até ele falar de verdade.',
         'Se a fala do estudante parecer cortada ou sem sentido, pergunte com carinho o que ele quis dizer em vez de adivinhar.',
         'Quando ele pedir para mostrar, desenhar, ver o quadro, um exercício na tela ou um vídeo, diga isso em uma frase e chame a ferramenta mostrar_na_tela; ela volta na hora e você continua falando.',
-        'Se o estudante falar por cima, pare na hora e escute.'
+        'Se o estudante falar por cima, pare na hora e escute.',
+        'ADAPTE-SE AO NÍVEL DO ALUNO DURANTE A CONVERSA: perceba pelas respostas dele. Se travar, errar ou disser que não entendeu, volte um passo, use palavras mais simples e um exemplo concreto. Se acompanhar com facilidade, avance e proponha um desafio um pouco maior, sem sair do ano escolar.',
+        'O estudante pode fazer pausas longas para pensar: espere com calma e não apresse nem complete a fala dele.',
+        'Fale simples, sem tecniquês: termo novo você explica na hora com um exemplo do dia a dia. Explique curto ou com detalhe conforme ele pedir.'
     ];
     if (vidente) linhas.push('O estudante enxerga: não descreva imagens, figuras nem a tela; ele pode olhar.');
     else if (baixaVisao) linhas.push('O estudante tem baixa visão: não peça que ele olhe a tela; se houver figura, gráfico ou mapa, descreva BEM conciso, em uma ou duas frases, só o essencial.');
     else linhas.push('O estudante é cego (ou o perfil não foi informado): nunca diga "veja", "olhe" nem "como está na tela". Descreva em palavras qualquer figura, gráfico, mapa ou tabela, do todo para as partes, com posições, medidas e valores.');
+    const perfil = ctx.learnerProfile || {};
+    const jeito = [perfil.learningPaceDescription, perfil.speechStyleDescription].filter(x => typeof x === 'string' && x.trim()).join(' ');
+    const dificeis = Array.isArray(perfil.struggleTopics) ? perfil.struggleTopics.filter(Boolean).slice(0, 5) : [];
+    if (jeito) linhas.push(`Adapte-se ao jeito de aprender deste estudante: ${jeito.slice(0, 400)}`);
+    if (dificeis.length) linhas.push(`Ele já teve dificuldade em: ${dificeis.join(', ').slice(0, 200)}. Retome com mais calma quando aparecer.`);
     if (ctx.lessonTopic) linhas.push(`Tema da aula agora: ${ctx.lessonTopic}.`);
     if (ctx.skillsTexto) {
         linhas.push('CONTEÚDO PEDAGÓGICO DA AULA (guia seu jeito de ensinar; ignore tudo que fala de metadados, JSON, campos, cartões, tags ou delegar a outra matéria: você fala por voz): ' + ctx.skillsTexto);

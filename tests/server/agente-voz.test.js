@@ -143,3 +143,12 @@ test('em cada ano escolar, matérias de professores diferentes têm vozes difere
         }
     }
 });
+
+test('a voz ao vivo espera pausas, fala simples e usa o jeito de aprender do estudante', () => {
+    const prompt = agenteVoz.montarPrompt({ ...ctxBase, learnerProfile: { learningPaceDescription: 'Ritmo calmo', struggleTopics: ['Frações'] } }, professor);
+    assert.match(prompt, /pausas longas/);
+    assert.match(prompt, /sem tecniquês/);
+    assert.match(prompt, /ADAPTE-SE AO NÍVEL/);
+    assert.match(prompt, /Ritmo calmo/);
+    assert.match(prompt, /dificuldade em: Frações/);
+});
