@@ -3042,7 +3042,7 @@ const server = http.createServer(async (req, res) => {
                     const dono = teachers.getTeacherForSubject(subject);
                     const outra = handoff.subjectData.name;
                     const topicoTxt = lessonTopic ? ` Vamos continuar com ${sanitizePlainText(lessonTopic)}?` : ' Vamos continuar a aula?';
-                    const resposta = `Aqui é ${dono.gender === 'female' ? 'a' : 'o'} ${dono.name}. Essa dúvida é de ${outra}, mas nas trilhas não é permitido outro professor entrar: aqui só eu acompanho a aula de ${subject}. Para falar com o professor de ${outra}, use a conversa avulsa, fora da trilha, ou a conversa ao vivo.${topicoTxt}`;
+                    const resposta = `Aqui é ${dono.gender === 'female' ? 'a' : 'o'} ${dono.name}. Essa dúvida é de ${outra}, mas nas trilhas não é permitido outro professor entrar: aqui só eu acompanho a aula de ${subject}. Para falar com o professor de ${outra}, use a conversa avulsa, fora da trilha.${topicoTxt}`;
                     sendJson(res, 200, {
                         answer: resposta,
                         detectedSubject: subject,

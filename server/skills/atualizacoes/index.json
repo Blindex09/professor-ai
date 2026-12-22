@@ -7,8 +7,8 @@
     "subjectSlug": "biologia",
     "skillFile": "atualizacoes/1-serie-em/biologia.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T04:28:58.362Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:37:35.518Z"
   },
   {
     "key": "1-serie-em::fisica",
@@ -18,8 +18,8 @@
     "subjectSlug": "fisica",
     "skillFile": "atualizacoes/1-serie-em/fisica.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T05:57:21.895Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:39:35.225Z"
   },
   {
     "key": "8-ano-ef::lingua-portuguesa",
@@ -29,8 +29,8 @@
     "subjectSlug": "lingua-portuguesa",
     "skillFile": "atualizacoes/8-ano-ef/lingua-portuguesa.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T15:06:08.934Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:42:01.295Z"
   },
   {
     "key": "9-ano-ef::historia",
@@ -40,8 +40,8 @@
     "subjectSlug": "historia",
     "skillFile": "atualizacoes/9-ano-ef/historia.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T19:06:31.310Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:43:14.224Z"
   },
   {
     "key": "8-ano-ef::matematica",
@@ -51,8 +51,8 @@
     "subjectSlug": "matematica",
     "skillFile": "atualizacoes/8-ano-ef/matematica.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T19:07:33.049Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:44:12.803Z"
   },
   {
     "key": "9-ano-ef::matematica",
@@ -62,8 +62,8 @@
     "subjectSlug": "matematica",
     "skillFile": "atualizacoes/9-ano-ef/matematica.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T19:07:34.233Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:45:22.734Z"
   },
   {
     "key": "8-ano-ef::historia",
@@ -73,8 +73,8 @@
     "subjectSlug": "historia",
     "skillFile": "atualizacoes/8-ano-ef/historia.md",
     "academicYear": 2026,
-    "ttlDays": 14,
-    "updatedAt": "2026-12-08T22:20:57.413Z"
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:46:40.729Z"
   },
   {
     "key": "6-ano-ef::matematica",
@@ -85,7 +85,7 @@
     "skillFile": "atualizacoes/6-ano-ef/matematica.md",
     "academicYear": 2026,
     "ttlDays": 7,
-    "updatedAt": "2026-12-21T15:39:46.088Z"
+    "updatedAt": "2026-12-22T00:47:41.358Z"
   },
   {
     "key": "5-ano-ef::lingua-portuguesa",
@@ -262,5 +262,676 @@
     "academicYear": 2026,
     "ttlDays": 7,
     "updatedAt": "2026-12-21T18:59:49.453Z"
+  },
+  {
+    "key": "7-ano-ef::matematica",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Matemática",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/7-ano-ef/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:14:03.962Z"
+  },
+  {
+    "key": "7-ano-ef::historia",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "História",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/7-ano-ef/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:19:05.260Z"
+  },
+  {
+    "key": "7-ano-ef::geografia",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Geografia",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/7-ano-ef/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:20:19.359Z"
+  },
+  {
+    "key": "7-ano-ef::lingua-inglesa",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Língua Inglesa",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/7-ano-ef/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:21:43.697Z"
+  },
+  {
+    "key": "7-ano-ef::lingua-espanhola",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Língua Espanhola",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/7-ano-ef/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:23:01.268Z"
+  },
+  {
+    "key": "7-ano-ef::arte",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Arte",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/7-ano-ef/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:24:18.461Z"
+  },
+  {
+    "key": "7-ano-ef::educacao-fisica",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Educação Física",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/7-ano-ef/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:25:44.536Z"
+  },
+  {
+    "key": "8-ano-ef::ciencias",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Ciências",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "ciencias",
+    "skillFile": "atualizacoes/8-ano-ef/ciencias.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:27:05.423Z"
+  },
+  {
+    "key": "8-ano-ef::lingua-inglesa",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Língua Inglesa",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/8-ano-ef/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:32:16.610Z"
+  },
+  {
+    "key": "8-ano-ef::lingua-espanhola",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Língua Espanhola",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/8-ano-ef/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:33:28.628Z"
+  },
+  {
+    "key": "8-ano-ef::arte",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Arte",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/8-ano-ef/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:34:39.567Z"
+  },
+  {
+    "key": "8-ano-ef::educacao-fisica",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Educação Física",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/8-ano-ef/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:36:04.236Z"
+  },
+  {
+    "key": "9-ano-ef::lingua-portuguesa",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Língua Portuguesa",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/9-ano-ef/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:37:29.581Z"
+  },
+  {
+    "key": "9-ano-ef::ciencias",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Ciências",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "ciencias",
+    "skillFile": "atualizacoes/9-ano-ef/ciencias.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:38:46.371Z"
+  },
+  {
+    "key": "9-ano-ef::geografia",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Geografia",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/9-ano-ef/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:40:09.074Z"
+  },
+  {
+    "key": "9-ano-ef::lingua-inglesa",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Língua Inglesa",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/9-ano-ef/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:41:25.433Z"
+  },
+  {
+    "key": "9-ano-ef::lingua-espanhola",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Língua Espanhola",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/9-ano-ef/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:42:31.106Z"
+  },
+  {
+    "key": "9-ano-ef::arte",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Arte",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/9-ano-ef/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:43:55.924Z"
+  },
+  {
+    "key": "9-ano-ef::educacao-fisica",
+    "grade": "9º ano do Ensino Fundamental",
+    "subject": "Educação Física",
+    "periodSlug": "9-ano-ef",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/9-ano-ef/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:45:24.143Z"
+  },
+  {
+    "key": "1-serie-em::lingua-portuguesa",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Língua Portuguesa e Literatura",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/1-serie-em/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:46:41.230Z"
+  },
+  {
+    "key": "1-serie-em::redacao",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Redação",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "redacao",
+    "skillFile": "atualizacoes/1-serie-em/redacao.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:48:08.363Z"
+  },
+  {
+    "key": "1-serie-em::matematica",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Matemática",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/1-serie-em/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:49:12.277Z"
+  },
+  {
+    "key": "1-serie-em::quimica",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Química",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "quimica",
+    "skillFile": "atualizacoes/1-serie-em/quimica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:50:29.497Z"
+  },
+  {
+    "key": "1-serie-em::geografia",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Geografia",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/1-serie-em/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:51:54.319Z"
+  },
+  {
+    "key": "1-serie-em::filosofia",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Filosofia",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "filosofia",
+    "skillFile": "atualizacoes/1-serie-em/filosofia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:53:10.342Z"
+  },
+  {
+    "key": "1-serie-em::sociologia",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Sociologia",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "sociologia",
+    "skillFile": "atualizacoes/1-serie-em/sociologia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:54:16.370Z"
+  },
+  {
+    "key": "1-serie-em::lingua-inglesa",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Língua Inglesa",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/1-serie-em/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:55:36.522Z"
+  },
+  {
+    "key": "1-serie-em::lingua-espanhola",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Língua Espanhola",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/1-serie-em/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:56:43.848Z"
+  },
+  {
+    "key": "1-serie-em::arte",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Arte",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/1-serie-em/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:57:55.114Z"
+  },
+  {
+    "key": "1-serie-em::educacao-fisica",
+    "grade": "1ª série do Ensino Médio",
+    "subject": "Educação Física",
+    "periodSlug": "1-serie-em",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/1-serie-em/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T19:59:01.741Z"
+  },
+  {
+    "key": "2-serie-em::lingua-portuguesa",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Língua Portuguesa e Literatura",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/2-serie-em/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:00:26.973Z"
+  },
+  {
+    "key": "2-serie-em::redacao",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Redação",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "redacao",
+    "skillFile": "atualizacoes/2-serie-em/redacao.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:01:42.655Z"
+  },
+  {
+    "key": "2-serie-em::matematica",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Matemática",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/2-serie-em/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:02:58.609Z"
+  },
+  {
+    "key": "2-serie-em::biologia",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Biologia",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "biologia",
+    "skillFile": "atualizacoes/2-serie-em/biologia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:04:13.973Z"
+  },
+  {
+    "key": "2-serie-em::fisica",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Física",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "fisica",
+    "skillFile": "atualizacoes/2-serie-em/fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:05:31.838Z"
+  },
+  {
+    "key": "2-serie-em::quimica",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Química",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "quimica",
+    "skillFile": "atualizacoes/2-serie-em/quimica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:06:42.906Z"
+  },
+  {
+    "key": "2-serie-em::historia",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "História",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/2-serie-em/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:08:04.663Z"
+  },
+  {
+    "key": "2-serie-em::geografia",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Geografia",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/2-serie-em/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:09:15.199Z"
+  },
+  {
+    "key": "2-serie-em::filosofia",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Filosofia",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "filosofia",
+    "skillFile": "atualizacoes/2-serie-em/filosofia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:10:21.799Z"
+  },
+  {
+    "key": "2-serie-em::sociologia",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Sociologia",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "sociologia",
+    "skillFile": "atualizacoes/2-serie-em/sociologia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:11:34.572Z"
+  },
+  {
+    "key": "2-serie-em::lingua-inglesa",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Língua Inglesa",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/2-serie-em/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:12:43.177Z"
+  },
+  {
+    "key": "2-serie-em::lingua-espanhola",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Língua Espanhola",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/2-serie-em/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:13:52.511Z"
+  },
+  {
+    "key": "2-serie-em::arte",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Arte",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/2-serie-em/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:15:05.473Z"
+  },
+  {
+    "key": "2-serie-em::educacao-fisica",
+    "grade": "2ª série do Ensino Médio",
+    "subject": "Educação Física",
+    "periodSlug": "2-serie-em",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/2-serie-em/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:16:25.150Z"
+  },
+  {
+    "key": "3-serie-em::lingua-portuguesa",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Língua Portuguesa e Literatura",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "lingua-portuguesa",
+    "skillFile": "atualizacoes/3-serie-em/lingua-portuguesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:17:52.665Z"
+  },
+  {
+    "key": "3-serie-em::redacao",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Redação",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "redacao",
+    "skillFile": "atualizacoes/3-serie-em/redacao.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:19:01.518Z"
+  },
+  {
+    "key": "3-serie-em::matematica",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Matemática",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "matematica",
+    "skillFile": "atualizacoes/3-serie-em/matematica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:20:11.580Z"
+  },
+  {
+    "key": "3-serie-em::biologia",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Biologia",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "biologia",
+    "skillFile": "atualizacoes/3-serie-em/biologia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:21:38.865Z"
+  },
+  {
+    "key": "3-serie-em::fisica",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Física",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "fisica",
+    "skillFile": "atualizacoes/3-serie-em/fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:23:05.075Z"
+  },
+  {
+    "key": "3-serie-em::quimica",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Química",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "quimica",
+    "skillFile": "atualizacoes/3-serie-em/quimica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:24:18.024Z"
+  },
+  {
+    "key": "3-serie-em::historia",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "História",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "historia",
+    "skillFile": "atualizacoes/3-serie-em/historia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:25:44.608Z"
+  },
+  {
+    "key": "3-serie-em::geografia",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Geografia",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/3-serie-em/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:27:11.170Z"
+  },
+  {
+    "key": "3-serie-em::filosofia",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Filosofia",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "filosofia",
+    "skillFile": "atualizacoes/3-serie-em/filosofia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:28:37.092Z"
+  },
+  {
+    "key": "3-serie-em::sociologia",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Sociologia",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "sociologia",
+    "skillFile": "atualizacoes/3-serie-em/sociologia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:30:20.325Z"
+  },
+  {
+    "key": "3-serie-em::lingua-inglesa",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Língua Inglesa",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "lingua-inglesa",
+    "skillFile": "atualizacoes/3-serie-em/lingua-inglesa.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:31:50.343Z"
+  },
+  {
+    "key": "3-serie-em::lingua-espanhola",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Língua Espanhola",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "lingua-espanhola",
+    "skillFile": "atualizacoes/3-serie-em/lingua-espanhola.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-21T20:33:04.449Z"
+  },
+  {
+    "key": "6-ano-ef::educacao-fisica",
+    "grade": "6º ano do Ensino Fundamental",
+    "subject": "Educação Física",
+    "periodSlug": "6-ano-ef",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/6-ano-ef/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:30:47.522Z"
+  },
+  {
+    "key": "7-ano-ef::ciencias",
+    "grade": "7º ano do Ensino Fundamental",
+    "subject": "Ciências",
+    "periodSlug": "7-ano-ef",
+    "subjectSlug": "ciencias",
+    "skillFile": "atualizacoes/7-ano-ef/ciencias.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:32:05.501Z"
+  },
+  {
+    "key": "8-ano-ef::geografia",
+    "grade": "8º ano do Ensino Fundamental",
+    "subject": "Geografia",
+    "periodSlug": "8-ano-ef",
+    "subjectSlug": "geografia",
+    "skillFile": "atualizacoes/8-ano-ef/geografia.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:33:35.871Z"
+  },
+  {
+    "key": "3-serie-em::arte",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Arte",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "arte",
+    "skillFile": "atualizacoes/3-serie-em/arte.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:34:50.840Z"
+  },
+  {
+    "key": "3-serie-em::educacao-fisica",
+    "grade": "3ª série do Ensino Médio",
+    "subject": "Educação Física",
+    "periodSlug": "3-serie-em",
+    "subjectSlug": "educacao-fisica",
+    "skillFile": "atualizacoes/3-serie-em/educacao-fisica.md",
+    "academicYear": 2026,
+    "ttlDays": 7,
+    "updatedAt": "2026-12-22T00:36:13.624Z"
   }
 ]
