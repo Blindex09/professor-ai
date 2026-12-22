@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Língua Portuguesa e Literatura (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Língua Portuguesa e Literatura (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ano letivo de 2026, a 1ª série do Ensino Médio segue integralmente as diretrizes da Lei nº 14.945, de 31 de julho de 2024, que reestruturou o Ensino Médio alterando a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 1996). A implementação dessa lei começou em 2025 na 1ª série e avançou em 2026 para a 2ª série. A carga horária total mínima do Ensino Médio permanece em 3.000 horas ao longo dos três anos, com no mínimo 1.000 horas anuais e 200 dias letivos. A principal mudança é a ampliação da Formação Geral Básica de 1.800 para 2.400 horas no ensino regular, destinando o mínimo de 600 horas aos Itinerários Formativos. Para quem cursa o Itinerário de Formação Técnica e Profissional, a Formação Geral Básica tem o mínimo de 2.100 horas. Língua Portuguesa e suas literaturas é componente obrigatório em todas as séries dentro da área de Linguagens e suas Tecnologias.
+No ano letivo de 2026, o 1º ano do Ensino Médio segue integralmente as diretrizes da Lei nº 14.945, de 31 de julho de 2024, que reestruturou o Ensino Médio alterando a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 1996). A implementação dessa lei começou em 2025 no 1º ano e avançou em 2026 para o 2º ano. A carga horária total mínima do Ensino Médio permanece em 3.000 horas ao longo dos três anos, com no mínimo 1.000 horas anuais e 200 dias letivos. A principal mudança é a ampliação da Formação Geral Básica de 1.800 para 2.400 horas no ensino regular, destinando o mínimo de 600 horas aos Itinerários Formativos. Para quem cursa o Itinerário de Formação Técnica e Profissional, a Formação Geral Básica tem o mínimo de 2.100 horas. Língua Portuguesa e suas literaturas é componente obrigatório em todas as séries dentro da área de Linguagens e suas Tecnologias.
 
 No Programa Nacional do Livro e do Material Didático, o PNLD 2026 do Ensino Médio (ciclo 2026 a 2029) organiza as obras didáticas da Categoria 1 por áreas do conhecimento. Língua Portuguesa compõe a coleção Linguagens e suas Tecnologias 1 junto com Redação e Arte, em material impresso e digital acessível.
 
-Na Base Nacional Comum Curricular (BNCC), as habilidades centrais para a 1ª série nesta matéria incluem: EM13LP01, que trata de relacionar o texto às suas condições de produção e contexto sócio-histórico; EM13LP10, voltada à seleção e referenciação de dados em fontes confiáveis; EM13LP49, sobre peculiaridades estruturais e estilísticas de diferentes gêneros literários; e EM13LP50, que analisa relações intertextuais e interdiscursivas entre obras de diferentes épocas.
+Na Base Nacional Comum Curricular (BNCC), as habilidades centrais para o 1º ano nesta matéria incluem: EM13LP01, que trata de relacionar o texto às suas condições de produção e contexto sócio-histórico; EM13LP10, voltada à seleção e referenciação de dados em fontes confiáveis; EM13LP49, sobre peculiaridades estruturais e estilísticas de diferentes gêneros literários; e EM13LP50, que analisa relações intertextuais e interdiscursivas entre obras de diferentes épocas.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

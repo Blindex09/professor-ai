@@ -1,15 +1,15 @@
-Skill de Atualização Contínua: Matemática (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Matemática (7ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Matemática no 7º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Entre as normativas recentes do Ministério da Educação (MEC), do Fundo Nacional de Desenvolvimento da Educação (FNDE) e do Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP) vigentes em 2025 e 2026, destacam-se:
+O ensino de Matemática na 7ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Entre as normativas recentes do Ministério da Educação (MEC), do Fundo Nacional de Desenvolvimento da Educação (FNDE) e do Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP) vigentes em 2025 e 2026, destacam-se:
 Compromisso Nacional Toda Matemática, instituído para fortalecer a recomposição das aprendizagens alinhadas à BNCC, com apoio financeiro direto às escolas públicas regulamentado pela Resolução CD/FNDE nº 24/2025.
 Programa Nacional do Livro e do Material Didático (PNLD), com regras operacionais atualizadas pela Resolução CD/FNDE nº 12/2025.
 Sistema de Avaliação da Educação Básica (SAEB), cujas diretrizes gerais atualizadas foram estabelecidas pela Portaria MEC nº 422/2026 e pela Portaria Inep nº 424/2026.
 
-Habilidades da BNCC para os tópicos do 7º ano:
+Habilidades da BNCC para os tópicos da 7ª série:
 Números inteiros: EF07MA03 (comparar, ordenar e associar números inteiros à reta numérica) e EF07MA04 (resolver e elaborar problemas com operações envolvendo números inteiros).
 Números racionais: EF07MA10 (comparar, ordenar e associar racionais à reta numérica) e EF07MA11 (multiplicação e divisão de racionais).
 Expressões algébricas e equações do 1º grau: EF07MA18 (resolver e elaborar problemas representados por equações polinomiais de 1º grau redutíveis à forma a vezes x mais b igual a c).

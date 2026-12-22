@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Geografia (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Geografia (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Base Nacional Comum Curricular (BNCC) para o Ensino Médio integra Geografia na área de Ciências Humanas e Sociais Aplicadas. Os códigos das habilidades da BNCC aplicáveis à 1ª série do Ensino Médio começam com EM13CHS, com destaque para:
+A Base Nacional Comum Curricular (BNCC) para o Ensino Médio integra Geografia na área de Ciências Humanas e Sociais Aplicadas. Os códigos das habilidades da BNCC aplicáveis ao 1º ano do Ensino Médio começam com EM13CHS, com destaque para:
 EM13CHS101: analisar e comparar processos sociais, econômicos e espaciais em diferentes escalas.
 EM13CHS103: elaborar hipóteses e utilizar linguagens cartográfica, gráfica e iconográfica para interpretar o espaço geográfico.
 EM13CHS106: utilizar linguagens cartográficas e tecnologias digitais de informação e comunicação de forma crítica.
@@ -12,9 +12,9 @@ EM13CHS301: problematizar hábitos de consumo e impactos socioambientais das ati
 EM13CHS302: analisar e avaliar criticamente os impactos econômicos e socioambientais das cadeias produtivas.
 EM13CHS304: analisar impactos socioambientais de projetos de desenvolvimento e uso de recursos naturais.
 
-Na legislação vigente, a Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) e reestruturou o Novo Ensino Médio. A carga horária mínima da Formação Geral Básica passou de 1.800 horas para 2.400 horas, dentro do total mínimo de 3.000 horas do Ensino Médio, com cumprimento obrigatório de Geografia ao longo dos três anos, garantindo a base física e cartográfica na 1ª série.
+Na legislação vigente, a Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) e reestruturou o Novo Ensino Médio. A carga horária mínima da Formação Geral Básica passou de 1.800 horas para 2.400 horas, dentro do total mínimo de 3.000 horas do Ensino Médio, com cumprimento obrigatório de Geografia ao longo dos três anos, garantindo a base física e cartográfica no 1º ano.
 
-No ENEM (INEP) e no PNLD, a Geografia Física da 1ª série é cobrada de forma contextualizada, relacionando dinâmica natural, uso do solo, recursos hídricos, mudanças climáticas e leitura de mapas e climogramas.
+No ENEM (INEP) e no PNLD, a Geografia Física do 1º ano é cobrada de forma contextualizada, relacionando dinâmica natural, uso do solo, recursos hídricos, mudanças climáticas e leitura de mapas e climogramas.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

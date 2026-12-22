@@ -7,7 +7,7 @@ final class UiAccessibilityHelper {
 
     static final String WELCOME_SPEECH =
         "Olá! Seja bem-vindo ao Professor AI. Eu sou uma inteligência artificial de reforço "
-        + "escolar para ajudar nas matérias da sua série, dar aulas passo a passo e tirar "
+        + "escolar para ajudar nas matérias da sua turma, dar aulas passo a passo e tirar "
         + "dúvidas por voz ou texto. Lembre-se: este aplicativo é um reforço e não substitui "
         + "a escola nem os seus professores. Primeiro, me diga se você é cego, tem baixa visão "
         + "ou enxerga normalmente para eu adaptar sozinho as aulas, descrições, imagens e vídeos "

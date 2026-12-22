@@ -2,12 +2,12 @@
 
 Aplicativo escolar em português do Brasil conectado à sua **assinatura do Gemini** por meio do **Gemini CLI** (`@google/gemini-cli`), sem necessidade de chave de API paga, rodando em um servidor ponte local no computador. Opcionalmente, o **Codex CLI** (`@openai/codex`, login com a conta ChatGPT) funciona como **motor reserva**: se o Gemini ficar sem cota, o servidor passa a usar o Codex automaticamente (veja [Motores de IA](#motores-de-ia-gemini-e-codex)).
 
-O aplicativo funciona como uma sala de aula inclusiva organizada por período escolar (**5º, 6º, 7º, 8º e 9º ano do Ensino Fundamental** e **1ª, 2ª e 3ª série do Ensino Médio**), seguindo a BNCC:
+O aplicativo funciona como uma sala de aula inclusiva organizada por período escolar (**5ª, 6ª, 7ª, 8ª e 9ª série do Ensino Fundamental** e **1º, 2º e 3º ano do Ensino Médio**), seguindo a BNCC:
 
 - **Trava rigorosa por período e matéria (8 períodos, sem atalhos):** o estudante escolhe seu período na aba **Matérias** (ou na primeira entrada após o login, com migração automática `gradeSchemaVersion = 2`) e vê apenas as disciplinas daquele ano escolar:
-  - **5º ao 9º ano do Ensino Fundamental (9 matérias):** **Língua Portuguesa**, **Matemática**, **Ciências**, **História**, **Geografia**, **Língua Inglesa**, **Língua Espanhola**, **Arte** e **Educação Física**.
-  - **1ª, 2ª e 3ª série do Ensino Médio (14 matérias):** **Língua Portuguesa e Literatura**, **Redação**, **Matemática**, **Biologia**, **Física**, **Química**, **História**, **Geografia**, **Filosofia**, **Sociologia**, **Língua Inglesa**, **Língua Espanhola**, **Arte** e **Educação Física**.
-  - No **Ensino Fundamental (5º ao 9º ano)**, Física, Química, Biologia, Filosofia, Sociologia, Redação ENEM e conteúdos do Ensino Médio **nunca aparecem e não são liberados mesmo quando o estudante pede diretamente**. O servidor valida `(grade, subject)` e bloqueia pedidos e trilhas fora da série atual.
+  - **5ª à 9ª série do Ensino Fundamental (9 matérias):** **Língua Portuguesa**, **Matemática**, **Ciências**, **História**, **Geografia**, **Língua Inglesa**, **Língua Espanhola**, **Arte** e **Educação Física**.
+  - **1º, 2º e 3º ano do Ensino Médio (14 matérias):** **Língua Portuguesa e Literatura**, **Redação**, **Matemática**, **Biologia**, **Física**, **Química**, **História**, **Geografia**, **Filosofia**, **Sociologia**, **Língua Inglesa**, **Língua Espanhola**, **Arte** e **Educação Física**.
+  - No **Ensino Fundamental (5ª à 9ª série)**, Física, Química, Biologia, Filosofia, Sociologia, Redação ENEM e conteúdos do Ensino Médio **nunca aparecem e não são liberados mesmo quando o estudante pede diretamente**. O servidor valida `(grade, subject)` e bloqueia pedidos e trilhas fora da série atual.
 - **26 skills modulares de conhecimento + aprendizado contínuo e apostila da escola (`server/skills/`):** o servidor combina deterministicamente as 4 skills do contexto atual — núcleo (`core/professor-base.md`), modo (`modos/aula-guiada.md` ou `modos/tirar-duvida.md`), período (`periodos/`: `5-ano-ef.md` a `3-serie-em.md`, com Ensino Médio alinhado explicitamente à **Lei nº 14.945/2024**) e matéria (`materias/`, 15 arquivos) — somando ainda atualizações web recentes (`atualizacoes/`, renovadas periodicamente via `server/knowledge-updater.js`), apostilas oficiais da rede (`apostilas/`) e **apostilas da escola do próprio estudante (`apostilas/alunos/<studentId>/`) enviadas por PDF ou foto OCR direto no aplicativo**.
 - **Participação especial automática e retorno ao professor titular (`guestSpecialist` / `hostReturnMessage`):** se o estudante estiver na aula de uma disciplina (por exemplo, Língua Portuguesa) e fizer uma pergunta pontual de outra matéria do mesmo período (por exemplo, História), o servidor identifica em duas camadas (palavras-chave + decisão da IA) e chama automaticamente o professor especialista para responder com a voz dele, devolvendo em seguida a aula para o professor titular (`hostReturnMessage`) sem perder a trilha nem o histórico da turma.
 - **Trilhas personalizadas pela IA com progressão sequencial (`POST /api/trail/generate` + `StudyTrailEngine.java`):** na aba **Trilha**, o estudante escolhe uma ou mais matérias do seu ano, o tempo diário (`15`, `30`, `45` ou `60` min) e o objetivo (*Acompanhar a escola*, *Reforçar base* ou *Preparar para prova*) e toca em **Montar trilha com o Professor AI**. A própria IA via Gemini CLI monta dinamicamente as aulas e etapas reais (**Explicação** → **Prática guiada** → **Exercício** → **Revisão guiada**) considerando temas concluídos, dificuldades e o perfil do aluno, sempre validadas dentro da série atual. O estudante conclui todas as etapas da matéria atual antes de liberar a próxima; ao marcar dificuldade, o app agenda uma **Revisão guiada** prioritária.
@@ -158,7 +158,7 @@ O aplicativo foi validado com padrões **WCAG 2.2 AA/AAA**, **Design Universal (
 1. Ative o TalkBack (`pt-BR`) e abra o aplicativo. Na tela de boas-vindas, selecione seu perfil (**Sou cego**, **Tenho baixa visão** ou **Enxergo normalmente**), toque em **Permitir microfone e continuar** e conceda o microfone.
 2. Confira o login automático com sua conta Google conectada ao Gemini CLI (ou faça login via **Entrar com conta Google**).
 3. Explore a barra inferior (**Aula**, **Trilha**, **Matérias**, **Ajustes**), ouvindo posição e estado em português (`Selecionada` / `Não selecionada`).
-4. Em **Matérias**, escolha uma série (de **5º ano EF** até **3ª série EM**) e verifique o isolamento das disciplinas e a leitura única por cartão escolar.
+4. Em **Matérias**, escolha uma série (de **5ª série EF** até **3º ano EM**) e verifique o isolamento das disciplinas e a leitura única por cartão escolar.
 5. Em **Trilha**, monte uma trilha com a IA, toque em **Estudar agora** e navegue pelos momentos da aula (**Explicação** → **Prática guiada** → **Exercício** → **Resumo final**) usando os botões **Voltar** e **Próximo** sempre visíveis logo abaixo da conversa até avançar para a próxima etapa da trilha.
 6. Em **Aula**, faça uma pergunta de outra matéria dentro da mesma disciplina para testar a **participação especial automática** do especialista e o retorno ao professor titular, além de **Ver lousa e esquema da aula** e **Gerar e assistir vídeo da aula**.
 7. Em **Ajustes**, teste os perfis no topo, **Alto contraste escuro** (com `Switch` em alto contraste), **Voz humana natural** e **Salvar e testar conexão**.
@@ -185,7 +185,7 @@ Exemplo de importação oficial para uma série e matéria específicas:
 ```powershell
 .\server\atualizar-skill-apostila.ps1 `
   -File "C:\caminho\para\apostila-5ano-matematica.pdf" `
-  -Grade "5º ano do Ensino Fundamental" `
+  -Grade "5ª série do Ensino Fundamental" `
   -Subject "Matemática" `
   -Source "EFAPE - Aprender Sempre" `
   -Pages "1-20"
@@ -194,7 +194,7 @@ Exemplo de importação oficial para uma série e matéria específicas:
 Para forçar a atualização contínua do conhecimento de uma matéria (ou de todas as matérias com prazo vencido) usando pesquisa web em fontes oficiais:
 
 ```powershell
-.\server\atualizar-conhecimento.ps1 -Grade "1ª série do Ensino Médio" -Subject "Biologia" -Force
+.\server\atualizar-conhecimento.ps1 -Grade "1º ano do Ensino Médio" -Subject "Biologia" -Force
 .\server\atualizar-conhecimento.ps1 -AllStale
 ```
 

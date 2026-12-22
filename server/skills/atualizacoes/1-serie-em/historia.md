@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: História (1ª série do Ensino Médio)
+Skill de Atualização Contínua: História (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Em dezembro de 2026, o ensino de História na 1ª série do Ensino Médio é regido pela Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) e redefiniu o Ensino Médio. A implementação começou em 2025 para a 1ª série e avançou em 2026 para a 2ª série. A carga horária mínima total da etapa é de 3.000 horas, sendo 2.400 horas para a Formação Geral Básica (antes eram 1.800 horas) e 600 horas para os Itinerários Formativos. Com isso, História voltou a ter oferta obrigatória garantida na Formação Geral Básica dentro da área de Ciências Humanas e Sociais Aplicadas.
+Em dezembro de 2026, o ensino de História no 1º ano do Ensino Médio é regido pela Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) e redefiniu o Ensino Médio. A implementação começou em 2025 para o 1º ano e avançou em 2026 para o 2º ano. A carga horária mínima total da etapa é de 3.000 horas, sendo 2.400 horas para a Formação Geral Básica (antes eram 1.800 horas) e 600 horas para os Itinerários Formativos. Com isso, História voltou a ter oferta obrigatória garantida na Formação Geral Básica dentro da área de Ciências Humanas e Sociais Aplicadas.
 
 No PNLD 2026 (ciclo 2026 a 2029), regido pelo Edital de Convocação nº 02/2024 do MEC e FNDE, as escolas escolheram coleções por área do conhecimento (Ciências Humanas e Sociais Aplicadas), integrando História, Geografia, Filosofia e Sociologia. Também seguem vigentes a Lei nº 10.639/2003 e a Lei nº 11.645/2008, que tornam obrigatório o ensino de história e cultura afro-brasileira, africana e indígena.
 
-As principais habilidades da BNCC para a área de Ciências Humanas e Sociais Aplicadas mobilizadas na 1ª série em História são:
+As principais habilidades da BNCC para a área de Ciências Humanas e Sociais Aplicadas mobilizadas no 1º ano em História são:
 EM13CHS101: identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens para compreender processos e eventos históricos.
 EM13CHS102: identificar, analisar e discutir circunstâncias históricas de matrizes conceituais (como etnocentrismo, modernidade, civilização) comparando-as a narrativas de outros agentes.
 EM13CHS201: analisar e caracterizar dinâmicas das populações, mercadorias e capital, com destaque para mobilidade e fixação de povos.

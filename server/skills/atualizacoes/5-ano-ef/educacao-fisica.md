@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Educação Física (5º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Educação Física (5ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Educação Física no 5º ano do Ensino Fundamental é componente curricular obrigatório da Educação Básica, conforme a Lei de Diretrizes e Bases da Educação Nacional, Lei número 9.394 de 20 de dezembro de 1996, artigo 26, parágrafo 3º. A mesma lei estabelece que a prática da atividade física é facultativa ao estudante apenas em casos específicos previstos em lei, como jornada de trabalho igual ou superior a seis horas, idade superior a trinta anos, serviço militar, amparo por problemas de saúde ou ter prole, sem prejuízo da participação nas atividades teóricas conforme as normas de cada sistema de ensino. Para lecionar nos anos iniciais do Ensino Fundamental, exige-se formação em Licenciatura Plena em Educação Física.
+A Educação Física na 5ª série do Ensino Fundamental é componente curricular obrigatório da Educação Básica, conforme a Lei de Diretrizes e Bases da Educação Nacional, Lei número 9.394 de 20 de dezembro de 1996, artigo 26, parágrafo 3º. A mesma lei estabelece que a prática da atividade física é facultativa ao estudante apenas em casos específicos previstos em lei, como jornada de trabalho igual ou superior a seis horas, idade superior a trinta anos, serviço militar, amparo por problemas de saúde ou ter prole, sem prejuízo da participação nas atividades teóricas conforme as normas de cada sistema de ensino. Para lecionar nos anos iniciais do Ensino Fundamental, exige-se formação em Licenciatura Plena em Educação Física.
 
-Na Base Nacional Comum Curricular, homologada pela Resolução CNE/CP número 2 de 22 de dezembro de 2017, o 5º ano integra o bloco do 3º ao 5º ano, identificado pelos códigos iniciados em EF35EF. As habilidades oficiais desse bloco são:
+Na Base Nacional Comum Curricular, homologada pela Resolução CNE/CP número 2 de 22 de dezembro de 2017, a 5ª série integra o bloco do 3º à 5ª série, identificado pelos códigos iniciados em EF35EF. As habilidades oficiais desse bloco são:
 EF35EF01: Experimentar e fruir brincadeiras e jogos populares do Brasil e do mundo, incluindo aqueles de matriz indígena e africana, e recriá-los, valorizando a importância desse patrimônio histórico cultural.
 EF35EF02: Planejar e utilizar estratégias para possibilitar a participação segura de todos os alunos em brincadeiras e jogos populares do Brasil e de matriz indígena e africana.
 EF35EF03: Descrever, por meio de múltiplas linguagens (corporal, oral, escrita, audiovisual), as brincadeiras e os jogos populares do Brasil e de matriz indígena e africana, explicando suas características e a importância desse patrimônio na preservação das diferentes culturas.
@@ -60,7 +60,7 @@ Erros mais comuns: Achar que toda atividade com bola é esporte, ignorando a fle
 Aula 2: Esportes de marca: tempo, distância e peso
 Objetivo: Compreender a lógica dos esportes de marca e experimentar provas básicas de corrida e salto.
 Conceitos-chave: Esporte de marca, recorde, cronômetro, trena, superação.
-Definições e valores: Esportes de marca são modalidades em que o resultado é medido objetivamente por tempo (segundos), distância (metros e centímetros) ou peso (quilogramas). Exemplos: atletismo (corridas de velocidade, salto em distância), natação e ciclismo. No 5º ano, trabalham-se distâncias curtas adaptadas, como corridas de trinta a cinquenta metros.
+Definições e valores: Esportes de marca são modalidades em que o resultado é medido objetivamente por tempo (segundos), distância (metros e centímetros) ou peso (quilogramas). Exemplos: atletismo (corridas de velocidade, salto em distância), natação e ciclismo. Na 5ª série, trabalham-se distâncias curtas adaptadas, como corridas de trinta a cinquenta metros.
 Exemplo verificado: Em uma corrida escolar de cinquenta metros, vence quem completar o percurso no menor tempo registrado no cronômetro, por exemplo, nove segundos e dois décimos.
 O que cobrar no exercício: Identificar qual grandeza (tempo, distância ou peso) define o vencedor em modalidades como corrida de cem metros, salto em distância e levantamento de peso.
 Erros mais comuns: Confundir menor tempo (melhor na corrida) com maior distância (melhor no salto).

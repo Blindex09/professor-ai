@@ -80,49 +80,4 @@ public class SchoolCurriculumTest {
         assertEquals(0, SchoolCurriculum.lessonsFor(0, 999).length);
     }
 
-    @Test
-    public void detectSubjectIndexRoutesWithinGradeAndAvoidsEdFisicaCollision() {
-        // Grade 0 = 5º ano EF, Grade 2 = 7º ano EF
-        int sci5Idx = SchoolCurriculum.detectSubjectIndex(0, "ciclo hidrologico e estados fisicos da agua");
-        assertEquals("Ciências", SchoolCurriculum.subjectAt(0, sci5Idx).name);
-
-        int math7Idx = SchoolCurriculum.detectSubjectIndex(2, "regra de tres simples e equacoes do 1 grau");
-        assertEquals("Matemática", SchoolCurriculum.subjectAt(2, math7Idx).name);
-
-        // Grade 4 = 9º ano EF (has Ciências & Educação Física, NOT Física/Química)
-        int cienciasIdx = SchoolCurriculum.detectSubjectIndex(4, "estou aprendendo genetica e hereditariedade hoje");
-        assertEquals("Ciências", SchoolCurriculum.subjectAt(4, cienciasIdx).name);
-
-        // Grade 3 = 8º ano EF
-        int mathIdx = SchoolCurriculum.detectSubjectIndex(3, "nao entendi porcentagem e fracao geratriz");
-        assertEquals("Matemática", SchoolCurriculum.subjectAt(3, mathIdx).name);
-
-        // Grade 5 = 1ª serie EM (has both Física and Educação Física)
-        int edFisicaIdx = SchoolCurriculum.detectSubjectIndex(5, "estamos vendo atletismo na educacao fisica");
-        assertEquals("Educação Física", SchoolCurriculum.subjectAt(5, edFisicaIdx).name);
-
-        int fisicaIdx = SchoolCurriculum.detectSubjectIndex(5, "tenho duvida em leis de newton e cinematica");
-        assertEquals("Física", SchoolCurriculum.subjectAt(5, fisicaIdx).name);
-
-        // Generic greeting does not guess a random subject
-        assertEquals(-1, SchoolCurriculum.detectSubjectIndex(4, "oi professor tudo bem"));
-    }
-
-    @Test
-    public void detectSubjectSwitchIndexSwitchesSubjectWhenClearAndAvoidsNarrativeFalseSwitch() {
-        int portIdx = -1;
-        int histIdx = -1;
-        SchoolCurriculum.Subject[] grade8 = SchoolCurriculum.subjectsForGrade(3);
-        for (int i = 0; i < grade8.length; i++) {
-            if ("Língua Portuguesa".equals(grade8[i].name)) portIdx = i;
-            if ("História".equals(grade8[i].name)) histIdx = i;
-        }
-        assertTrue(portIdx >= 0 && histIdx >= 0);
-
-        assertEquals(histIdx, SchoolCurriculum.detectSubjectSwitchIndex(
-            3, portIdx, "Professor, me explica a Independencia do Brasil em Historia?"));
-
-        assertEquals(-1, SchoolCurriculum.detectSubjectSwitchIndex(
-            3, portIdx, "Nao entendi a historia do conto na interpretacao de texto de portugues"));
-    }
 }

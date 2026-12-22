@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Língua Portuguesa (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Portuguesa (9ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A base curricular vigente para o 9º ano do Ensino Fundamental em Língua Portuguesa é a Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), que organiza a etapa com dois blocos de habilidades: as compartilhadas entre 8º e 9º anos (código EF89LP) e as exclusivas do 9º ano (código EF09LP), além de habilidades do bloco 6º ao 9º ano (EF69LP).
+A base curricular vigente para a 9ª série do Ensino Fundamental em Língua Portuguesa é a Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), que organiza a etapa com dois blocos de habilidades: as compartilhadas entre 8ª e 9ª séries (código EF89LP) e as exclusivas da 9ª série (código EF09LP), além de habilidades do bloco 6ª à 9ª série (EF69LP).
 
-Principais habilidades da BNCC ligadas à grade do 9º ano:
+Principais habilidades da BNCC ligadas à grade da 9ª série:
 Leitura de crônicas, contos e poemas: EF69LP48 (interpretar em poemas e textos literários os efeitos de sentido produzidos por recursos semânticos e estilísticos) e EF89LP03 (analisar textos de opinião e literários com posicionamento crítico).
 Período composto por coordenação e subordinação: EF09LP08 (identificar a relação que conjunções e locuções conjuntivas coordenativas e subordinativas estabelecem entre as orações) e EF09LP09 (identificar efeitos de sentido do uso de orações adjetivas restritivas e explicativas).
 Vozes verbais e regência básica: EF89LP11 (compreender e utilizar as vozes verbais ativa, passiva e reflexiva) e EF09LP07 (comparar o uso de regência verbal e nominal na norma-padrão com seu uso no português brasileiro coloquial oral).
@@ -15,7 +15,7 @@ Introdução ao texto dissertativo-argumentativo: EF09LP01 e EF09LP02 (argumenta
 
 Marcos normativos e programas recentes (2025 e 2026):
 Lei nº 15.100, de 13 de janeiro de 2025, regulamentada pelo Decreto nº 12.385/2025: restringe o uso de celulares e dispositivos eletrônicos portáteis pessoais por estudantes nas escolas públicas e privadas durante aulas, recreios e intervalos, permitindo exceções para fins pedagógicos autorizados pelo professor, acessibilidade e inclusão (como leitores de tela e recursos para estudantes cegos ou com baixa visão), saúde e emergências.
-PNLD Literário Anos Finais: o Guia Digital foi divulgado em 19 de novembro de 2025, com escolha pelas redes entre novembro e dezembro de 2025, reforçando acervos de literatura para o 6º ao 9º ano em 2026.
+PNLD Literário Anos Finais: o Guia Digital foi divulgado em 19 de novembro de 2025, com escolha pelas redes entre novembro e dezembro de 2025, reforçando acervos de literatura para a 6ª à 9ª série em 2026.
 PNLD Anos Finais (Didáticos): o Edital de Convocação nº 01/2026 MEC/FNDE, publicado em março de 2026, estabelece as diretrizes alinhadas à BNCC e à recomposição de aprendizagens para o próximo ciclo (2028 a 2031).
 
 2. Plano de ensino e conteúdo exato por tópico da grade

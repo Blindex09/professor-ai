@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: História (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: História (6ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de História no 6º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Portaria MEC nº 1.570, de 20 de dezembro de 2017, e instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017. A legislação vigente exige a obrigatoriedade do ensino de História e Cultura Afro-Brasileira e Africana (Lei nº 10.639, de 9 de janeiro de 2003) e da História e Cultura Indígena (Lei nº 11.645, de 10 de março de 2008), além da Política Nacional de Educação Digital (Lei nº 14.533, de 11 de janeiro de 2023), que orienta o uso pedagógico de recursos digitais.
+O ensino de História na 6ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Portaria MEC nº 1.570, de 20 de dezembro de 2017, e instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017. A legislação vigente exige a obrigatoriedade do ensino de História e Cultura Afro-Brasileira e Africana (Lei nº 10.639, de 9 de janeiro de 2003) e da História e Cultura Indígena (Lei nº 11.645, de 10 de março de 2008), além da Política Nacional de Educação Digital (Lei nº 14.533, de 11 de janeiro de 2023), que orienta o uso pedagógico de recursos digitais.
 
 No Programa Nacional do Livro e do Material Didático (PNLD), as escolas públicas utilizam em 2026 as coleções aprovadas no ciclo do PNLD 2024 para os Anos Finais do Ensino Fundamental, que integram livros impressos e Recursos Educacionais Digitais no portal PNLD Digital.
 
-As habilidades da BNCC para o 6º ano de História vão de EF06HI01 a EF06HI19:
+As habilidades da BNCC para a 6ª série de História vão de EF06HI01 a EF06HI19:
 EF06HI01: identificar diferentes formas de compreensão da noção de tempo e de periodização dos processos históricos (continuidades e rupturas).
 EF06HI02: identificar a gênese da produção do saber histórico e analisar o significado das fontes que originaram determinadas formas de registro em sociedades e épocas distintas.
 EF06HI03 e EF06HI04: identificar as hipóteses científicas sobre o surgimento da espécie humana, sua historicidade e as teorias sobre a origem do homem americano.

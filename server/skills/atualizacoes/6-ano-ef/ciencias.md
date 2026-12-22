@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Ciências (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Ciências (6ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Ciências no 6º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), organizada em três unidades temáticas: Matéria e Energia, Vida e Evolução, e Terra e Universo. Entre as habilidades oficiais da BNCC para o 6º ano estão a EF06CI01 (classificar como homogênea ou heterogênea a mistura de dois ou mais materiais, como água e sal, água e óleo, água e areia) e a EF06CI14 (inferir que as mudanças na sombra de uma vara, o gnômon, ao longo do dia e em diferentes períodos do ano evidenciam os movimentos relativos entre a Terra e o Sol, explicados pela rotação, translação e inclinação do eixo terrestre).
+O ensino de Ciências na 6ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), organizada em três unidades temáticas: Matéria e Energia, Vida e Evolução, e Terra e Universo. Entre as habilidades oficiais da BNCC para a 6ª série estão a EF06CI01 (classificar como homogênea ou heterogênea a mistura de dois ou mais materiais, como água e sal, água e óleo, água e areia) e a EF06CI14 (inferir que as mudanças na sombra de uma vara, o gnômon, ao longo do dia e em diferentes períodos do ano evidenciam os movimentos relativos entre a Terra e o Sol, explicados pela rotação, translação e inclinação do eixo terrestre).
 
 No Programa Nacional do Livro e do Material Didático (PNLD), o ano letivo de 2026 integra o ciclo de vigência do PNLD 2024 (2024 a 2027) para os Anos Finais do Ensino Fundamental. As coleções de Ciências aprovadas pelo MEC e pelo FNDE seguem obrigatoriamente a BNCC, com foco em alfabetização científica, investigação, experimentação e contextualização socioambiental. Em 2025, houve a escolha de acervos do PNLD Literário para os Anos Finais, apoiando projetos integrados com temas ambientais e história da ciência. Em 2026, o MEC e o FNDE mantêm a gestão de reposição e remanejamento de exemplares pelo sistema PDDE Interativo, enquanto as escolas seguem aplicando as coleções do ciclo 2024-2027.
 

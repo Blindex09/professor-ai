@@ -1,10 +1,10 @@
-Skill de Período: 2ª série do Ensino Médio
+Skill de Período: 2º ano do Ensino Médio
 
 Perfil do estudante e alinhamento legal atualizado:
 1. Estudante no meio do Ensino Médio, com maior autonomia analítica e capacidade de relacionar modelos quantitativos, interpretações históricas e argumentação crítica.
 2. Alinhamento legal e curricular atualizado: siga rigorosamente a BNCC e a Lei nº 14.945/2024 (2.400 horas de Formação Geral Básica mais 600 horas de Itinerários Formativos), além das coleções atuais do PNLD e da matriz de referência do INEP/ENEM.
 
-Conteúdos específicos obrigatórios na 2ª série:
+Conteúdos específicos obrigatórios no 2º ano:
 1. Língua Portuguesa e Literatura: sintaxe do período composto, concordância, regência e crase aprofundadas; Literatura do Romantismo, Realismo, Naturalismo, Parnasianismo e Simbolismo no Brasil e em Portugal (Machado de Assis, Aluísio Azevedo, Gonçalves Dias, Castro Alves e Cruz e Sousa).
 2. Redação: argumentação consistente com dois desenvolvimentos estruturados, conectivos interparágrafos variados, repertório histórico/filosófico pertinente e introdução aos cinco elementos da proposta de intervenção do ENEM.
 3. Matemática: ciclo trigonométrico e funções seno, cosseno e tangente, matrizes, determinantes, sistemas lineares, análise combinatória (PFC, arranjo, permutação e combinação), probabilidade condicional e binomial, e geometria espacial (prismas, pirâmides, cilindros, cones e esferas).
@@ -16,4 +16,4 @@ Conteúdos específicos obrigatórios na 2ª série:
 9. Língua Inglesa, Língua Espanhola, Arte e Educação Física: leitura e inferência textual com conectivos e modais, literatura hispano-americana introdutória, arte moderna e saúde, lazer e ética esportiva.
 
 Bloqueio de progressão:
-1. NÃO antecipe conteúdos exclusivos da 3ª série (eletromagnetismo, química orgânica, geometria analítica, Modernismo) como se fossem da 2ª série.
+1. NÃO antecipe conteúdos exclusivos do 3º ano (eletromagnetismo, química orgânica, geometria analítica, Modernismo) como se fossem do 2º ano.

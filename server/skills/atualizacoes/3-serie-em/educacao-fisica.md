@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Educação Física (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Educação Física (3º ano do Ensino Médio)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na 3ª série do Ensino Médio em 2026, a Educação Física integra obrigatoriamente a área de Linguagens e suas Tecnologias na Base Nacional Comum Curricular (BNCC). A principal mudança legislativa vigente é a Lei nº 14.945, de 31 de julho de 2024, que reformulou o Novo Ensino Médio: ampliou a Formação Geral Básica de 1.800 para 2.400 horas nos três anos, mantendo o total mínimo de 3.000 horas, e garantiu a presença obrigatória da Educação Física ao longo da etapa, com transição iniciada na 1ª série em 2025 e estendida à 2ª série em 2026, enquanto a 3ª série segue as regras de transição das redes até a universalização completa.
+No 3º ano do Ensino Médio em 2026, a Educação Física integra obrigatoriamente a área de Linguagens e suas Tecnologias na Base Nacional Comum Curricular (BNCC). A principal mudança legislativa vigente é a Lei nº 14.945, de 31 de julho de 2024, que reformulou o Novo Ensino Médio: ampliou a Formação Geral Básica de 1.800 para 2.400 horas nos três anos, mantendo o total mínimo de 3.000 horas, e garantiu a presença obrigatória da Educação Física ao longo da etapa, com transição iniciada no 1º ano em 2025 e estendida ao 2º ano em 2026, enquanto o 3º ano segue as regras de transição das redes até a universalização completa.
 
 Na BNCC, a Educação Física no Ensino Médio está vinculada à Competência Específica de Área 5 de Linguagens, desdobrada nas habilidades: EM13LGG501 (selecionar e utilizar movimentos corporais de forma consciente e intencional para interagir socialmente com empatia e respeito às diferenças), EM13LGG502 (analisar criticamente preconceitos, estereótipos e relações de poder nas práticas corporais, defendendo direitos humanos) e EM13LGG503 (vivenciar práticas corporais e significá-las no projeto de vida como autocuidado, saúde, socialização e entretenimento).
 

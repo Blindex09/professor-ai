@@ -68,7 +68,7 @@ test('High School period skills align explicitly with Lei 14.945/2024 and base s
 });
 
 test('continuous knowledge update layer loads in classroom & trail prompts and respects TTL staleness', async () => {
-    const grade = '1ª série do Ensino Médio';
+    const grade = '1º ano do Ensino Médio';
     const subject = 'Biologia';
     const gradeData = curriculum.getGradeData(grade);
     const subjectData = curriculum.getSubjectData(grade, subject);
@@ -123,7 +123,7 @@ test('HTTP endpoints support per-student apostila upload, listing, deletion, and
 
     const studentA = 'http-test-aluna-a';
     const studentB = 'http-test-aluna-b';
-    const grade = '6º ano do Ensino Fundamental';
+    const grade = '6ª série do Ensino Fundamental';
     const subject = 'História';
     const g6 = curriculum.getGradeData(grade);
     const h6 = curriculum.getSubjectData(grade, subject);
@@ -132,7 +132,7 @@ test('HTTP endpoints support per-student apostila upload, listing, deletion, and
     const prevIndex = fs.existsSync(UPDATES_INDEX) ? fs.readFileSync(UPDATES_INDEX, 'utf8') : null;
 
     try {
-        const txtContent = 'Capítulo 2: Mesopotâmia e Egito Antigo no 6º ano.\nExemplos da apostila da escola.';
+        const txtContent = 'Capítulo 2: Mesopotâmia e Egito Antigo na 6ª série.\nExemplos da apostila da escola.';
         const uploadRes = await requestJson(port, 'POST', '/api/apostilas/upload', {
             studentId: studentA,
             grade,
@@ -167,7 +167,7 @@ test('HTTP endpoints support per-student apostila upload, listing, deletion, and
             grade,
             subject,
             force: true,
-            mockContent: '1. Atualizações\nHistória do 6º ano alinhada à BNCC.\n2. Referências\nIPHAN e MEC.'
+            mockContent: '1. Atualizações\nHistória da 6ª série alinhada à BNCC.\n2. Referências\nIPHAN e MEC.'
         });
         assert.equal(refreshRes.status, 200);
         assert.equal(refreshRes.json.ok, true);

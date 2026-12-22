@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Arte (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Arte (8ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No Brasil, o ensino de Arte no 8º ano do Ensino Fundamental é regido pela Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC) em dezembro de 2017. Na BNCC, o componente curricular Arte nos Anos Finais (6º ao 9º ano) é organizado em um bloco único com códigos de habilidades iniciados por EF69AR, distribuídos em cinco unidades temáticas: Artes Visuais (EF69AR01 a EF69AR08), Dança (EF69AR09 a EF69AR15), Música (EF69AR16 a EF69AR23), Teatro (EF69AR24 a EF69AR30) e Artes Integradas (EF69AR31 a EF69AR35). No 8º ano, o professor aprofunda a leitura crítica, a contextualização histórica e a autonomia nos processos de criação, articulando as linguagens com tecnologias digitais e patrimônio cultural.
+No Brasil, o ensino de Arte na 8ª série do Ensino Fundamental é regido pela Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC) em dezembro de 2017. Na BNCC, o componente curricular Arte nos Anos Finais (6ª à 9ª série) é organizado em um bloco único com códigos de habilidades iniciados por EF69AR, distribuídos em cinco unidades temáticas: Artes Visuais (EF69AR01 a EF69AR08), Dança (EF69AR09 a EF69AR15), Música (EF69AR16 a EF69AR23), Teatro (EF69AR24 a EF69AR30) e Artes Integradas (EF69AR31 a EF69AR35). Na 8ª série, o professor aprofunda a leitura crítica, a contextualização histórica e a autonomia nos processos de criação, articulando as linguagens com tecnologias digitais e patrimônio cultural.
 
 A base legal principal é a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996), alterada pela Lei nº 13.278 de 2 de maio de 2016, que tornou obrigatórias as quatro linguagens artísticas (artes visuais, dança, música e teatro) em toda a Educação Básica, com prazo de adequação encerrado em maio de 2021. Também são obrigatórios o ensino da história e cultura afro-brasileira e africana (Lei nº 10.639 de 2003) e indígena (Lei nº 11.645 de 2008), além da garantia de acessibilidade e atendimento educacional especializado prevista na Lei Brasileira de Inclusão (Lei nº 13.146 de 2015).
 

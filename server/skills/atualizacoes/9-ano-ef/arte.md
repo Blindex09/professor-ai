@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Arte (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Arte (9ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No Brasil, o ensino de Arte no 9º ano do Ensino Fundamental é obrigatório pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 20 de dezembro de 1996). Com a alteração feita pela Lei nº 13.278, de 2 de maio de 2016, no parágrafo 6º do artigo 26 da LDB, o componente curricular de Arte deve abranger obrigatoriamente quatro linguagens: Artes Visuais, Dança, Música e Teatro. Além disso, a Lei nº 11.645, de 10 de março de 2008, torna obrigatório o estudo da história e cultura afro-brasileira e indígena em todo o currículo escolar, com destaque para a área de Arte. A Lei nº 14.533, de 11 de janeiro de 2023, instituiu a Política Nacional de Educação Digital, reforçando o uso crítico de tecnologias digitais nos processos criativos.
+No Brasil, o ensino de Arte na 9ª série do Ensino Fundamental é obrigatório pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 20 de dezembro de 1996). Com a alteração feita pela Lei nº 13.278, de 2 de maio de 2016, no parágrafo 6º do artigo 26 da LDB, o componente curricular de Arte deve abranger obrigatoriamente quatro linguagens: Artes Visuais, Dança, Música e Teatro. Além disso, a Lei nº 11.645, de 10 de março de 2008, torna obrigatório o estudo da história e cultura afro-brasileira e indígena em todo o currículo escolar, com destaque para a área de Arte. A Lei nº 14.533, de 11 de janeiro de 2023, instituiu a Política Nacional de Educação Digital, reforçando o uso crítico de tecnologias digitais nos processos criativos.
 
-Na Base Nacional Comum Curricular (BNCC), as habilidades de Arte dos Anos Finais formam o bloco do 6º ao 9º ano, identificado pelo código EF69AR, com 35 habilidades no total. No 9º ano, essas habilidades são trabalhadas em seu nível mais complexo e crítico, articulando as quatro linguagens e a unidade temática de Artes Integradas:
+Na Base Nacional Comum Curricular (BNCC), as habilidades de Arte dos Anos Finais formam o bloco da 6ª à 9ª série, identificado pelo código EF69AR, com 35 habilidades no total. Na 9ª série, essas habilidades são trabalhadas em seu nível mais complexo e crítico, articulando as quatro linguagens e a unidade temática de Artes Integradas:
 Artes Visuais: EF69AR01 a EF69AR08 (análise de estilos contemporâneos, integração entre linguagens, elementos visuais, criação colaborativa e funções do sistema da arte como curador e designer).
 Dança: EF69AR09 a EF69AR15 (experimentação coreográfica, improvisação, elementos cênicos e problematização de estereótipos).
 Música: EF69AR16 a EF69AR23 (análise crítica de gêneros musicais, elementos sonoros com tecnologias digitais, trilhas sonoras e composição).

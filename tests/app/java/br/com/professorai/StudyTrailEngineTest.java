@@ -17,7 +17,7 @@ import static org.junit.Assert.assertTrue;
 public class StudyTrailEngineTest {
     @Test
     public void generatesContiguousSubjectBlocksAndRestrictsTodayPlanToActiveSubject() {
-        // 8º ano EF: index 1 = Matemática, index 0 = Língua Portuguesa
+        // 8ª série EF: index 1 = Matemática, index 0 = Língua Portuguesa
         StudyTrailEngine.TrailState state = StudyTrailEngine.generate(
             0,
             Arrays.asList(1, 0),
@@ -98,7 +98,7 @@ public class StudyTrailEngineTest {
             .put("lessonTopic", "Fontes de energia")
             .put("stage", "exercicio"));
 
-        // Grade 3 = 8º ano EF; ordered subjects [2 (Ciências), 1 (Matemática)]
+        // Grade 3 = 8ª série EF; ordered subjects [2 (Ciências), 1 (Matemática)]
         StudyTrailEngine.TrailState state = StudyTrailEngine.fromServerSteps(
             3,
             Arrays.asList(2, 1),
@@ -145,7 +145,7 @@ public class StudyTrailEngineTest {
     @Test
     public void jsonPersistenceRoundTripPreservesProgressAndSubjectCounts() {
         StudyTrailEngine.TrailState original = StudyTrailEngine.generate(
-            4, // 9º ano EF
+            4, // 9ª série EF
             Arrays.asList(1, 3), // Matemática, História
             60,
             1 // Reforçar base
@@ -185,7 +185,7 @@ public class StudyTrailEngineTest {
             .put("lessonTopic", "Hereditariedade e leis de Mendel")
             .put("stage", "explicacao"));
 
-        // Grade 1 = 9º ano do Ensino Fundamental
+        // Grade 1 = 9ª série do Ensino Fundamental
         StudyTrailEngine.TrailState aiTrail = StudyTrailEngine.fromServerSteps(
             1,
             Arrays.asList(1, 2),

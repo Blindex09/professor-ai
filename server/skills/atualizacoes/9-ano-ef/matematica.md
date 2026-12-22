@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Matemática (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Matemática (9ª série do Ensino Fundamental)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Em 21 de dezembro de 2026, a Base Nacional Comum Curricular (BNCC) permanece como referência obrigatória para o 9º ano do Ensino Fundamental em Matemática. O Decreto nº 12.641, de 1º de outubro de 2025, instituiu o Compromisso Nacional Toda Matemática, e a Portaria MEC nº 835, de 17 de dezembro de 2025, regulamentou o eixo de orientação curricular, apoiando estados e municípios no alinhamento entre currículo, recomposição das aprendizagens e avaliação.
+Em 21 de dezembro de 2026, a Base Nacional Comum Curricular (BNCC) permanece como referência obrigatória para a 9ª série do Ensino Fundamental em Matemática. O Decreto nº 12.641, de 1º de outubro de 2025, instituiu o Compromisso Nacional Toda Matemática, e a Portaria MEC nº 835, de 17 de dezembro de 2025, regulamentou o eixo de orientação curricular, apoiando estados e municípios no alinhamento entre currículo, recomposição das aprendizagens e avaliação.
 
 As habilidades da BNCC para os tópicos desta série são: EF09MA01, EF09MA02, EF09MA03 e EF09MA04 em Números; EF09MA06 e EF09MA09 em Álgebra; EF09MA12, EF09MA13 e EF09MA14 em Geometria; EF09MA19 em Grandezas e Medidas; e EF09MA20 em Probabilidade e Estatística. Para o acompanhamento didático, a referência vigente é o Guia Digital do PNLD 2024 a 2027, Anos Finais, componente Matemática.
 

@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: História (2ª série do Ensino Médio)
+Skill de Atualização Contínua: História (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ano letivo de 2026, o ensino de História na 2ª série do Ensino Médio segue as diretrizes da Base Nacional Comum Curricular (BNCC) e a reestruturação trazida pela Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Pelo cronograma oficial do Ministério da Educação (MEC), a implementação obrigatória da nova estrutura curricular atingiu a 1ª série em 2025 e chegou à 2ª série em 2026 (com conclusão na 3ª série em 2027). A Lei nº 14.945/2024 ampliou a Formação Geral Básica (FGB) para 2.400 horas nos três anos (em um total mínimo de 3.000 horas) e garantiu a presença obrigatória da disciplina de História, dentro da área de Ciências Humanas e Sociais Aplicadas, em toda a grade regular. Para o Exame Nacional do Ensino Médio (ENEM), a matriz de referência permanece alinhada à Formação Geral Básica da BNCC.
+No ano letivo de 2026, o ensino de História no 2º ano do Ensino Médio segue as diretrizes da Base Nacional Comum Curricular (BNCC) e a reestruturação trazida pela Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Pelo cronograma oficial do Ministério da Educação (MEC), a implementação obrigatória da nova estrutura curricular atingiu o 1º ano em 2025 e chegou ao 2º ano em 2026 (com conclusão no 3º ano em 2027). A Lei nº 14.945/2024 ampliou a Formação Geral Básica (FGB) para 2.400 horas nos três anos (em um total mínimo de 3.000 horas) e garantiu a presença obrigatória da disciplina de História, dentro da área de Ciências Humanas e Sociais Aplicadas, em toda a grade regular. Para o Exame Nacional do Ensino Médio (ENEM), a matriz de referência permanece alinhada à Formação Geral Básica da BNCC.
 
 No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), vigora em 2026 o ciclo PNLD Ensino Médio 2026 a 2029, no qual as obras de História integram a Categoria 1 (Ciências Humanas e Sociais Aplicadas), com foco no rigor historiográfico, no combate ao negacionismo e na abordagem da história afro-brasileira, indígena e democrática.
 

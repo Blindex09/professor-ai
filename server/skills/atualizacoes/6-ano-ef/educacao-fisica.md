@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Educação Física (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Educação Física (6ª série do Ensino Fundamental)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na Base Nacional Comum Curricular (BNCC), o 6º ano do Ensino Fundamental integra o bloco 6º e 7º anos em Educação Física, estruturado pela Cultura Corporal de Movimento em seis unidades temáticas: Brincadeiras e jogos, Esportes, Ginásticas, Danças, Lutas e Práticas corporais de aventura. As habilidades oficiais da BNCC aplicáveis aos tópicos desta grade no 6º ano são:
+Na Base Nacional Comum Curricular (BNCC), a 6ª série do Ensino Fundamental integra o bloco 6ª e 7ª séries em Educação Física, estruturado pela Cultura Corporal de Movimento em seis unidades temáticas: Brincadeiras e jogos, Esportes, Ginásticas, Danças, Lutas e Práticas corporais de aventura. As habilidades oficiais da BNCC aplicáveis aos tópicos desta grade na 6ª série são:
 EF67EF01: experimentar e fruir, na escola e fora dela, jogos eletrônicos diversos, valorizando e respeitando os sentidos e significados atribuídos a eles por diferentes grupos sociais e etários.
 EF67EF02: identificar as transformações nas características dos jogos eletrônicos em função dos avanços das tecnologias e nas respectivas exigências corporais colocadas por esses diferentes tipos de jogos.
 EF67EF03: experimentar e fruir esportes de marca, precisão, invasão e técnico-combinatórios, valorizando o trabalho coletivo e o protagonismo.

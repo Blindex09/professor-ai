@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: História (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: História (8ª série do Ensino Fundamental)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Em 21 de dezembro de 2026, a Base Nacional Comum Curricular, homologada pelo Ministério da Educação, segue como referência nacional obrigatória para História no 8º ano do Ensino Fundamental, com as habilidades EF08HI01 a EF08HI27, organizadas em quatro unidades temáticas: O mundo contemporâneo, o Antigo Regime em crise; Os processos de independência nas Américas; O Brasil no século XIX; e Configurações do mundo no século XIX. Não houve alteração federal nessas 27 habilidades ao longo de 2026.
+Em 21 de dezembro de 2026, a Base Nacional Comum Curricular, homologada pelo Ministério da Educação, segue como referência nacional obrigatória para História na 8ª série do Ensino Fundamental, com as habilidades EF08HI01 a EF08HI27, organizadas em quatro unidades temáticas: O mundo contemporâneo, o Antigo Regime em crise; Os processos de independência nas Américas; O Brasil no século XIX; e Configurações do mundo no século XIX. Não houve alteração federal nessas 27 habilidades ao longo de 2026.
 
-Na legislação educacional vigente, aplicam-se de forma obrigatória a Lei nº 10.639, de 9 de janeiro de 2003, e a Lei nº 11.645, de 10 de março de 2008, que alteraram a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 20 de dezembro de 1996) para exigir o ensino da história e cultura afro-brasileira, africana e indígena em todo o currículo, com destaque no 8º ano para a resistência de pessoas escravizadas e povos indígenas diante da colonização, da escravidão e dos discursos civilizatórios do século XIX.
+Na legislação educacional vigente, aplicam-se de forma obrigatória a Lei nº 10.639, de 9 de janeiro de 2003, e a Lei nº 11.645, de 10 de março de 2008, que alteraram a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 20 de dezembro de 1996) para exigir o ensino da história e cultura afro-brasileira, africana e indígena em todo o currículo, com destaque na 8ª série para a resistência de pessoas escravizadas e povos indígenas diante da colonização, da escravidão e dos discursos civilizatórios do século XIX.
 
 Para o ano letivo de 2026, o guia vigente de obras didáticas de História dos anos finais é o do Programa Nacional do Livro e do Material Didático (PNLD) 2024 a 2027, vinculado ao Fundo Nacional de Desenvolvimento da Educação (FNDE). O Edital de Convocação nº 01/2026 do PNLD trata do ciclo futuro de 2028 a 2031, não alterando os livros em uso em 2026.
 

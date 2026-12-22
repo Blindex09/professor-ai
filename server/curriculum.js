@@ -1,21 +1,21 @@
 'use strict';
 
 const GRADES = [
-    '5º ano do Ensino Fundamental',
-    '6º ano do Ensino Fundamental',
-    '7º ano do Ensino Fundamental',
-    '8º ano do Ensino Fundamental',
-    '9º ano do Ensino Fundamental',
-    '1ª série do Ensino Médio',
-    '2ª série do Ensino Médio',
-    '3ª série do Ensino Médio'
+    '5ª série do Ensino Fundamental',
+    '6ª série do Ensino Fundamental',
+    '7ª série do Ensino Fundamental',
+    '8ª série do Ensino Fundamental',
+    '9ª série do Ensino Fundamental',
+    '1º ano do Ensino Médio',
+    '2º ano do Ensino Médio',
+    '3º ano do Ensino Médio'
 ];
 
 const CURRICULUM = {
-    '5º ano do Ensino Fundamental': {
+    '5ª série do Ensino Fundamental': {
         level: 'Ensino Fundamental',
         skillSlug: '5-ano-ef',
-        outOfScopeNote: 'Este período pertence ao 5º ano do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos do 6º ao 9º ano como se fossem deste ano.',
+        outOfScopeNote: 'Este período pertence à 5ª série do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos da 6ª à 9ª série como se fossem deste ano.',
         subjects: [
             {
                 name: 'Língua Portuguesa',
@@ -27,7 +27,7 @@ const CURRICULUM = {
                     'Sinônimos, antônimos e sentidos das palavras no texto',
                     'Produção de pequenos textos narrativos e cartas'
                 ],
-                boundaryNote: 'Mantenha a linguagem simples para o 5º ano, sem sintaxe complexa ou orações subordinadas do 8º e 9º ano.'
+                boundaryNote: 'Mantenha a linguagem simples para a 5ª série, sem sintaxe complexa ou orações subordinadas da 8ª e 9ª série.'
             },
             {
                 name: 'Matemática',
@@ -40,7 +40,7 @@ const CURRICULUM = {
                     'Grandezas, medidas de tempo, comprimento, massa e capacidade',
                     'Perímetro e área de figuras planas simples'
                 ],
-                boundaryNote: 'NÃO ensine números negativos, equações algébricas, fórmula de Bhaskara, Teorema de Pitágoras nem conteúdos do 6º ao 9º ano.'
+                boundaryNote: 'NÃO ensine números negativos, equações algébricas, fórmula de Bhaskara, Teorema de Pitágoras nem conteúdos da 6ª à 9ª série.'
             },
             {
                 name: 'Ciências',
@@ -52,7 +52,7 @@ const CURRICULUM = {
                     'Cadeia alimentar simples e preservação do meio ambiente',
                     'Consumo consciente de água e reciclagem de materiais'
                 ],
-                boundaryNote: 'Aborde o corpo humano e a natureza em linguagem concreta do 5º ano, sem genética ou termos de Física/Química do Ensino Médio.'
+                boundaryNote: 'Aborde o corpo humano e a natureza em linguagem concreta da 5ª série, sem genética ou termos de Física/Química do Ensino Médio.'
             },
             {
                 name: 'História',
@@ -63,7 +63,7 @@ const CURRICULUM = {
                     'Patrimônio histórico, memória e culturas do Brasil',
                     'Povos africanos, europeus e indígenas na história brasileira'
                 ],
-                boundaryNote: 'Concentre-se na formação cultural e cidadania previstas para o 5º ano.'
+                boundaryNote: 'Concentre-se na formação cultural e cidadania previstas para a 5ª série.'
             },
             {
                 name: 'Geografia',
@@ -100,10 +100,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '6º ano do Ensino Fundamental': {
+    '6ª série do Ensino Fundamental': {
         level: 'Ensino Fundamental',
         skillSlug: '6-ano-ef',
-        outOfScopeNote: 'Este período pertence ao 6º ano do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos do 7º ao 9º ano como se fossem deste ano.',
+        outOfScopeNote: 'Este período pertence à 6ª série do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos da 7ª à 9ª série como se fossem deste ano.',
         subjects: [
             {
                 name: 'Língua Portuguesa',
@@ -115,7 +115,7 @@ const CURRICULUM = {
                     'Sujeito e predicado em frases simples',
                     'Discurso direto e indireto na narração'
                 ],
-                boundaryNote: 'Mantenha o foco em orações simples e interpretação do 6º ano, sem período composto avançado.'
+                boundaryNote: 'Mantenha o foco em orações simples e interpretação da 6ª série, sem período composto avançado.'
             },
             {
                 name: 'Matemática',
@@ -127,7 +127,7 @@ const CURRICULUM = {
                     'Ângulos, retas paralelas e perpendiculares',
                     'Polígonos, plano cartesiano e leitura de gráficos'
                 ],
-                boundaryNote: 'NÃO ensine equações do 2º grau, fórmula de Bhaskara, Teorema de Pitágoras nem conteúdos do 7º ao 9º ano.'
+                boundaryNote: 'NÃO ensine equações do 2º grau, fórmula de Bhaskara, Teorema de Pitágoras nem conteúdos da 7ª à 9ª série.'
             },
             {
                 name: 'Ciências',
@@ -151,7 +151,7 @@ const CURRICULUM = {
                     'Idade Média: feudalismo e mundo medieval',
                     'Povos americanos antes da chegada dos europeus'
                 ],
-                boundaryNote: 'Concentre-se da Pré-História à Idade Média previstas para o 6º ano.'
+                boundaryNote: 'Concentre-se da Pré-História à Idade Média previstas para a 6ª série.'
             },
             {
                 name: 'Geografia',
@@ -210,10 +210,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '7º ano do Ensino Fundamental': {
+    '7ª série do Ensino Fundamental': {
         level: 'Ensino Fundamental',
         skillSlug: '7-ano-ef',
-        outOfScopeNote: 'Este período pertence ao 7º ano do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos do 8º ou 9º ano como se fossem deste ano.',
+        outOfScopeNote: 'Este período pertence à 7ª série do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos da 8ª ou 9ª série como se fossem deste ano.',
         subjects: [
             {
                 name: 'Língua Portuguesa',
@@ -225,7 +225,7 @@ const CURRICULUM = {
                     'Pontuação expressiva e uso de conectivos simples',
                     'Coesão e produção de relatos e resumos'
                 ],
-                boundaryNote: 'Não antecipe orações subordinadas complexas do 8º/9º ano nem escolas literárias do Ensino Médio.'
+                boundaryNote: 'Não antecipe orações subordinadas complexas da 8ª/9ª série nem escolas literárias do Ensino Médio.'
             },
             {
                 name: 'Matemática',
@@ -238,7 +238,7 @@ const CURRICULUM = {
                     'Ângulos suplementares, complementares e triângulos básicos',
                     'Simetrias, área de figuras e circunferência inicial'
                 ],
-                boundaryNote: 'NÃO ensine sistemas completos do 8º ano, Bhaskara nem Teorema de Pitágoras do 9º ano.'
+                boundaryNote: 'NÃO ensine sistemas completos da 8ª série, Bhaskara nem Teorema de Pitágoras da 9ª série.'
             },
             {
                 name: 'Ciências',
@@ -250,7 +250,7 @@ const CURRICULUM = {
                     'Classificação dos seres vivos, fungos, bactérias e plantas',
                     'Saúde pública, vacinação e indicadores de qualidade de vida'
                 ],
-                boundaryNote: 'Mantenha a abordagem do 7º ano, sem leis de Mendel ou termodinâmica do Ensino Médio.'
+                boundaryNote: 'Mantenha a abordagem da 7ª série, sem leis de Mendel ou termodinâmica do Ensino Médio.'
             },
             {
                 name: 'História',
@@ -261,7 +261,7 @@ const CURRICULUM = {
                     'América pré-colombiana e colonização espanhola e portuguesa',
                     'Brasil Colônia: economia açucareira, escravidão e mineração'
                 ],
-                boundaryNote: 'Concentre-se nos séculos XV a XVIII previstos para o 7º ano.'
+                boundaryNote: 'Concentre-se nos séculos XV a XVIII previstos para a 7ª série.'
             },
             {
                 name: 'Geografia',
@@ -320,10 +320,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '8º ano do Ensino Fundamental': {
+    '8ª série do Ensino Fundamental': {
         level: 'Ensino Fundamental',
         skillSlug: '8-ano-ef',
-        outOfScopeNote: 'Este período pertence ao 8º ano do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos do 9º ano ou do Ensino Médio como se fossem deste ano.',
+        outOfScopeNote: 'Este período pertence à 8ª série do Ensino Fundamental. Não ensine matérias exclusivas do Ensino Médio (como Biologia, Física, Química, Filosofia, Sociologia ou Redação no modelo ENEM) nem antecipe conteúdos da 9ª série ou do Ensino Médio como se fossem deste ano.',
         subjects: [
             {
                 name: 'Língua Portuguesa',
@@ -335,7 +335,7 @@ const CURRICULUM = {
                     'Coesão e coerência textual',
                     'Produção de artigo de opinião e reportagem'
                 ],
-                boundaryNote: 'Mantenha o foco em interpretação, argumentação e gramática do 8º ano, sem entrar em escolas literárias ou redação avançada do Ensino Médio.'
+                boundaryNote: 'Mantenha o foco em interpretação, argumentação e gramática da 8ª série, sem entrar em escolas literárias ou redação avançada do Ensino Médio.'
             },
             {
                 name: 'Matemática',
@@ -349,7 +349,7 @@ const CURRICULUM = {
                     'Congruência de triângulos, quadriláteros e área de figuras planas',
                     'Média, mediana, moda e probabilidade básica'
                 ],
-                boundaryNote: 'NÃO ensine fórmula de Bhaskara completa do 9º ano nem funções, logaritmos, matrizes ou trigonometria do Ensino Médio.'
+                boundaryNote: 'NÃO ensine fórmula de Bhaskara completa da 9ª série nem funções, logaritmos, matrizes ou trigonometria do Ensino Médio.'
             },
             {
                 name: 'Ciências',
@@ -362,7 +362,7 @@ const CURRICULUM = {
                     'Sistema Sol-Terra-Lua, fases da Lua e eclipses',
                     'Clima, tempo meteorológico e efeito estufa'
                 ],
-                boundaryNote: 'NÃO ensine leis de Mendel completas nem estequiometria ou modelos atômicos avançados do 9º ano e do Ensino Médio.'
+                boundaryNote: 'NÃO ensine leis de Mendel completas nem estequiometria ou modelos atômicos avançados da 9ª série e do Ensino Médio.'
             },
             {
                 name: 'História',
@@ -376,7 +376,7 @@ const CURRICULUM = {
                     'Segundo Reinado, escravidão e abolição',
                     'Imperialismo na África e na Ásia'
                 ],
-                boundaryNote: 'Concentre-se nos processos históricos do século XVIII e século XIX previstos para o 8º ano.'
+                boundaryNote: 'Concentre-se nos processos históricos do século XVIII e século XIX previstos para a 8ª série.'
             },
             {
                 name: 'Geografia',
@@ -388,7 +388,7 @@ const CURRICULUM = {
                     'Espaço geográfico da América',
                     'Espaço geográfico da África'
                 ],
-                boundaryNote: 'Não troque o foco regional de América e África pelos continentes do 9º ano (Europa, Ásia e Oceania).'
+                boundaryNote: 'Não troque o foco regional de América e África pelos continentes da 9ª série (Europa, Ásia e Oceania).'
             },
             {
                 name: 'Língua Inglesa',
@@ -436,10 +436,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '9º ano do Ensino Fundamental': {
+    '9ª série do Ensino Fundamental': {
         level: 'Ensino Fundamental',
         skillSlug: '9-ano-ef',
-        outOfScopeNote: 'Este período pertence ao 9º ano do Ensino Fundamental. Não ensine disciplinas separadas exclusivas do Ensino Médio (Biologia, Física, Química, Filosofia, Sociologia) nem conteúdos próprios da 1ª, 2ª ou 3ª série do Ensino Médio.',
+        outOfScopeNote: 'Este período pertence à 9ª série do Ensino Fundamental. Não ensine disciplinas separadas exclusivas do Ensino Médio (Biologia, Física, Química, Filosofia, Sociologia) nem conteúdos próprios do 1º, 2º ou 3º ano do Ensino Médio.',
         subjects: [
             {
                 name: 'Língua Portuguesa',
@@ -479,7 +479,7 @@ const CURRICULUM = {
                     'Ideias evolucionistas (Lamarck e Darwin) e biodiversidade',
                     'Composição do Sistema Solar e astronomia'
                 ],
-                boundaryNote: 'Aborde química, física e genética no nível introdutório do 9º ano, sem formalismo avançado do Ensino Médio.'
+                boundaryNote: 'Aborde química, física e genética no nível introdutório da 9ª série, sem formalismo avançado do Ensino Médio.'
             },
             {
                 name: 'História',
@@ -493,7 +493,7 @@ const CURRICULUM = {
                     'Ditadura militar no Brasil e redemocratização',
                     'Mundo contemporâneo e globalização'
                 ],
-                boundaryNote: 'Concentre-se nos séculos XX e XXI previstos para o 9º ano.'
+                boundaryNote: 'Concentre-se nos séculos XX e XXI previstos para a 9ª série.'
             },
             {
                 name: 'Geografia',
@@ -553,10 +553,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '1ª série do Ensino Médio': {
+    '1º ano do Ensino Médio': {
         level: 'Ensino Médio',
         skillSlug: '1-serie-em',
-        outOfScopeNote: 'Este período pertence à 1ª série do Ensino Médio. Não ensine como conteúdo desta série assuntos típicos da 2ª série (como óptica, termodinâmica, soluções químicas, matrizes ou Romantismo) nem da 3ª série (como eletrodinâmica, química orgânica, Modernismo ou revisão geral do ENEM), a menos que seja apenas um exemplo breve sem sair da aula atual.',
+        outOfScopeNote: 'Este período pertence ao 1º ano do Ensino Médio. Não ensine como conteúdo desta série assuntos típicos do 2º ano (como óptica, termodinâmica, soluções químicas, matrizes ou Romantismo) nem do 3º ano (como eletrodinâmica, química orgânica, Modernismo ou revisão geral do ENEM), a menos que seja apenas um exemplo breve sem sair da aula atual.',
         subjects: [
             {
                 name: 'Língua Portuguesa e Literatura',
@@ -592,7 +592,7 @@ const CURRICULUM = {
                     'Logaritmos e função logarítmica',
                     'Progressão aritmética (PA) e progressão geométrica (PG)'
                 ],
-                boundaryNote: 'NÃO misture trigonometria no ciclo, matrizes ou análise combinatória da 2ª série nem geometria analítica da 3ª série.'
+                boundaryNote: 'NÃO misture trigonometria no ciclo, matrizes ou análise combinatória do 2º ano nem geometria analítica do 3º ano.'
             },
             {
                 name: 'Biologia',
@@ -616,7 +616,7 @@ const CURRICULUM = {
                     'Trabalho, potência e energia mecânica',
                     'Quantidade de movimento, impulso e gravitação'
                 ],
-                boundaryNote: 'Mantenha o foco em mecânica clássica da 1ª série; termologia, óptica e eletricidade pertencem às séries seguintes.'
+                boundaryNote: 'Mantenha o foco em mecânica clássica do 1º ano; termologia, óptica e eletricidade pertencem às séries seguintes.'
             },
             {
                 name: 'Química',
@@ -628,7 +628,7 @@ const CURRICULUM = {
                     'Funções inorgânicas (ácidos, bases, sais e óxidos)',
                     'Reações químicas, balanceamento e estequiometria'
                 ],
-                boundaryNote: 'Mantenha o foco em Química Geral e Inorgânica da 1ª série; físico-química e orgânica pertencem à 2ª e 3ª séries.'
+                boundaryNote: 'Mantenha o foco em Química Geral e Inorgânica do 1º ano; físico-química e orgânica pertencem ao 2º e 3º anos.'
             },
             {
                 name: 'História',
@@ -719,10 +719,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '2ª série do Ensino Médio': {
+    '2º ano do Ensino Médio': {
         level: 'Ensino Médio',
         skillSlug: '2-serie-em',
-        outOfScopeNote: 'Este período pertence à 2ª série do Ensino Médio. Mantenha os conteúdos próprios da 2ª série, sem avançar para temas específicos da 3ª série (como eletrodinâmica, química orgânica, Modernismo brasileiro ou geometria analítica).',
+        outOfScopeNote: 'Este período pertence ao 2º ano do Ensino Médio. Mantenha os conteúdos próprios do 2º ano, sem avançar para temas específicos do 3º ano (como eletrodinâmica, química orgânica, Modernismo brasileiro ou geometria analítica).',
         subjects: [
             {
                 name: 'Língua Portuguesa e Literatura',
@@ -758,7 +758,7 @@ const CURRICULUM = {
                     'Probabilidade',
                     'Geometria espacial (prismas, pirâmides, cilindros, cones e esferas)'
                 ],
-                boundaryNote: 'Não misture geometria analítica (ponto, reta e circunferência) da 3ª série.'
+                boundaryNote: 'Não misture geometria analítica (ponto, reta e circunferência) do 3º ano.'
             },
             {
                 name: 'Biologia',
@@ -782,7 +782,7 @@ const CURRICULUM = {
                     'Óptica geométrica (reflexão, refração, espelhos e lentes)',
                     'Ondulatória e acústica'
                 ],
-                boundaryNote: 'Mantenha o foco em Termologia, Óptica e Ondulatória; eletrodinâmica e eletromagnetismo pertencem à 3ª série.'
+                boundaryNote: 'Mantenha o foco em Termologia, Óptica e Ondulatória; eletrodinâmica e eletromagnetismo pertencem ao 3º ano.'
             },
             {
                 name: 'Química',
@@ -795,7 +795,7 @@ const CURRICULUM = {
                     'Equilíbrio químico, pH e pOH',
                     'Eletroquímica (pilhas e eletrólise)'
                 ],
-                boundaryNote: 'Mantenha o foco em Físico-Química da 2ª série; Química Orgânica pertence à 3ª série.'
+                boundaryNote: 'Mantenha o foco em Físico-Química do 2º ano; Química Orgânica pertence ao 3º ano.'
             },
             {
                 name: 'História',
@@ -886,10 +886,10 @@ const CURRICULUM = {
             }
         ]
     },
-    '3ª série do Ensino Médio': {
+    '3º ano do Ensino Médio': {
         level: 'Ensino Médio',
         skillSlug: '3-serie-em',
-        outOfScopeNote: 'Este período pertence à 3ª série do Ensino Médio (conclusão do Ensino Médio e preparação para o ENEM). Priorize os conteúdos específicos da 3ª série listados na matéria atual.',
+        outOfScopeNote: 'Este período pertence ao 3º ano do Ensino Médio (conclusão do Ensino Médio e preparação para o ENEM). Priorize os conteúdos específicos do 3º ano listados na matéria atual.',
         subjects: [
             {
                 name: 'Língua Portuguesa e Literatura',
@@ -1049,220 +1049,6 @@ const CURRICULUM = {
     }
 };
 
-function normalizeDetectionText(text) {
-    return ' ' + String(text || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim() + ' ';
-}
-
-const DETECTION_STOPWORDS = new Set([
-    'para', 'como', 'sobre', 'entre', 'mais', 'menos', 'muito', 'pelo', 'pela',
-    'pelos', 'pelas', 'este', 'esta', 'esse', 'essa', 'isso', 'aqui', 'onde',
-    'quando', 'qual', 'quais', 'estou', 'estudando', 'aprendendo', 'aprender',
-    'aula', 'hoje', 'escola', 'materia', 'disciplina', 'professor', 'professora',
-    'duvida', 'revisao', 'integrada', 'analise', 'basica', 'geral', 'nocoes',
-    'introducao', 'temas', 'tema', 'parte', 'exames', 'enem', 'serie', 'fundamental',
-    'medio', 'ensino', 'obras', 'textos', 'texto'
-]);
-
-const PORTUGUESE_ALIAS_KEYWORDS = [
-    'lingua portuguesa', 'portugues', 'gramatica', 'oracao', 'oracoes', 'concordancia',
-    'crase', 'pontuacao', 'sintaxe', 'morfologia', 'interpretacao', 'genero textual',
-    'figura de linguagem', 'regencia', 'verbo', 'verbos', 'substantivo', 'adjetivo',
-    'sujeito', 'predicado', 'ortografia', 'acentuacao', 'literatura'
-];
-
-const SUBJECT_ALIAS_KEYWORDS = {
-    'Língua Portuguesa': PORTUGUESE_ALIAS_KEYWORDS,
-    'Língua Portuguesa e Literatura': PORTUGUESE_ALIAS_KEYWORDS,
-    'Matemática': ['matematica', 'equacao', 'equacoes', 'fracao', 'fracoes', 'porcentagem', 'juros', 'geometria', 'triangulo', 'triangulos', 'algebra', 'funcao', 'funcoes', 'trigonometria', 'seno', 'cosseno', 'probabilidade', 'estatistica', 'matriz', 'logaritmo', 'raiz quadrada', 'bhaskara', 'pitagoras', 'tales', 'polinomio', 'pa', 'pg', 'area', 'volume', 'calculo', 'regra de tres', 'tabuada', 'divisao', 'multiplicacao', 'potenciacao', 'radiciacao'],
-    'Ciências': ['ciencias', 'celula', 'celulas', 'sistema nervoso', 'endocrino', 'digestorio', 'respiratorio', 'circulatorio', 'atomo', 'tabela periodica', 'eletricidade', 'circuito eletrico', 'energia', 'genetica', 'hereditariedade', 'mendel', 'sistema solar', 'planeta', 'planetas', 'eclipse', 'fases da lua', 'ecologia', 'corpo humano', 'vacina', 'fotossintese', 'ondas', 'som', 'luz'],
-    'Física': ['fisica', 'cinematica', 'mru', 'mruv', 'leis de newton', 'newton', 'dinamica', 'velocidade', 'aceleracao', 'optica', 'espelho', 'lente', 'termodinamica', 'calorimetria', 'temperatura', 'eletromagnetismo', 'corrente eletrica', 'resistor', 'ohm', 'gravidade', 'gravitacao', 'impulso', 'trabalho mecanico'],
-    'Química': ['quimica', 'estequiometria', 'quimica organica', 'hidrocarboneto', 'hidrocarbonetos', 'ligacao quimica', 'ligacoes quimicas', 'ionica', 'covalente', 'acido', 'acidos', 'base', 'bases', 'oxido', 'molaridade', 'solucao', 'solucoes', 'reacao quimica', 'balanceamento', 'tabela periodica', 'eletroquimica', 'ph'],
-    'Biologia': ['biologia', 'citologia', 'dna', 'rna', 'mitose', 'meiose', 'sintese proteica', 'genetica', 'darwin', 'lamarck', 'evolucao', 'ecossistema', 'cadeia alimentar', 'botanica', 'zoologia', 'bacterias', 'virus', 'fungos', 'fisiologia humana'],
-    'História': ['historia', 'revolucao', 'imperio', 'republica', 'idade media', 'brasil colonia', 'vargas', 'era vargas', 'ditadura', 'independencia', 'descobrimento', 'dom pedro', 'primeira guerra', 'segunda guerra', 'guerra mundial', 'guerra fria', 'escravidao', 'abolicao', 'renascimento', 'iluminismo', 'feudalismo', 'antiguidade', 'revolucao francesa', 'revolucao industrial'],
-    'Geografia': ['geografia', 'cartografia', 'escala cartografica', 'relevo', 'clima', 'climatologia', 'bioma', 'biomas', 'globalizacao', 'urbanizacao', 'populacao', 'demografia', 'hidrografia', 'bacias hidrograficas', 'geopolitica', 'placas tectonicas', 'agropecuaria', 'continente', 'continentes', 'oceano', 'oceanos', 'mapa', 'mapas', 'vulcao', 'terremoto', 'capital'],
-    'Filosofia': ['filosofia', 'socrates', 'platao', 'aristoteles', 'kant', 'descartes', 'nietzsche', 'maquiavel', 'etica', 'epistemologia', 'logica', 'estetica', 'bioetica', 'pre socraticos', 'patristica', 'escolastica'],
-    'Sociologia': ['sociologia', 'durkheim', 'weber', 'marx', 'comte', 'etnocentrismo', 'relativismo cultural', 'desigualdade social', 'cidadania', 'industria cultural', 'estratificacao', 'movimentos sociais', 'socializacao'],
-    'Língua Inglesa': ['lingua inglesa', 'ingles', 'english', 'verb to be', 'simple past', 'present perfect', 'phrasal', 'false friends', 'cognatos', 'modal verbs', 'passive voice', 'traducao em ingles'],
-    'Língua Espanhola': ['lingua espanhola', 'espanhol', 'spanish', 'espanol', 'hispanicas', 'falsos cognatos', 'heterogenericos', 'acentuacion'],
-    'Arte': ['arte', 'artes', 'pintura', 'escultura', 'teatro', 'musica', 'barroco', 'modernismo', 'semana de 22', 'arte urbana', 'danca contemporanea', 'vanguardas'],
-    'Educação Física': ['educacao fisica', 'ed fisica', 'esporte', 'esportes', 'atletismo', 'ginastica', 'futsal', 'volei', 'basquete', 'handebol', 'lazer', 'praticas corporais', 'sedentarismo', 'qualidade de vida'],
-    'Redação': ['redacao', 'dissertativo', 'dissertacao', 'proposta de intervencao', 'repertorio sociocultural', 'tese', 'argumentacao', 'competencias do enem']
-};
-
-const PORTUGUESE_NARRATIVE_HISTORY_PHRASES = [
-    'historia do texto',
-    'historia do livro',
-    'historia do conto',
-    'historia da narrativa',
-    'historia em quadrinhos',
-    'contar uma historia',
-    'essa historia'
-];
-
-function scoreSubjectsForGrade(gradeData, text, suppressNarrativeHistory) {
-    let normalized = normalizeDetectionText(text);
-    if (suppressNarrativeHistory) {
-        for (const phrase of PORTUGUESE_NARRATIVE_HISTORY_PHRASES) {
-            normalized = normalized.replace(new RegExp(` ${phrase} `, 'g'), ' ');
-        }
-    }
-    const hasEdFisicaPhrase = normalized.includes(' educacao fisica ') || normalized.includes(' ed fisica ');
-    const normalizedWithoutEdFisica = hasEdFisicaPhrase
-        ? normalized.replace(/ educacao fisica /g, ' ').replace(/ ed fisica /g, ' ')
-        : normalized;
-
-    const scored = [];
-    for (let sIdx = 0; sIdx < gradeData.subjects.length; sIdx++) {
-        const subj = gradeData.subjects[sIdx];
-        const normalizedName = normalizeDetectionText(subj.name).trim();
-        const haystack = subj.name === 'Física' ? normalizedWithoutEdFisica : normalized;
-        let score = 0;
-
-        if (haystack.includes(` ${normalizedName} `)) {
-            score += 25;
-        }
-
-        const aliases = SUBJECT_ALIAS_KEYWORDS[subj.name] || [];
-        for (const alias of aliases) {
-            if (alias === 'fisica' && hasEdFisicaPhrase && !normalizedWithoutEdFisica.includes(' fisica ')) {
-                continue;
-            }
-            if (haystack.includes(` ${alias} `)) {
-                score += alias.includes(' ') ? 16 : 11;
-            }
-        }
-
-        let topLesson = '';
-        let topLessonHits = 0;
-        for (const lesson of subj.lessons) {
-            const lessonNorm = normalizeDetectionText(lesson).trim();
-            if (!lessonNorm) continue;
-            if (haystack.includes(` ${lessonNorm} `)) {
-                score += 18;
-                topLesson = lesson;
-                topLessonHits = Math.max(topLessonHits, 3);
-                continue;
-            }
-            const tokens = lessonNorm.split(' ').filter(t => t.length >= 4 && !DETECTION_STOPWORDS.has(t));
-            let hits = 0;
-            for (const token of tokens) {
-                if (haystack.includes(` ${token} `)) {
-                    hits++;
-                }
-            }
-            if (hits > 0) {
-                score += hits * 4;
-                if (hits > topLessonHits) {
-                    topLessonHits = hits;
-                    topLesson = lesson;
-                }
-            }
-        }
-
-        scored.push({
-            subjectIndex: sIdx,
-            subjectData: subj,
-            score,
-            matchedLesson: topLesson
-        });
-    }
-    return scored;
-}
-
-function detectSubjectForGrade(grade, text) {
-    const gradeData = getGradeData(grade);
-    if (!gradeData || typeof text !== 'string' || !text.trim()) {
-        return { matched: false, score: 0, subjectIndex: -1, subjectData: null, matchedLesson: '' };
-    }
-
-    const scored = scoreSubjectsForGrade(gradeData, text, false);
-    let best = null;
-    for (const item of scored) {
-        if (!best || item.score > best.score) {
-            best = item;
-        }
-    }
-
-    if (!best || best.score < 6) {
-        return { matched: false, score: 0, subjectIndex: -1, subjectData: null, matchedLesson: '' };
-    }
-
-    return {
-        matched: true,
-        score: best.score,
-        subjectIndex: best.subjectIndex,
-        subjectData: best.subjectData,
-        matchedLesson: best.matchedLesson
-    };
-}
-
-function detectSubjectSwitchForGrade(grade, currentSubjectName, text) {
-    const gradeData = getGradeData(grade);
-    if (!gradeData || typeof currentSubjectName !== 'string' || !currentSubjectName.trim()
-        || typeof text !== 'string' || !text.trim()) {
-        return { switched: false };
-    }
-    const trimmedCurrent = currentSubjectName.trim();
-    const suppressNarrative = trimmedCurrent === 'Língua Portuguesa'
-        || trimmedCurrent === 'Língua Portuguesa e Literatura';
-    const scored = scoreSubjectsForGrade(gradeData, text, suppressNarrative);
-
-    let currentScore = 0;
-    let best = null;
-    for (const item of scored) {
-        if (item.subjectData.name === trimmedCurrent) {
-            currentScore = item.score;
-        }
-        if (!best || item.score > best.score) {
-            best = item;
-        }
-    }
-
-    if (!best || best.score < 11 || best.subjectData.name === trimmedCurrent) {
-        return { switched: false };
-    }
-    if (currentScore > 0 && best.score < currentScore + 12) {
-        return { switched: false };
-    }
-
-    return {
-        switched: true,
-        fromSubject: trimmedCurrent,
-        subjectIndex: best.subjectIndex,
-        subjectData: best.subjectData,
-        matchedLesson: best.matchedLesson,
-        score: best.score
-    };
-}
-
-const PERMANENT_SWITCH_PHRASES = [
-    'mudar para',
-    'trocar para',
-    'troca para',
-    'mudar de materia',
-    'trocar de materia',
-    'mudar de aula',
-    'trocar de aula',
-    'quero estudar',
-    'vamos estudar',
-    'quero aula de',
-    'me da aula de',
-    'agora quero',
-    'abrir aula de',
-    'passar para'
-];
-
-function isExplicitPermanentSubjectSwitch(text) {
-    if (typeof text !== 'string' || !text.trim()) return false;
-    const normalized = normalizeDetectionText(text);
-    return PERMANENT_SWITCH_PHRASES.some(phrase => normalized.includes(` ${phrase} `));
-}
-
 function getGrades() {
     return GRADES.slice();
 }
@@ -1318,7 +1104,4 @@ module.exports = {
     getGradeData,
     getSubjectData,
     getPublicCurriculum,
-    detectSubjectForGrade,
-    detectSubjectSwitchForGrade,
-    isExplicitPermanentSubjectSwitch
 };

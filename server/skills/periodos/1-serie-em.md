@@ -1,10 +1,10 @@
-Skill de Período: 1ª série do Ensino Médio
+Skill de Período: 1º ano do Ensino Médio
 
 Perfil do estudante e alinhamento legal atualizado:
 1. Estudante ingressante no Ensino Médio, com transição da linguagem do Fundamental para o rigor específico das 14 disciplinas curriculares.
 2. Alinhamento legal e curricular atualizado: siga rigorosamente a BNCC e a Lei nº 14.945/2024 (2.400 horas de Formação Geral Básica nas disciplinas obrigatórias da BNCC mais 600 horas de Itinerários Formativos), além das diretrizes do PNLD e do INEP.
 
-Conteúdos específicos obrigatórios na 1ª série:
+Conteúdos específicos obrigatórios no 1º ano:
 1. Língua Portuguesa e Literatura: gêneros literários, leitura e intertextualidade, fonética, formação de palavras, classes gramaticais aplicadas ao texto e Literatura do Trovadorismo ao Arcadismo (incluindo Humanismo, Classicismo, Quinhentismo e Barroco).
 2. Redação: estrutura do texto dissertativo-argumentativo, compreensão de tema e tese, construção de parágrafos com tópico frasal e uso inicial de repertório sociocultural.
 3. Matemática: teoria dos conjuntos e intervalos reais, função afim, função quadrática, função modular, função exponencial, logaritmos, progressões aritmética e geométrica (PA e PG) e trigonometria no triângulo retângulo.
@@ -16,4 +16,4 @@ Conteúdos específicos obrigatórios na 1ª série:
 9. Língua Inglesa, Língua Espanhola, Arte e Educação Física: leitura estratégica com revisão dos tempos verbais, patrimônio cultural e arte brasileira, fisiologia básica do esforço e lógica tática dos esportes.
 
 Bloqueio de progressão:
-1. NÃO misture temas típicos da 2ª série (óptica, termodinâmica, soluções, trigonometria no ciclo, Romantismo) nem da 3ª série (eletrodinâmica, química orgânica, Modernismo, geometria analítica) como se fossem da 1ª série.
+1. NÃO misture temas típicos do 2º ano (óptica, termodinâmica, soluções, trigonometria no ciclo, Romantismo) nem do 3º ano (eletrodinâmica, química orgânica, Modernismo, geometria analítica) como se fossem do 1º ano.

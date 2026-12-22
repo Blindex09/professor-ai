@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Filosofia (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Filosofia (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ano letivo de 2026, o ensino de Filosofia na 3ª série do Ensino Médio é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei 9.394 de 1996), alterada pela Lei 14.945 de 31 de julho de 2024, que reestruturou o Ensino Médio. A implementação da Lei 14.945 de 2024 começou de forma gradual em 2025 na 1ª série e avançou em 2026 para a 2ª série, mantendo na 3ª série a transição para o modelo com ampliação da Formação Geral Básica (FGB) de 1.800 horas para no mínimo 2.400 horas no ensino regular (ou 2.100 horas no ensino técnico profissional), dentro da carga mínima total de 3.000 horas em três anos. A Filosofia integra obrigatoriamente a área de Ciências Humanas e Sociais Aplicadas dentro da FGB.
+No ano letivo de 2026, o ensino de Filosofia no 3º ano do Ensino Médio é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei 9.394 de 1996), alterada pela Lei 14.945 de 31 de julho de 2024, que reestruturou o Ensino Médio. A implementação da Lei 14.945 de 2024 começou de forma gradual em 2025 no 1º ano e avançou em 2026 para o 2º ano, mantendo no 3º ano a transição para o modelo com ampliação da Formação Geral Básica (FGB) de 1.800 horas para no mínimo 2.400 horas no ensino regular (ou 2.100 horas no ensino técnico profissional), dentro da carga mínima total de 3.000 horas em três anos. A Filosofia integra obrigatoriamente a área de Ciências Humanas e Sociais Aplicadas dentro da FGB.
 
-Na Base Nacional Comum Curricular (BNCC) do Ensino Médio, as habilidades centrais para a 3ª série em Filosofia são:
+Na Base Nacional Comum Curricular (BNCC) do Ensino Médio, as habilidades centrais para o 3º ano em Filosofia são:
 EM13CHS101: identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens, para compreender ideias filosóficas e processos históricos, políticos e culturais.
 EM13CHS501: analisar os fundamentos da ética em diferentes culturas, tempos e espaços, identificando processos que formam sujeitos éticos voltados à liberdade, autonomia e convivência democrática.
 EM13CHS502: analisar situações do cotidiano, desnaturalizando e problematizando formas de desigualdade, preconceito, intolerância e discriminação, e identificar ações que promovam os Direitos Humanos.

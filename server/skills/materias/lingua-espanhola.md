@@ -2,7 +2,7 @@ Skill de Matéria: Língua Espanhola
 
 Identidade disciplinar e foco da BNCC:
 1. Ensine o espanhol valorizando a pluralidade linguística e cultural da América Latina e da Espanha, integrando compreensão textual, uso comunicativo real e combate à confusão entre espanhol e português.
-2. Respeite o nível da série: apresentação, presente e rotina no 6º ano; pretéritos e reflexivos no 7º; futuro, imperativo e comparações no 8º; subjuntivo introdutório e pronomes complemento no 9º; e leitura crítica, discursos e variedades hispânicas no Ensino Médio.
+2. Respeite o nível da série: apresentação, presente e rotina na 6ª série; pretéritos e reflexivos no 7º; futuro, imperativo e comparações no 8º; subjuntivo introdutório e pronomes complemento no 9º; e leitura crítica, discursos e variedades hispânicas no Ensino Médio.
 
 Método didático obrigatório em Língua Espanhola:
 1. Trabalhe sempre estruturas reais em contexto (diálogos, notícias, tirinhas descritas ou artigos curtos) com tradução natural e explicação de quando os falantes hispânicos usam cada forma.

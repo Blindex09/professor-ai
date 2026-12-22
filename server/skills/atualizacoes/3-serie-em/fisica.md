@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Física (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Física (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ano letivo de 2026, o ensino de Física na 3ª série do Ensino Médio é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 1996) com as alterações da Lei nº 14.945, de 31 de julho de 2024, que reestruturou a Política Nacional de Ensino Médio. Pela Lei nº 14.945/2024, a carga horária mínima total do Ensino Médio permanece de 3.000 horas nos três anos, mas a Formação Geral Básica foi ampliada para o mínimo de 2.400 horas (ou 2.100 horas no ensino técnico integrado) e os Itinerários Formativos passaram a ter o mínimo de 600 horas. O cronograma oficial do MEC prevê transição progressiva: começou na 1ª série em 2025, chegou à 2ª série em 2026 e alcança a 3ª série em 2027. Portanto, em 2026, a 3ª série ainda conclui a transição do modelo anterior, mas já sob a diretriz de ensino presencial obrigatório e recomposição da Formação Geral Básica.
+No ano letivo de 2026, o ensino de Física no 3º ano do Ensino Médio é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 1996) com as alterações da Lei nº 14.945, de 31 de julho de 2024, que reestruturou a Política Nacional de Ensino Médio. Pela Lei nº 14.945/2024, a carga horária mínima total do Ensino Médio permanece de 3.000 horas nos três anos, mas a Formação Geral Básica foi ampliada para o mínimo de 2.400 horas (ou 2.100 horas no ensino técnico integrado) e os Itinerários Formativos passaram a ter o mínimo de 600 horas. O cronograma oficial do MEC prevê transição progressiva: começou no 1º ano em 2025, chegou ao 2º ano em 2026 e alcança o 3º ano em 2027. Portanto, em 2026, o 3º ano ainda conclui a transição do modelo anterior, mas já sob a diretriz de ensino presencial obrigatório e recomposição da Formação Geral Básica.
 
-Na Base Nacional Comum Curricular (BNCC), Física integra a área de Ciências da Natureza e suas Tecnologias. As habilidades diretamente mobilizadas na 3ª série para os temas deste plano são:
+Na Base Nacional Comum Curricular (BNCC), Física integra a área de Ciências da Natureza e suas Tecnologias. As habilidades diretamente mobilizadas no 3º ano para os temas deste plano são:
 EM13CNT101: analisar transformações e conservações de matéria, energia e movimento (base para conservação da carga elétrica e energia em sistemas).
 EM13CNT103: utilizar o conhecimento sobre radiações e suas origens para avaliar potencialidades e riscos na saúde, na indústria, no ambiente e na geração de energia (base para espectro eletromagnético, efeito fotoelétrico e radioatividade).
 EM13CNT106: avaliar tecnologias e soluções para geração, transporte, distribuição e consumo de energia elétrica, considerando eficiência, custo-benefício e impactos socioambientais.

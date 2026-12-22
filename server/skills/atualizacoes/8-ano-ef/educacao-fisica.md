@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Educação Física (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Educação Física (8ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Educação Física no 8º ano do Ensino Fundamental é componente curricular obrigatório em toda a Educação Básica, conforme a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996, artigo 26, parágrafo 3º, com redação dada pela Lei nº 10.793 de 2003). A lei prevê dispensa da prática física apenas em casos específicos, como jornada de trabalho igual ou superior a 6 horas, maiores de 30 anos, prestadores de serviço militar, pessoas com prole ou amparadas pelo Decreto-Lei nº 1.044 de 1969 por motivo de saúde, mantendo-se a obrigatoriedade da matrícula e do estudo teórico. A docência na Educação Básica exige profissional com Licenciatura Plena em Educação Física.
+A Educação Física na 8ª série do Ensino Fundamental é componente curricular obrigatório em toda a Educação Básica, conforme a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996, artigo 26, parágrafo 3º, com redação dada pela Lei nº 10.793 de 2003). A lei prevê dispensa da prática física apenas em casos específicos, como jornada de trabalho igual ou superior a 6 horas, maiores de 30 anos, prestadores de serviço militar, pessoas com prole ou amparadas pelo Decreto-Lei nº 1.044 de 1969 por motivo de saúde, mantendo-se a obrigatoriedade da matrícula e do estudo teórico. A docência na Educação Básica exige profissional com Licenciatura Plena em Educação Física.
 
-Na Base Nacional Comum Curricular (BNCC), o 8º ano integra o bloco do 8º e 9º ano na área de Linguagens. As habilidades oficiais incluem:
+Na Base Nacional Comum Curricular (BNCC), a 8ª série integra o bloco da 8ª e 9ª série na área de Linguagens. As habilidades oficiais incluem:
 EF89EF01: Experimentar diferentes papéis (jogador, árbitro e técnico) e fruir os esportes de rede/parede, campo e taco, invasão e combate, valorizando o trabalho coletivo e o protagonismo.
 EF89EF02: Praticar um ou mais esportes de rede/parede, campo e taco, invasão e combate oferecidos pela escola, usando habilidades técnico-táticas básicas.
 Além dos esportes, a BNCC organiza o bloco em Ginásticas (de condicionamento físico e de conscientização corporal), Práticas Corporais de Aventura (urbanas e na natureza) e conhecimentos sobre saúde, qualidade de vida e análise crítica dos padrões corporais.

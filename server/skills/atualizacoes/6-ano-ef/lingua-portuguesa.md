@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Língua Portuguesa (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Portuguesa (6ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Língua Portuguesa no 6º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). No 6º ano, o currículo marca a transição dos Anos Iniciais para os Anos Finais, com foco na abordagem enunciativo-discursiva: o texto é a unidade central de trabalho e a gramática é ensinada de forma reflexiva e contextualizada.
+O ensino de Língua Portuguesa na 6ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Na 6ª série, o currículo marca a transição dos Anos Iniciais para os Anos Finais, com foco na abordagem enunciativo-discursiva: o texto é a unidade central de trabalho e a gramática é ensinada de forma reflexiva e contextualizada.
 
-As habilidades da BNCC para esta série dividem-se em exclusivas do 6º ano (código EF06LP) e compartilhadas no ciclo (códigos EF67LP para 6º e 7º anos, e EF69LP para 6º ao 9º ano). Entre as principais para os tópicos da grade estão:
+As habilidades da BNCC para esta série dividem-se em exclusivas da 6ª série (código EF06LP) e compartilhadas no ciclo (códigos EF67LP para 6ª e 7ª séries, e EF69LP para 6ª à 9ª série). Entre as principais para os tópicos da grade estão:
 EF06LP04: analisar a função e as flexões de substantivos, adjetivos e verbos nos modos Indicativo, Subjuntivo e Imperativo (afirmativo e negativo).
 EF06LP05: identificar os efeitos de sentido dos modos verbais, considerando o gênero textual e a intenção comunicativa.
 EF06LP06: empregar adequadamente as regras de concordância nominal e verbal (sujeito simples e composto).
@@ -19,7 +19,7 @@ EF69LP07: produzir textos em diferentes gêneros considerando adequação ao con
 
 No âmbito da legislação e das políticas recentes do MEC:
 A Lei nº 15.100, de 13 de janeiro de 2025, regulamentada pelo Decreto nº 12.385/2025, proibiu o uso de aparelhos eletrônicos portáteis pessoais (como celulares) por estudantes durante aulas, recreios e intervalos nas escolas públicas e privadas, prevendo exceções para fins estritamente pedagógicos orientados pelo professor e para acessibilidade ou condições de saúde. Em Língua Portuguesa, isso reforçou o papel da leitura mediada e do letramento digital crítico sem dispersão.
-O Programa Nacional do Livro e do Material Didático (PNLD), gerido pelo MEC e pelo FNDE, mantém ciclos de obras didáticas e literárias (PNLD Literário, Categoria 1 para 6º e 7º anos) alinhados à BNCC.
+O Programa Nacional do Livro e do Material Didático (PNLD), gerido pelo MEC e pelo FNDE, mantém ciclos de obras didáticas e literárias (PNLD Literário, Categoria 1 para 6ª e 7ª séries) alinhados à BNCC.
 A Academia Brasileira de Letras (ABL) segue como referência normativa para a ortografia oficial (Acordo Ortográfico da Língua Portuguesa e Vocabulário Ortográfico da Língua Portuguesa, o VOLP).
 
 2. Plano de ensino e conteúdo exato por tópico da grade

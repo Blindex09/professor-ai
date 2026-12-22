@@ -14,7 +14,7 @@ public class LessonHistoryStoreTest {
     public void recordsDeduplicateKeepNewestFirstAndRoundTripJson() {
         List<LessonHistoryStore.LessonRecord> list = Collections.emptyList();
         list = LessonHistoryStore.record(list, new LessonHistoryStore.LessonRecord(
-            1, // 9º ano EF
+            1, // 9ª série EF
             1, // Matemática
             "Matemática",
             "Teorema de Pitágoras",
@@ -63,7 +63,7 @@ public class LessonHistoryStoreTest {
     public void searchIsolatesCurrentGradeAndIgnoresAccentsOrCase() {
         List<LessonHistoryStore.LessonRecord> list = Collections.emptyList();
         list = LessonHistoryStore.record(list, new LessonHistoryStore.LessonRecord(
-            4, // 9º ano EF
+            4, // 9ª série EF
             1, // Matemática
             "Matemática",
             "Equações do 2º grau (Bhaskara e soma e produto)",
@@ -74,7 +74,7 @@ public class LessonHistoryStoreTest {
             1000L
         ));
         list = LessonHistoryStore.record(list, new LessonHistoryStore.LessonRecord(
-            5, // 1ª série EM
+            5, // 1º ano EM
             4, // Física
             "Física",
             "Leis de Newton",
@@ -89,17 +89,20 @@ public class LessonHistoryStoreTest {
         assertEquals(1, grade9All.size());
         assertEquals("Matemática", grade9All.get(0).subjectName);
 
-        // Accent-insensitive and case-insensitive match in 9º ano
+        // Accent-insensitive and case-insensitive match in 9ª série
         List<LessonHistoryStore.LessonRecord> deltaMatches = LessonHistoryStore.search(list, 4, "equacoes");
         assertEquals(1, deltaMatches.size());
 
-        // Seeking Física or Química while in 9º ano returns zero results from history or curriculum
+        // Seeking Física or Química while in 9ª série returns zero results from history or curriculum
         assertEquals(0, LessonHistoryStore.search(list, 4, "Newton").size());
-        assertEquals(0, LessonHistoryStore.searchCurriculum(4, "Física").size());
+        // A busca é literal: na 9ª série "Física" só encontra Educação Física
+        for (LessonHistoryStore.CurriculumMatch m : LessonHistoryStore.searchCurriculum(4, "Física")) {
+            assertEquals("Educação Física", m.subjectName);
+        }
         assertEquals(0, LessonHistoryStore.searchCurriculum(4, "Química").size());
         assertTrue(LessonHistoryStore.searchCurriculum(5, "Física").size() > 0);
 
-        // Educação Física IS present in 9º ano curriculum search
+        // Educação Física IS present in 9ª série curriculum search
         List<LessonHistoryStore.CurriculumMatch> edFisica = LessonHistoryStore.searchCurriculum(4, "educacao fisica");
         assertTrue(edFisica.size() > 0);
         assertEquals("Educação Física", edFisica.get(0).subjectName);

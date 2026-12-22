@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Língua Inglesa (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Inglesa (9ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Língua Inglesa no 9º ano do Ensino Fundamental é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996), alterada pela Lei nº 13.415 de 2017, cujo artigo 26, parágrafo 5º, estabelece a oferta obrigatória da língua inglesa a partir do 6º ano. A Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2 de 22 de dezembro de 2017, define o inglês como língua franca, ou seja, idioma de comunicação global e intercultural, e não mais apenas como língua de um país nativo específico.
+O ensino de Língua Inglesa na 9ª série do Ensino Fundamental é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996), alterada pela Lei nº 13.415 de 2017, cujo artigo 26, parágrafo 5º, estabelece a oferta obrigatória da língua inglesa a partir da 6ª série. A Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2 de 22 de dezembro de 2017, define o inglês como língua franca, ou seja, idioma de comunicação global e intercultural, e não mais apenas como língua de um país nativo específico.
 
 Para o ano letivo de 2026, seguem vigentes nos Anos Finais do Ensino Fundamental as coleções do Programa Nacional do Livro e do Material Didático (PNLD 2024), que contemplam livros impressos, digitais e recursos educacionais digitais alinhados à BNCC e ao nível A2 do Quadro Europeu Comum de Referência para Línguas (CEFR).
 
-As principais habilidades da BNCC para o 9º ano diretamente ligadas aos tópicos desta grade são:
+As principais habilidades da BNCC para a 9ª série diretamente ligadas aos tópicos desta grade são:
 EF09LI05: identificar recursos de persuasão (escolha e jogo de palavras, uso de cores e imagens, tamanho de letras) em textos publicitários e de propaganda.
 EF09LI06: distinguir fatos de opiniões em textos argumentativos da esfera jornalística.
 EF09LI07: identificar argumentos principais e as evidências ou exemplos que os sustentam.

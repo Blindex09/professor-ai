@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Língua Espanhola (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Espanhola (8ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No Brasil, a oferta de Língua Espanhola no 8º ano do Ensino Fundamental é regulada pela Lei de Diretrizes e Bases da Educação Nacional (Lei 9.394 de 1996). Pela redação atual do artigo 26, parágrafo 5º, dada pela Lei 13.415 de 2017, a língua estrangeira obrigatória a partir do 6º ano do Ensino Fundamental é a Língua Inglesa. A Língua Espanhola pode ser ofertada em caráter optativo, na parte diversificada do currículo ou por força de leis e currículos estaduais e municipais próprios.
+No Brasil, a oferta de Língua Espanhola na 8ª série do Ensino Fundamental é regulada pela Lei de Diretrizes e Bases da Educação Nacional (Lei 9.394 de 1996). Pela redação atual do artigo 26, parágrafo 5º, dada pela Lei 13.415 de 2017, a língua estrangeira obrigatória a partir da 6ª série do Ensino Fundamental é a Língua Inglesa. A Língua Espanhola pode ser ofertada em caráter optativo, na parte diversificada do currículo ou por força de leis e currículos estaduais e municipais próprios.
 
-Na Base Nacional Comum Curricular (BNCC), homologada em 2017, não existem códigos de habilidades federais específicos para a Língua Espanhola nos Anos Finais do Ensino Fundamental. Os códigos do 8º ano para língua estrangeira na BNCC pertencem à Língua Inglesa (série EF08LI). Quando as redes estaduais e municipais ofertam o espanhol no 8º ano, elas utilizam currículos locais alinhados à estrutura da BNCC de Linguagens, trabalhando os eixos de oralidade, leitura, escrita, conhecimentos linguísticos e dimensão intercultural.
+Na Base Nacional Comum Curricular (BNCC), homologada em 2017, não existem códigos de habilidades federais específicos para a Língua Espanhola nos Anos Finais do Ensino Fundamental. Os códigos da 8ª série para língua estrangeira na BNCC pertencem à Língua Inglesa (série EF08LI). Quando as redes estaduais e municipais ofertam o espanhol na 8ª série, elas utilizam currículos locais alinhados à estrutura da BNCC de Linguagens, trabalhando os eixos de oralidade, leitura, escrita, conhecimentos linguísticos e dimensão intercultural.
 
 No Programa Nacional do Livro e do Material Didático (PNLD) do MEC e do FNDE, os ciclos de 2024 e 2025 concentraram o espanhol principalmente no Ensino Médio e na Educação de Jovens e Adultos, além de obras complementares. Já nos editais mais recentes voltados aos Anos Finais do Ensino Fundamental, com vigência prevista para o ciclo 2028 a 2031 e tramitação iniciada em 2026, a Língua Espanhola passou a integrar formalmente a lista de componentes estruturados do edital, com foco em abordagem sociointeracionista, gêneros discursivos latino-americanos e integração de áudios digitais.
 
@@ -111,7 +111,7 @@ Tópico 4: Leitura e compreensão de textos curtos em espanhol
 Aula 1: Estratégias de leitura, cognatos e falsos cognatos
 Objetivo: Utilizar palavras parecidas com o português para compreender textos, evitando armadilhas de falsos cognatos.
 Conceitos-chave: Cognatos (palavras com mesma origem e sentido) e falsos cognatos (heterossemânticos).
-Definições e formas corretas: Cognatos comuns: importante, música, familia, estudiante, problema. Falsos cognatos essenciais para o 8º ano: embarazada (grávida, não envergonhada), exquisito (delicioso ou refinado, não estranho), vaso (copo, não vaso de plantas), escritorio (escrivaninha, não escritório), apellido (sobrenome, não apelido), rato (momento curto, não animal).
+Definições e formas corretas: Cognatos comuns: importante, música, familia, estudiante, problema. Falsos cognatos essenciais para a 8ª série: embarazada (grávida, não envergonhada), exquisito (delicioso ou refinado, não estranho), vaso (copo, não vaso de plantas), escritorio (escrivaninha, não escritório), apellido (sobrenome, não apelido), rato (momento curto, não animal).
 Exemplo resolvido: Mi apellido es Silva y tomé un vaso de agua en el escritorio.
 O que cobrar no exercício: Identificar o sentido real de frases com falsos cognatos sem tradução literal equivocada.
 Erros mais comuns dos alunos: Traduzir "apellido" como apelido e "rato" como rato animal.

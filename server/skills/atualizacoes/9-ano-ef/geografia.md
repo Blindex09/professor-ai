@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Geografia (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Geografia (9ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A base legal vigente para o 9º ano do Ensino Fundamental em Geografia é a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP número 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996). Também são obrigatórias as Leis número 10.639 de 2003 e número 11.645 de 2008, que determinam o ensino da história e cultura afro-brasileira, africana e indígena, além da Lei número 9.795 de 1999, que institui a Política Nacional de Educação Ambiental.
+A base legal vigente para a 9ª série do Ensino Fundamental em Geografia é a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP número 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996). Também são obrigatórias as Leis número 10.639 de 2003 e número 11.645 de 2008, que determinam o ensino da história e cultura afro-brasileira, africana e indígena, além da Lei número 9.795 de 1999, que institui a Política Nacional de Educação Ambiental.
 
 No âmbito do Ministério da Educação (MEC) e do Fundo Nacional de Desenvolvimento da Educação (FNDE), vigora em 2026 o ciclo do Programa Nacional do Livro e do Material Didático (PNLD) 2024 a 2027 para os Anos Finais do Ensino Fundamental. A atualização desse ciclo consolidou os Livros Digitais-Interativos e os Recursos Educacionais Digitais (REDs), integrando cartografia digital e dados socioambientais atualizados ao material impresso.
 
-As habilidades da BNCC específicas de Geografia para o 9º ano abrangem os códigos EF09GE01 a EF09GE18. Entre as principais para esta grade estão: EF09GE01 (hegemonia europeia na economia, política e cultura), EF09GE02 (corporações internacionais e organizações econômicas mundiais), EF09GE05 (globalização e mundialização), EF09GE10 (impactos da industrialização na produção e circulação), EF09GE14 (elaboração e interpretação de gráficos, mapas temáticos, croquis e anamorfoses geográficas) e EF09GE18 (cadeias industriais, recursos naturais e matrizes energéticas na Europa, Ásia e Oceania).
+As habilidades da BNCC específicas de Geografia para a 9ª série abrangem os códigos EF09GE01 a EF09GE18. Entre as principais para esta grade estão: EF09GE01 (hegemonia europeia na economia, política e cultura), EF09GE02 (corporações internacionais e organizações econômicas mundiais), EF09GE05 (globalização e mundialização), EF09GE10 (impactos da industrialização na produção e circulação), EF09GE14 (elaboração e interpretação de gráficos, mapas temáticos, croquis e anamorfoses geográficas) e EF09GE18 (cadeias industriais, recursos naturais e matrizes energéticas na Europa, Ásia e Oceania).
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

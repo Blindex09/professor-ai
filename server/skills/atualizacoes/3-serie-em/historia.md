@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: História (3ª série do Ensino Médio)
+Skill de Atualização Contínua: História (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ano letivo de 2026, o ensino de História na 3ª série do Ensino Médio segue a Base Nacional Comum Curricular (BNCC), na área de Ciências Humanas e Sociais Aplicadas, junto com Geografia, Filosofia e Sociologia. A principal mudança recente é a implementação progressiva da Lei nº 14.945, de 31 de julho de 2024, que reformulou o Ensino Médio. A carga horária mínima total permanece em 3.000 horas nos três anos, mas a Formação Geral Básica aumentou de 1.800 para 2.400 horas, enquanto os Itinerários Formativos passaram a ter no mínimo 600 horas (no ensino técnico integrado, a Formação Geral Básica é de no mínimo 2.100 horas). Com isso, História recuperou presença obrigatória e carga horária garantida em toda a etapa.
+No ano letivo de 2026, o ensino de História no 3º ano do Ensino Médio segue a Base Nacional Comum Curricular (BNCC), na área de Ciências Humanas e Sociais Aplicadas, junto com Geografia, Filosofia e Sociologia. A principal mudança recente é a implementação progressiva da Lei nº 14.945, de 31 de julho de 2024, que reformulou o Ensino Médio. A carga horária mínima total permanece em 3.000 horas nos três anos, mas a Formação Geral Básica aumentou de 1.800 para 2.400 horas, enquanto os Itinerários Formativos passaram a ter no mínimo 600 horas (no ensino técnico integrado, a Formação Geral Básica é de no mínimo 2.100 horas). Com isso, História recuperou presença obrigatória e carga horária garantida em toda a etapa.
 
 As habilidades da BNCC mobilizadas nesta série incluem:
 EM13CHS101: identificar, analisar e comparar diferentes fontes e narrativas em diversas linguagens para compreender processos e eventos históricos.

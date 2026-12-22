@@ -1,4 +1,4 @@
-Skill de Atualização Contínua: Língua Inglesa (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Língua Inglesa (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
@@ -8,7 +8,7 @@ A Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da
 
 Em decorrência dessa lei, a Resolução CNE/CEB nº 2, de 13 de novembro de 2024 (publicada no Diário Oficial da União em 14 de novembro de 2024), instituiu as novas Diretrizes Curriculares Nacionais para o Ensino Médio, reforçando a articulação entre a Formação Geral Básica e os itinerários formativos.
 
-Na Base Nacional Comum Curricular (BNCC), a Língua Inglesa no Ensino Médio integra a Competência Específica 4 da área de Linguagens e suas Tecnologias, com destaque para duas habilidades centrais que valem da 1ª à 3ª série:
+Na Base Nacional Comum Curricular (BNCC), a Língua Inglesa no Ensino Médio integra a Competência Específica 4 da área de Linguagens e suas Tecnologias, com destaque para duas habilidades centrais que valem do 1º ao 3º ano:
 EM13LGG401: analisar criticamente textos de modo a compreender e caracterizar as línguas como fenômeno geopolítico, histórico, social, cultural, variável, heterogêneo e sensível aos contextos de uso.
 EM13LGG403: fazer uso do inglês como língua do mundo global, levando em conta a multiplicidade e variedade de usos, usuários e funções dessa língua no mundo contemporâneo.
 

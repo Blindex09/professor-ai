@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: História (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: História (9ª série do Ensino Fundamental)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Base Nacional Comum Curricular (BNCC) permanece como referência nacional obrigatória para História no 9º ano do Ensino Fundamental, abrangendo as habilidades EF09HI01 a EF09HI36. Essas habilidades cobrem da emergência da República no Brasil até os processos do mundo contemporâneo no século XXI, incluindo os sete tópicos da grade do aplicativo.
+A Base Nacional Comum Curricular (BNCC) permanece como referência nacional obrigatória para História na 9ª série do Ensino Fundamental, abrangendo as habilidades EF09HI01 a EF09HI36. Essas habilidades cobrem da emergência da República no Brasil até os processos do mundo contemporâneo no século XXI, incluindo os sete tópicos da grade do aplicativo.
 
 Na legislação educacional vigente, a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei nº 9.394/1996) exige o estudo da história e cultura afro-brasileira e indígena pelo artigo 26-A. Desde 2025, o artigo 26-B, incluído pela Lei nº 14.986/2024, obriga a inclusão de experiências e perspectivas femininas nos conteúdos curriculares, o que deve ser aplicado diretamente em temas como a conquista do voto feminino na Era Vargas e a participação das mulheres na resistência à ditadura militar.
 

@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Língua Portuguesa (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Portuguesa (8ª série do Ensino Fundamental)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Em 2026, a Base Nacional Comum Curricular (BNCC, instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017) segue como referência nacional obrigatória para Língua Portuguesa no 8º ano do Ensino Fundamental. Para planejar retomadas após avaliações diagnósticas, o professor deve consultar o quadro do 8º ano na Matriz Curricular Priorizada para Recomposição das Aprendizagens, elaborada pelo Ministério da Educação (MEC) em articulação com o Consed e a Undime.
+Em 2026, a Base Nacional Comum Curricular (BNCC, instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017) segue como referência nacional obrigatória para Língua Portuguesa na 8ª série do Ensino Fundamental. Para planejar retomadas após avaliações diagnósticas, o professor deve consultar o quadro da 8ª série na Matriz Curricular Priorizada para Recomposição das Aprendizagens, elaborada pelo Ministério da Educação (MEC) em articulação com o Consed e a Undime.
 
 Nos materiais didáticos, as escolas utilizam em 2026 as obras do PNLD Anos Finais 2024–2027. Para o próximo ciclo, o MEC e o FNDE publicaram no Diário Oficial da União em 26 de março de 2026 o Edital de Convocação nº 01/2026, referente ao PNLD 2028–2031 dos Anos Finais, com validação de inscrições divulgada pela Portaria FNDE nº 1.008/2026. Esse novo edital alinha os materiais ao Programa Escola das Adolescências (Portaria MEC nº 635/2024) e reforça a educação digital e midiática e a acessibilidade inclusiva.
 
-As habilidades da BNCC para os tópicos desta série são: EF89LP03 e EF89LP04 (localizar e avaliar teses, argumentos e contra-argumentos em textos de opinião), EF08LP03 (produzir artigo de opinião com defesa de ponto de vista e articuladores de coesão), EF89LP08 e EF89LP09 (planejar e produzir reportagem com apuração de fatos, dados e entrevistas), EF08LP04 (aplicar concordância verbal e nominal, regência, pontuação e ortografia na produção textual), EF08LP11 e EF08LP12 (diferenciar coordenação de subordinação e usar orações subordinadas com conjunções frequentes), e EF08LP13 a EF08LP15 (inferir e empregar coesão sequencial e referencial, identificando o antecedente de pronomes relativos). A distinção formal entre orações adjetivas restritivas e explicativas fica para o 9º ano.
+As habilidades da BNCC para os tópicos desta série são: EF89LP03 e EF89LP04 (localizar e avaliar teses, argumentos e contra-argumentos em textos de opinião), EF08LP03 (produzir artigo de opinião com defesa de ponto de vista e articuladores de coesão), EF89LP08 e EF89LP09 (planejar e produzir reportagem com apuração de fatos, dados e entrevistas), EF08LP04 (aplicar concordância verbal e nominal, regência, pontuação e ortografia na produção textual), EF08LP11 e EF08LP12 (diferenciar coordenação de subordinação e usar orações subordinadas com conjunções frequentes), e EF08LP13 a EF08LP15 (inferir e empregar coesão sequencial e referencial, identificando o antecedente de pronomes relativos). A distinção formal entre orações adjetivas restritivas e explicativas fica para a 9ª série.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Língua Portuguesa (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Portuguesa (7ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Língua Portuguesa no 7º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017. Nessa etapa, o currículo articula habilidades específicas da série (códigos EF07LP01 a EF07LP11) e habilidades do bloco de 6º e 7º anos (códigos EF67LP01 a EF67LP38). O foco passa da simples classificação de palavras para a morfossintaxe da oração e para a leitura crítica no campo jornalístico e literário.
+O ensino de Língua Portuguesa na 7ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017. Nessa etapa, o currículo articula habilidades específicas da série (códigos EF07LP01 a EF07LP11) e habilidades do bloco de 6ª e 7ª séries (códigos EF67LP01 a EF67LP38). O foco passa da simples classificação de palavras para a morfossintaxe da oração e para a leitura crítica no campo jornalístico e literário.
 
-Na avaliação externa, o Sistema de Avaliação da Educação Básica (SAEB), coordenado pelo INEP, consolidou a transição de suas matrizes de referência para o alinhamento à BNCC, medindo a proficiência leitora em escala de 0 a 500 pontos (com aplicação censitária nas redes públicas no 5º e no 9º ano, preparando o estudante do 7º ano para os descritores de inferência, coesão, fato versus opinião e efeitos de sentido). No Programa Nacional do Livro e do Material Didático (PNLD), as escolas dos Anos Finais contam com acervos literários selecionados para o público juvenil e com os guias digitais oficiais do FNDE.
+Na avaliação externa, o Sistema de Avaliação da Educação Básica (SAEB), coordenado pelo INEP, consolidou a transição de suas matrizes de referência para o alinhamento à BNCC, medindo a proficiência leitora em escala de 0 a 500 pontos (com aplicação censitária nas redes públicas no 5º e na 9ª série, preparando o estudante da 7ª série para os descritores de inferência, coesão, fato versus opinião e efeitos de sentido). No Programa Nacional do Livro e do Material Didático (PNLD), as escolas dos Anos Finais contam com acervos literários selecionados para o público juvenil e com os guias digitais oficiais do FNDE.
 
 Na legislação recente, destaca-se a Lei Federal nº 15.100, sancionada em 13 de janeiro de 2025 e regulamentada pelo Decreto nº 12.385/2025. A lei proíbe o uso de celulares e aparelhos eletrônicos portáteis por estudantes durante aulas, recreios e intervalos em toda a educação básica, mas garante exceções expressas para uso pedagógico orientado pelo professor e para acessibilidade e tecnologia assistiva, assegurando o direito de estudantes cegos ou com baixa visão utilizarem leitores de tela e lupas eletrônicas.
 

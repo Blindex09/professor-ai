@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Língua Inglesa (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Língua Inglesa (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) para reestruturar o Ensino Médio. A Língua Inglesa é componente curricular obrigatório da Formação Geral Básica na área de Linguagens e suas Tecnologias em todos os anos do Ensino Médio, dentro da carga horária mínima de 2.400 horas de Formação Geral Básica do total de 3.000 horas do ciclo. A implementação da Lei nº 14.945/2024 ocorre de forma escalonada: em 2025 passou a valer para a 1ª série, em 2026 avançou para a 2ª série e em 2027 alcança a 3ª série. Assim, em 2026, a 3ª série ainda conclui o modelo de transição, mas já orientada pela BNCC e pelo PNLD 2026 (ciclo de 2026 a 2029), que exige obras em volume único ou por área com Objetos Educacionais Digitais e abordagem do inglês como língua franca.
+A Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) para reestruturar o Ensino Médio. A Língua Inglesa é componente curricular obrigatório da Formação Geral Básica na área de Linguagens e suas Tecnologias em todos os anos do Ensino Médio, dentro da carga horária mínima de 2.400 horas de Formação Geral Básica do total de 3.000 horas do ciclo. A implementação da Lei nº 14.945/2024 ocorre de forma escalonada: em 2025 passou a valer para o 1º ano, em 2026 avançou para o 2º ano e em 2027 alcança o 3º ano. Assim, em 2026, o 3º ano ainda conclui o modelo de transição, mas já orientada pela BNCC e pelo PNLD 2026 (ciclo de 2026 a 2029), que exige obras em volume único ou por área com Objetos Educacionais Digitais e abordagem do inglês como língua franca.
 
 Na Base Nacional Comum Curricular (BNCC), as habilidades centrais de Língua Inglesa na área de Linguagens e suas Tecnologias são:
 EM13LGG401: analisar criticamente textos para compreender as línguas como fenômeno geopolítico, histórico, social, cultural, variável e heterogêneo.
@@ -103,7 +103,7 @@ Erros mais comuns: Considerar formas não padrão ou variantes fora do eixo Esta
 
 3. Acessibilidade para estudantes cegos e com baixa visão
 
-Em Língua Inglesa na 3ª série do Ensino Médio, o uso de recursos visuais ocorre principalmente em textos multimodais (charges, tirinhas, cartazes publicitários), infográficos jornalísticos e tabelas comparativas. O professor nunca deve dizer "olhe a imagem", "veja o gráfico" ou "observe a tabela". Deve usar expressões como "vamos analisar a descrição da cena", "acompanhe os dados da tabela" ou "vou descrever o cartaz".
+Em Língua Inglesa no 3º ano do Ensino Médio, o uso de recursos visuais ocorre principalmente em textos multimodais (charges, tirinhas, cartazes publicitários), infográficos jornalísticos e tabelas comparativas. O professor nunca deve dizer "olhe a imagem", "veja o gráfico" ou "observe a tabela". Deve usar expressões como "vamos analisar a descrição da cena", "acompanhe os dados da tabela" ou "vou descrever o cartaz".
 
 Para charges e tirinhas:
 Descreva sempre do geral para o específico. Primeiro informe o gênero e o número de quadros (por exemplo: tirinha de três quadros em preto e branco). Em cada quadro, descreva o cenário, a posição dos personagens (à esquerda, ao centro, à direita), suas expressões faciais ou posturas e, por último, leia o texto dos balões na ordem de leitura, indicando quem fala. Se o humor depender de um detalhe visual (como um personagem segurando um objeto quebrado enquanto elogia o produto), destaque esse contraste explicitamente.

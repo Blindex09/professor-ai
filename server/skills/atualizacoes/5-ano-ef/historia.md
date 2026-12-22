@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: História (5º ano do Ensino Fundamental)
+Skill de Atualização Contínua: História (5ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de História no 5º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pelo MEC em 2017, com as dez habilidades específicas desta série: EF05HI01 (formação das culturas e dos povos e relação com o espaço geográfico), EF05HI02 (organização do poder político, Estado e ordenação social), EF05HI03 (papel das culturas e religiões nos povos antigos), EF05HI04 (cidadania, diversidade, pluralidade e direitos humanos), EF05HI05 (cidadania como conquista histórica), EF05HI06 (linguagens e tecnologias na comunicação), EF05HI07 (marcos de memória e presença ou ausência de grupos sociais), EF05HI08 (marcação da passagem do tempo em povos indígenas e africanos), EF05HI09 (comparação de pontos de vista e fontes orais no tempo presente) e EF05HI10 (inventário de patrimônios materiais e imateriais, mudanças e permanências).
+O ensino de História na 5ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pelo MEC em 2017, com as dez habilidades específicas desta série: EF05HI01 (formação das culturas e dos povos e relação com o espaço geográfico), EF05HI02 (organização do poder político, Estado e ordenação social), EF05HI03 (papel das culturas e religiões nos povos antigos), EF05HI04 (cidadania, diversidade, pluralidade e direitos humanos), EF05HI05 (cidadania como conquista histórica), EF05HI06 (linguagens e tecnologias na comunicação), EF05HI07 (marcos de memória e presença ou ausência de grupos sociais), EF05HI08 (marcação da passagem do tempo em povos indígenas e africanos), EF05HI09 (comparação de pontos de vista e fontes orais no tempo presente) e EF05HI10 (inventário de patrimônios materiais e imateriais, mudanças e permanências).
 
 A legislação vigente que sustenta o currículo e os livros do PNLD inclui a Constituição Federal de 1988, a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996), a Lei nº 10.639 de 2003 (obrigatoriedade do ensino de História e Cultura Afro-Brasileira e Africana) e a Lei nº 11.645 de 2008 (obrigatoriedade da História e Cultura dos Povos Indígenas).
 
-Entre as mudanças recentes para 2025 e 2026: a Resolução CNE/CEB nº 2 de 2025 estabeleceu diretrizes para a integração da Educação Digital e Midiática, tornando obrigatória a implementação da BNCC Computação a partir de 2026, o que dialoga com a habilidade EF05HI06 sobre linguagens e tecnologias. Em junho de 2026, a Portaria MEC nº 570 instituiu grupo de trabalho para a Matriz de Competências Digitais e Midiáticas com foco no 5º e no 9º ano. No campo do patrimônio, em novembro de 2026, a Portaria Iphan nº 405 oficializou o 1º Plano Nacional Setorial de Patrimônio Cultural (2026 a 2036), conectando preservação histórica, diversidade cultural e justiça climática.
+Entre as mudanças recentes para 2025 e 2026: a Resolução CNE/CEB nº 2 de 2025 estabeleceu diretrizes para a integração da Educação Digital e Midiática, tornando obrigatória a implementação da BNCC Computação a partir de 2026, o que dialoga com a habilidade EF05HI06 sobre linguagens e tecnologias. Em junho de 2026, a Portaria MEC nº 570 instituiu grupo de trabalho para a Matriz de Competências Digitais e Midiáticas com foco no 5º e na 9ª série. No campo do patrimônio, em novembro de 2026, a Portaria Iphan nº 405 oficializou o 1º Plano Nacional Setorial de Patrimônio Cultural (2026 a 2036), conectando preservação histórica, diversidade cultural e justiça climática.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 
@@ -118,7 +118,7 @@ Erros comuns: Achar que a formação do Brasil foi uma "mistura harmoniosa" sem 
 
 3. Acessibilidade para estudantes cegos e com baixa visão
 
-Ao trabalhar História no 5º ano com estudantes cegos ou com baixa visão, nunca utilize expressões como "olhe o mapa", "veja a imagem" ou "observe a tabela". Substitua por "vamos explorar", "vamos conhecer pela descrição" ou "acompanhe a leitura".
+Ao trabalhar História na 5ª série com estudantes cegos ou com baixa visão, nunca utilize expressões como "olhe o mapa", "veja a imagem" ou "observe a tabela". Substitua por "vamos explorar", "vamos conhecer pela descrição" ou "acompanhe a leitura".
 
 Para mapas históricos (como rotas de povoamento, localização de rios antigos ou distribuição de quilombos e terras indígenas):
 Ordem da descrição: comece pelo título do mapa, depois informe o território representado, a legenda e as posições usando pontos cardeais (norte, sul, leste, oeste) e referências conhecidas. Diga as cores apenas para indicar contraste ou agrupamento, explicando o que cada cor representa na legenda. Exemplo: "Este mapa mostra o Brasil dividido em regiões. Na região Nordeste, destacada em verde, concentra-se a maior parte da população quilombola do país, segundo o IBGE." Sempre que possível, use mapas táteis com barbante ou relevo para rios e fronteiras.

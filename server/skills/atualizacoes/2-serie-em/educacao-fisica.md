@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Educação Física (2ª série do Ensino Médio)
+Skill de Atualização Contínua: Educação Física (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na legislação educacional vigente em 2026, o ensino de Educação Física na 2ª série do Ensino Médio é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 20 de dezembro de 1996) e pela Lei nº 14.945, de 31 de julho de 2024, que reestruturou o Ensino Médio. Com a implementação escalonada definida pelo Ministério da Educação, a ampliação da Formação Geral Básica para o mínimo de 2.400 horas dentro da carga horária total de 3.000 horas avançou em 2026 para a 2ª série do Ensino Médio. A Educação Física integra obrigatoriamente a área de Linguagens e suas Tecnologias, ao lado de Língua Portuguesa, Língua Inglesa e Arte.
+Na legislação educacional vigente em 2026, o ensino de Educação Física no 2º ano do Ensino Médio é regido pela Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 20 de dezembro de 1996) e pela Lei nº 14.945, de 31 de julho de 2024, que reestruturou o Ensino Médio. Com a implementação escalonada definida pelo Ministério da Educação, a ampliação da Formação Geral Básica para o mínimo de 2.400 horas dentro da carga horária total de 3.000 horas avançou em 2026 para o 2º ano do Ensino Médio. A Educação Física integra obrigatoriamente a área de Linguagens e suas Tecnologias, ao lado de Língua Portuguesa, Língua Inglesa e Arte.
 
-Na Base Nacional Comum Curricular (BNCC), as habilidades do Ensino Médio são identificadas pelo prefixo EM13LGG, sem divisão rígida por série, cabendo às redes de ensino distribuí-las ao longo dos três anos. Para os tópicos da 2ª série, destacam-se:
+Na Base Nacional Comum Curricular (BNCC), as habilidades do Ensino Médio são identificadas pelo prefixo EM13LGG, sem divisão rígida por série, cabendo às redes de ensino distribuí-las ao longo dos três anos. Para os tópicos do 2º ano, destacam-se:
 EM13LGG103: analisar o funcionamento das linguagens para interpretar e produzir criticamente discursos em textos visuais, verbais, sonoros e gestuais, aplicada à leitura crítica da mídia esportiva e dos padrões corporais.
 EM13LGG201: utilizar as linguagens artísticas, corporais e verbais em diferentes contextos, valorizando-as como fenômeno social, histórico e cultural.
 EM13LGG501: selecionar e utilizar movimentos corporais de forma consciente e intencional para interagir socialmente em práticas corporais.

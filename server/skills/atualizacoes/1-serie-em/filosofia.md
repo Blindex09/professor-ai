@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Filosofia (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Filosofia (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na 1ª série do Ensino Médio em 2026, o ensino de Filosofia segue a Base Nacional Comum Curricular (BNCC) na área de Ciências Humanas e Sociais Aplicadas e as alterações da Lei número 14.945, de 31 de julho de 2024, que reformulou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394, de 1996). A Lei 14.945 de 2024 ampliou a Formação Geral Básica de 1.800 horas para 2.400 horas nos três anos do Ensino Médio e reduziu os itinerários formativos para o mínimo de 600 horas. A Filosofia passou a constar explicitamente na área de Ciências Humanas e Sociais Aplicadas dentro da base comum obrigatória. O cronograma do Ministério da Educação iniciou a implantação obrigatória na 1ª série em 2025, estendeu à 2ª série em 2026 e prevê conclusão na 3ª série em 2027.
+No 1º ano do Ensino Médio em 2026, o ensino de Filosofia segue a Base Nacional Comum Curricular (BNCC) na área de Ciências Humanas e Sociais Aplicadas e as alterações da Lei número 14.945, de 31 de julho de 2024, que reformulou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394, de 1996). A Lei 14.945 de 2024 ampliou a Formação Geral Básica de 1.800 horas para 2.400 horas nos três anos do Ensino Médio e reduziu os itinerários formativos para o mínimo de 600 horas. A Filosofia passou a constar explicitamente na área de Ciências Humanas e Sociais Aplicadas dentro da base comum obrigatória. O cronograma do Ministério da Educação iniciou a implantação obrigatória no 1º ano em 2025, estendeu ao 2º ano em 2026 e prevê conclusão no 3º ano em 2027.
 
 No Programa Nacional do Livro e do Material Didático (PNLD) referente ao ciclo de 2026 a 2029, escolhido pelas escolas no segundo semestre de 2025, houve o retorno dos livros didáticos específicos por disciplina. Assim, a Filosofia voltou a ter volume próprio nas escolas públicas, embora a seleção institucional seja feita por área de conhecimento.
 
-As principais habilidades da BNCC mobilizadas na 1ª série do Ensino Médio em Filosofia são:
+As principais habilidades da BNCC mobilizadas no 1º ano do Ensino Médio em Filosofia são:
 EM13CHS101: identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens, com vistas à compreensão de ideias filosóficas e de processos históricos, geográficos, políticos, econômicos, sociais, ambientais e culturais.
 EM13CHS501: analisar os fundamentos da ética em diferentes culturas, tempos e espaços, identificando processos que contribuem para a formação de sujeitos éticos que valorizem a liberdade, a cooperação, a autonomia, a convivência democrática e a solidariedade.
 

@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Filosofia (2ª série do Ensino Médio)
+Skill de Atualização Contínua: Filosofia (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Em 2026, a 2ª série do Ensino Médio passa a operar sob as regras da Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Após iniciar na 1ª série em 2025, a implementação chega agora à 2ª série. A Formação Geral Básica (FGB) passou de 1.800 para 2.400 horas mínimas ao longo dos três anos, com no mínimo 600 horas para os itinerários formativos, totalizando 3.000 horas. A Filosofia integra obrigatoriamente a FGB dentro da área de Ciências Humanas e Sociais Aplicadas. Como a lei não fixou um mínimo de aulas semanais isoladas por disciplina, tramita em 2026 na Câmara dos Deputados o Projeto de Lei nº 1.466/2026, aprovado na Comissão de Educação, que propõe piso de duas aulas semanais para Filosofia e Sociologia.
+Em 2026, o 2º ano do Ensino Médio passa a operar sob as regras da Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Após iniciar no 1º ano em 2025, a implementação chega agora ao 2º ano. A Formação Geral Básica (FGB) passou de 1.800 para 2.400 horas mínimas ao longo dos três anos, com no mínimo 600 horas para os itinerários formativos, totalizando 3.000 horas. A Filosofia integra obrigatoriamente a FGB dentro da área de Ciências Humanas e Sociais Aplicadas. Como a lei não fixou um mínimo de aulas semanais isoladas por disciplina, tramita em 2026 na Câmara dos Deputados o Projeto de Lei nº 1.466/2026, aprovado na Comissão de Educação, que propõe piso de duas aulas semanais para Filosofia e Sociologia.
 
 No âmbito do Programa Nacional do Livro e do Material Didático (PNLD 2026, ciclo 2026-2029), os livros de Filosofia são escolhidos e distribuídos na Categoria 1 em coleções integradas por área de conhecimento (Ciências Humanas e Sociais Aplicadas), além da Categoria 2 de Projetos Integradores, com exigência de diálogo entre clássicos e matrizes afro-brasileiras, ameríndias e de autoria feminina.
 
-Na Base Nacional Comum Curricular (BNCC), o trabalho de Filosofia na 2ª série mobiliza especialmente as seguintes habilidades:
+Na Base Nacional Comum Curricular (BNCC), o trabalho de Filosofia no 2º ano mobiliza especialmente as seguintes habilidades:
 EM13CHS101: identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens para compreender ideias filosóficas e processos históricos, políticos e culturais.
 EM13CHS501: analisar os fundamentos da ética em diferentes culturas, tempos e espaços, identificando processos que formam sujeitos éticos que valorizam liberdade, cooperação, autonomia e convivência democrática.
 EM13CHS601: identificar e analisar demandas e protagonismos políticos, sociais e culturais de povos indígenas e populações afrodescendentes no Brasil contemporâneo, promovendo ações contra desigualdades étnico-raciais.

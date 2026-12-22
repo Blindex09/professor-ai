@@ -9,22 +9,11 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 final class LearnerProfileEngine {
     private static final int MAX_STRUGGLE_TOPICS = 10;
     private static final int MAX_MASTERED_TOPICS = 15;
     private static final int MAX_NOTES = 5;
-
-    private static final Pattern INFORMAL_PATTERN = Pattern.compile(
-        "\\b(mano|tipo|ne|ta|beleza|massa|show|cara|vc|pq|blz|uai|como assim|pra caramba)\\b"
-    );
-    private static final Pattern FORMAL_PATTERN = Pattern.compile(
-        "\\b(poderia|gostaria|portanto|conforme|entretanto|prezado|solicitaria)\\b"
-    );
-    private static final Pattern CONFUSION_PATTERN = Pattern.compile(
-        "(nao entendi|confus[oa]|dificil|explica de novo|travou|perdid[oa]|nao consegui)"
-    );
 
     static final class LearnerProfile {
         int totalMessages;
@@ -69,19 +58,6 @@ final class LearnerProfileEngine {
             String norm = normalize(message);
             String[] words = norm.split("\\s+");
             totalWords += words.length;
-
-            if (INFORMAL_PATTERN.matcher(norm).find()) {
-                informalHits++;
-            }
-            if (FORMAL_PATTERN.matcher(norm).find()) {
-                formalHits++;
-            }
-            if (CONFUSION_PATTERN.matcher(norm).find()) {
-                difficultyCount++;
-                if (topic != null && !topic.trim().isEmpty()) {
-                    addBoundedUnique(struggleTopics, topic.trim(), MAX_STRUGGLE_TOPICS);
-                }
-            }
         }
 
         void recordDifficulty(String topic) {
@@ -110,9 +86,6 @@ final class LearnerProfileEngine {
         }
 
         String speechStyleKey() {
-            if (informalHits > formalHits && informalHits >= 1) {
-                return "descontraido_cotidiano";
-            }
             if (totalMessages > 0) {
                 double avgWords = totalWords / (double) totalMessages;
                 if (avgWords <= 7.0) {

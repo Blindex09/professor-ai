@@ -62,7 +62,7 @@ test('apostila extractor reads PNG photos and scanned PDFs via Portuguese OCR an
         const ingA = await ingestApostila.ingestApostila({
             filePath: tmpImg,
             originalFileName: 'anglo-7ano.png',
-            grade: '7º ano do Ensino Fundamental',
+            grade: '7ª série do Ensino Fundamental',
             subject: 'Matemática',
             title: 'Apostila Escolar Anglo',
             mode: 'extract',
@@ -72,8 +72,8 @@ test('apostila extractor reads PNG photos and scanned PDFs via Portuguese OCR an
         assert.equal(ingA.entry.scope, 'student');
         assert.equal(ingA.entry.ocrUsed, true);
 
-        const g7 = curriculum.getGradeData('7º ano do Ensino Fundamental');
-        const m7 = curriculum.getSubjectData('7º ano do Ensino Fundamental', 'Matemática');
+        const g7 = curriculum.getGradeData('7ª série do Ensino Fundamental');
+        const m7 = curriculum.getSubjectData('7ª série do Ensino Fundamental', 'Matemática');
 
         const loadedA = skillLoader.composeSystemPrompt({
             gradeData: g7,
@@ -140,22 +140,22 @@ test('apostila extractor and ingestion isolate learned skills per period and sub
         assert.equal(extracted.pagesExtracted, 1);
         assert.ok(extracted.text.includes('Circuitos'));
 
-        // 2. Reject cross-grade mismatch (8º ano EF + Química)
+        // 2. Reject cross-grade mismatch (8ª série EF + Química)
         assert.throws(() => {
             execFileSync(process.execPath, [
                 INGEST,
                 '--file', tmpPdf,
-                '--grade', '8º ano do Ensino Fundamental',
+                '--grade', '8ª série do Ensino Fundamental',
                 '--subject', 'Química',
                 '--mode', 'extract'
             ], { encoding: 'utf8', windowsHide: true, stdio: 'pipe' });
         });
 
-        // 3. Ingest valid 8º ano Ciências apostila in extract mode
+        // 3. Ingest valid 8ª série Ciências apostila in extract mode
         execFileSync(process.execPath, [
             INGEST,
             '--file', tmpPdf,
-            '--grade', '8º ano do Ensino Fundamental',
+            '--grade', '8ª série do Ensino Fundamental',
             '--subject', 'Ciências',
             '--source', 'Teste Automatizado',
             '--mode', 'extract'
@@ -166,12 +166,12 @@ test('apostila extractor and ingestion isolate learned skills per period and sub
         assert.equal(/[*_#`~|^\\<>\[\]{}$]/.test(writtenSkill), false);
         assert.ok(writtenSkill.includes('Circuitos'));
 
-        // 4. Verify skillLoader loads it ONLY for 8º ano / Ciências
-        const g8 = curriculum.getGradeData('8º ano do Ensino Fundamental');
-        const g9 = curriculum.getGradeData('9º ano do Ensino Fundamental');
-        const c8 = curriculum.getSubjectData('8º ano do Ensino Fundamental', 'Ciências');
-        const m8 = curriculum.getSubjectData('8º ano do Ensino Fundamental', 'Matemática');
-        const c9 = curriculum.getSubjectData('9º ano do Ensino Fundamental', 'Ciências');
+        // 4. Verify skillLoader loads it ONLY for 8ª série / Ciências
+        const g8 = curriculum.getGradeData('8ª série do Ensino Fundamental');
+        const g9 = curriculum.getGradeData('9ª série do Ensino Fundamental');
+        const c8 = curriculum.getSubjectData('8ª série do Ensino Fundamental', 'Ciências');
+        const m8 = curriculum.getSubjectData('8ª série do Ensino Fundamental', 'Matemática');
+        const c9 = curriculum.getSubjectData('9ª série do Ensino Fundamental', 'Ciências');
 
         assert.ok(
             skillLoader.composeSystemPrompt({ gradeData: g8, subjectData: c8, mode: 'aula' })

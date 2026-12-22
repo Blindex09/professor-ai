@@ -14,14 +14,14 @@ process.env.BLIND_COFRE = path.join(__dirname, 'nao-existe-cofre.json');
 delete process.env.ELEVENLABS_API_KEY;
 const agenteVoz = require('../../server/agente-voz.js');
 
-const ctxBase = { grade: '6º ano do Ensino Fundamental', subject: 'Matemática', visionMode: 'cego', lessonTopic: 'Frações' };
+const ctxBase = { grade: '6ª série do Ensino Fundamental', subject: 'Matemática', visionMode: 'cego', lessonTopic: 'Frações' };
 const professor = { name: 'Professor Carlos', gender: 'male', voiceSlot: 2, personality: 'Paciente e metódico.' };
 
 test('o prompt do professor de voz leva série, matéria, tema, perfil visual e a regra de usar a ferramenta', () => {
     const prompt = agenteVoz.montarPrompt(ctxBase, professor);
     assert.match(prompt, /Professor Carlos/);
     assert.match(prompt, /Matemática/);
-    assert.match(prompt, /6º ano do Ensino Fundamental/);
+    assert.match(prompt, /6ª série do Ensino Fundamental/);
     assert.match(prompt, /Frações/);
     assert.match(prompt, /mostrar_na_tela/);
     assert.match(prompt, /cego/i);
@@ -109,7 +109,7 @@ test('rotas /api/voz: desligada por variável, recusa abrir e não conhece conve
     const semSerie = await request('POST', '/api/voz/abrir', { subject: 'Matemática' });
     assert.equal(semSerie.status, 400);
 
-    const desligada = await request('POST', '/api/voz/abrir', { grade: '6º ano do Ensino Fundamental', subject: 'Matemática' });
+    const desligada = await request('POST', '/api/voz/abrir', { grade: '6ª série do Ensino Fundamental', subject: 'Matemática' });
     assert.equal(desligada.status, 503);
 
     assert.equal((await request('GET', '/api/voz/aaaaaaaaaaaa/eventos?depois=0')).status, 404);

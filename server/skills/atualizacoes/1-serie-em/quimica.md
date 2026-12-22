@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Química (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Química (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A organização do Ensino Médio brasileiro em 2026 segue a Lei número 14.945, sancionada em 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (LDB). Por essa lei, a Formação Geral Básica (FGB) passou de 1.800 horas para um mínimo de 2.400 horas distribuídas nos três anos do Ensino Médio (ou 2.100 horas no Ensino Médio Técnico Integrado), dentro de uma carga horária total mínima de 3.000 horas. A área de Ciências da Natureza e suas Tecnologias voltou a ter presença obrigatória e robusta de Química, Física e Biologia na FGB, enquanto os itinerários formativos passaram a ter mínimo de 600 horas. A implementação escalonada começou em 2025 na 1ª série, avançou em 2026 para a 2ª série e se completa em 2027 na 3ª série. Portanto, em 2026, a 1ª série já opera plenamente sob a nova estrutura.
+A organização do Ensino Médio brasileiro em 2026 segue a Lei número 14.945, sancionada em 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (LDB). Por essa lei, a Formação Geral Básica (FGB) passou de 1.800 horas para um mínimo de 2.400 horas distribuídas nos três anos do Ensino Médio (ou 2.100 horas no Ensino Médio Técnico Integrado), dentro de uma carga horária total mínima de 3.000 horas. A área de Ciências da Natureza e suas Tecnologias voltou a ter presença obrigatória e robusta de Química, Física e Biologia na FGB, enquanto os itinerários formativos passaram a ter mínimo de 600 horas. A implementação escalonada começou em 2025 no 1º ano, avançou em 2026 para o 2º ano e se completa em 2027 no 3º ano. Portanto, em 2026, o 1º ano já opera plenamente sob a nova estrutura.
 
-Na Base Nacional Comum Curricular (BNCC), a Química da 1ª série mobiliza principalmente as habilidades da área de Ciências da Natureza e suas Tecnologias:
+Na Base Nacional Comum Curricular (BNCC), a Química do 1º ano mobiliza principalmente as habilidades da área de Ciências da Natureza e suas Tecnologias:
 EM13CNT101: analisar e representar transformações e conservações em sistemas que envolvam quantidade de matéria e energia, base para leis ponderais, cálculo em mol e estequiometria.
 EM13CNT104: avaliar benefícios e riscos à saúde e ao ambiente considerando composição, toxicidade e reatividade de materiais e produtos, base para funções inorgânicas e descarte responsável.
 EM13CNT201: analisar e discutir modelos, teorias e leis propostos em diferentes épocas, base para a evolução dos modelos atômicos.

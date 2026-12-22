@@ -1,4 +1,4 @@
-Skill de Atualização Contínua: Educação Física (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Educação Física (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
@@ -6,7 +6,7 @@ Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de ref
 
 Na Base Nacional Comum Curricular, a Educação Física no Ensino Médio integra a área de Linguagens e suas Tecnologias e responde diretamente à Competência Específica número 5 da área. As três habilidades centrais da BNCC para o componente são: EM13LGG501 (selecionar e utilizar movimentos corporais de forma consciente e intencional para interagir socialmente com empatia, ética e respeito às diferenças), EM13LGG502 (analisar criticamente preconceitos, estereótipos e relações de poder presentes nas práticas corporais, posicionando-se contra injustiças e desrespeito aos direitos humanos) e EM13LGG503 (praticar, significar e valorizar a cultura corporal de movimento como forma de autoconhecimento, autocuidado e construção de laços sociais nos projetos de vida).
 
-A legislação vigente foi atualizada pela Lei número 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996) e reestruturou o Ensino Médio. A carga horária total mínima do Ensino Médio permanece em 3.000 horas distribuídas em três anos, mas a Formação Geral Básica foi ampliada de 1.800 horas para 2.400 horas no ensino regular (e mínimo de 2.100 horas no ensino técnico integrado), reduzindo os itinerários formativos para o mínimo de 600 horas. Com isso, a Educação Física, componente obrigatório da área de Linguagens na Formação Geral Básica ao lado de Língua Portuguesa, Língua Inglesa e Artes, recuperou estabilidade na grade. O cronograma oficial iniciou a implantação obrigatória na 1ª série em 2025, avançou para a 2ª série em 2026 e se completa na 3ª série em 2027.
+A legislação vigente foi atualizada pela Lei número 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996) e reestruturou o Ensino Médio. A carga horária total mínima do Ensino Médio permanece em 3.000 horas distribuídas em três anos, mas a Formação Geral Básica foi ampliada de 1.800 horas para 2.400 horas no ensino regular (e mínimo de 2.100 horas no ensino técnico integrado), reduzindo os itinerários formativos para o mínimo de 600 horas. Com isso, a Educação Física, componente obrigatório da área de Linguagens na Formação Geral Básica ao lado de Língua Portuguesa, Língua Inglesa e Artes, recuperou estabilidade na grade. O cronograma oficial iniciou a implantação obrigatória no 1º ano em 2025, avançou para o 2º ano em 2026 e se completa no 3º ano em 2027.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

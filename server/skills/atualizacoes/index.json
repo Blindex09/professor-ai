@@ -1,7 +1,7 @@
 [
   {
     "key": "1-serie-em::biologia",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Biologia",
     "periodSlug": "1-serie-em",
     "subjectSlug": "biologia",
@@ -12,7 +12,7 @@
   },
   {
     "key": "1-serie-em::fisica",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Física",
     "periodSlug": "1-serie-em",
     "subjectSlug": "fisica",
@@ -23,7 +23,7 @@
   },
   {
     "key": "8-ano-ef::lingua-portuguesa",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Língua Portuguesa",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "lingua-portuguesa",
@@ -34,7 +34,7 @@
   },
   {
     "key": "9-ano-ef::historia",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "História",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "historia",
@@ -45,7 +45,7 @@
   },
   {
     "key": "8-ano-ef::matematica",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Matemática",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "matematica",
@@ -56,7 +56,7 @@
   },
   {
     "key": "9-ano-ef::matematica",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Matemática",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "matematica",
@@ -67,7 +67,7 @@
   },
   {
     "key": "8-ano-ef::historia",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "História",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "historia",
@@ -78,7 +78,7 @@
   },
   {
     "key": "6-ano-ef::matematica",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Matemática",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "matematica",
@@ -89,7 +89,7 @@
   },
   {
     "key": "5-ano-ef::lingua-portuguesa",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "Língua Portuguesa",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "lingua-portuguesa",
@@ -100,7 +100,7 @@
   },
   {
     "key": "5-ano-ef::matematica",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "Matemática",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "matematica",
@@ -111,7 +111,7 @@
   },
   {
     "key": "5-ano-ef::ciencias",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "Ciências",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "ciencias",
@@ -122,7 +122,7 @@
   },
   {
     "key": "5-ano-ef::historia",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "História",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "historia",
@@ -133,7 +133,7 @@
   },
   {
     "key": "5-ano-ef::geografia",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "Geografia",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "geografia",
@@ -144,7 +144,7 @@
   },
   {
     "key": "5-ano-ef::arte",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "Arte",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "arte",
@@ -155,7 +155,7 @@
   },
   {
     "key": "5-ano-ef::educacao-fisica",
-    "grade": "5º ano do Ensino Fundamental",
+    "grade": "5ª série do Ensino Fundamental",
     "subject": "Educação Física",
     "periodSlug": "5-ano-ef",
     "subjectSlug": "educacao-fisica",
@@ -166,7 +166,7 @@
   },
   {
     "key": "6-ano-ef::lingua-portuguesa",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Língua Portuguesa",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "lingua-portuguesa",
@@ -177,7 +177,7 @@
   },
   {
     "key": "6-ano-ef::ciencias",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Ciências",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "ciencias",
@@ -188,7 +188,7 @@
   },
   {
     "key": "6-ano-ef::historia",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "História",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "historia",
@@ -199,7 +199,7 @@
   },
   {
     "key": "1-serie-em::historia",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "História",
     "periodSlug": "1-serie-em",
     "subjectSlug": "historia",
@@ -210,7 +210,7 @@
   },
   {
     "key": "6-ano-ef::geografia",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Geografia",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "geografia",
@@ -221,7 +221,7 @@
   },
   {
     "key": "6-ano-ef::lingua-inglesa",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Língua Inglesa",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "lingua-inglesa",
@@ -232,7 +232,7 @@
   },
   {
     "key": "6-ano-ef::lingua-espanhola",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Língua Espanhola",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "lingua-espanhola",
@@ -243,7 +243,7 @@
   },
   {
     "key": "6-ano-ef::arte",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Arte",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "arte",
@@ -254,7 +254,7 @@
   },
   {
     "key": "7-ano-ef::lingua-portuguesa",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Língua Portuguesa",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "lingua-portuguesa",
@@ -265,7 +265,7 @@
   },
   {
     "key": "7-ano-ef::matematica",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Matemática",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "matematica",
@@ -276,7 +276,7 @@
   },
   {
     "key": "7-ano-ef::historia",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "História",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "historia",
@@ -287,7 +287,7 @@
   },
   {
     "key": "7-ano-ef::geografia",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Geografia",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "geografia",
@@ -298,7 +298,7 @@
   },
   {
     "key": "7-ano-ef::lingua-inglesa",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Língua Inglesa",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "lingua-inglesa",
@@ -309,7 +309,7 @@
   },
   {
     "key": "7-ano-ef::lingua-espanhola",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Língua Espanhola",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "lingua-espanhola",
@@ -320,7 +320,7 @@
   },
   {
     "key": "7-ano-ef::arte",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Arte",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "arte",
@@ -331,7 +331,7 @@
   },
   {
     "key": "7-ano-ef::educacao-fisica",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Educação Física",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "educacao-fisica",
@@ -342,7 +342,7 @@
   },
   {
     "key": "8-ano-ef::ciencias",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Ciências",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "ciencias",
@@ -353,7 +353,7 @@
   },
   {
     "key": "8-ano-ef::lingua-inglesa",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Língua Inglesa",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "lingua-inglesa",
@@ -364,7 +364,7 @@
   },
   {
     "key": "8-ano-ef::lingua-espanhola",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Língua Espanhola",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "lingua-espanhola",
@@ -375,7 +375,7 @@
   },
   {
     "key": "8-ano-ef::arte",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Arte",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "arte",
@@ -386,7 +386,7 @@
   },
   {
     "key": "8-ano-ef::educacao-fisica",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Educação Física",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "educacao-fisica",
@@ -397,7 +397,7 @@
   },
   {
     "key": "9-ano-ef::lingua-portuguesa",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Língua Portuguesa",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "lingua-portuguesa",
@@ -408,7 +408,7 @@
   },
   {
     "key": "9-ano-ef::ciencias",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Ciências",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "ciencias",
@@ -419,7 +419,7 @@
   },
   {
     "key": "9-ano-ef::geografia",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Geografia",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "geografia",
@@ -430,7 +430,7 @@
   },
   {
     "key": "9-ano-ef::lingua-inglesa",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Língua Inglesa",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "lingua-inglesa",
@@ -441,7 +441,7 @@
   },
   {
     "key": "9-ano-ef::lingua-espanhola",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Língua Espanhola",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "lingua-espanhola",
@@ -452,7 +452,7 @@
   },
   {
     "key": "9-ano-ef::arte",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Arte",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "arte",
@@ -463,7 +463,7 @@
   },
   {
     "key": "9-ano-ef::educacao-fisica",
-    "grade": "9º ano do Ensino Fundamental",
+    "grade": "9ª série do Ensino Fundamental",
     "subject": "Educação Física",
     "periodSlug": "9-ano-ef",
     "subjectSlug": "educacao-fisica",
@@ -474,7 +474,7 @@
   },
   {
     "key": "1-serie-em::lingua-portuguesa",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Língua Portuguesa e Literatura",
     "periodSlug": "1-serie-em",
     "subjectSlug": "lingua-portuguesa",
@@ -485,7 +485,7 @@
   },
   {
     "key": "1-serie-em::redacao",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Redação",
     "periodSlug": "1-serie-em",
     "subjectSlug": "redacao",
@@ -496,7 +496,7 @@
   },
   {
     "key": "1-serie-em::matematica",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Matemática",
     "periodSlug": "1-serie-em",
     "subjectSlug": "matematica",
@@ -507,7 +507,7 @@
   },
   {
     "key": "1-serie-em::quimica",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Química",
     "periodSlug": "1-serie-em",
     "subjectSlug": "quimica",
@@ -518,7 +518,7 @@
   },
   {
     "key": "1-serie-em::geografia",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Geografia",
     "periodSlug": "1-serie-em",
     "subjectSlug": "geografia",
@@ -529,7 +529,7 @@
   },
   {
     "key": "1-serie-em::filosofia",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Filosofia",
     "periodSlug": "1-serie-em",
     "subjectSlug": "filosofia",
@@ -540,7 +540,7 @@
   },
   {
     "key": "1-serie-em::sociologia",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Sociologia",
     "periodSlug": "1-serie-em",
     "subjectSlug": "sociologia",
@@ -551,7 +551,7 @@
   },
   {
     "key": "1-serie-em::lingua-inglesa",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Língua Inglesa",
     "periodSlug": "1-serie-em",
     "subjectSlug": "lingua-inglesa",
@@ -562,7 +562,7 @@
   },
   {
     "key": "1-serie-em::lingua-espanhola",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Língua Espanhola",
     "periodSlug": "1-serie-em",
     "subjectSlug": "lingua-espanhola",
@@ -573,7 +573,7 @@
   },
   {
     "key": "1-serie-em::arte",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Arte",
     "periodSlug": "1-serie-em",
     "subjectSlug": "arte",
@@ -584,7 +584,7 @@
   },
   {
     "key": "1-serie-em::educacao-fisica",
-    "grade": "1ª série do Ensino Médio",
+    "grade": "1º ano do Ensino Médio",
     "subject": "Educação Física",
     "periodSlug": "1-serie-em",
     "subjectSlug": "educacao-fisica",
@@ -595,7 +595,7 @@
   },
   {
     "key": "2-serie-em::lingua-portuguesa",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Língua Portuguesa e Literatura",
     "periodSlug": "2-serie-em",
     "subjectSlug": "lingua-portuguesa",
@@ -606,7 +606,7 @@
   },
   {
     "key": "2-serie-em::redacao",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Redação",
     "periodSlug": "2-serie-em",
     "subjectSlug": "redacao",
@@ -617,7 +617,7 @@
   },
   {
     "key": "2-serie-em::matematica",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Matemática",
     "periodSlug": "2-serie-em",
     "subjectSlug": "matematica",
@@ -628,7 +628,7 @@
   },
   {
     "key": "2-serie-em::biologia",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Biologia",
     "periodSlug": "2-serie-em",
     "subjectSlug": "biologia",
@@ -639,7 +639,7 @@
   },
   {
     "key": "2-serie-em::fisica",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Física",
     "periodSlug": "2-serie-em",
     "subjectSlug": "fisica",
@@ -650,7 +650,7 @@
   },
   {
     "key": "2-serie-em::quimica",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Química",
     "periodSlug": "2-serie-em",
     "subjectSlug": "quimica",
@@ -661,7 +661,7 @@
   },
   {
     "key": "2-serie-em::historia",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "História",
     "periodSlug": "2-serie-em",
     "subjectSlug": "historia",
@@ -672,7 +672,7 @@
   },
   {
     "key": "2-serie-em::geografia",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Geografia",
     "periodSlug": "2-serie-em",
     "subjectSlug": "geografia",
@@ -683,7 +683,7 @@
   },
   {
     "key": "2-serie-em::filosofia",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Filosofia",
     "periodSlug": "2-serie-em",
     "subjectSlug": "filosofia",
@@ -694,7 +694,7 @@
   },
   {
     "key": "2-serie-em::sociologia",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Sociologia",
     "periodSlug": "2-serie-em",
     "subjectSlug": "sociologia",
@@ -705,7 +705,7 @@
   },
   {
     "key": "2-serie-em::lingua-inglesa",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Língua Inglesa",
     "periodSlug": "2-serie-em",
     "subjectSlug": "lingua-inglesa",
@@ -716,7 +716,7 @@
   },
   {
     "key": "2-serie-em::lingua-espanhola",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Língua Espanhola",
     "periodSlug": "2-serie-em",
     "subjectSlug": "lingua-espanhola",
@@ -727,7 +727,7 @@
   },
   {
     "key": "2-serie-em::arte",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Arte",
     "periodSlug": "2-serie-em",
     "subjectSlug": "arte",
@@ -738,7 +738,7 @@
   },
   {
     "key": "2-serie-em::educacao-fisica",
-    "grade": "2ª série do Ensino Médio",
+    "grade": "2º ano do Ensino Médio",
     "subject": "Educação Física",
     "periodSlug": "2-serie-em",
     "subjectSlug": "educacao-fisica",
@@ -749,7 +749,7 @@
   },
   {
     "key": "3-serie-em::lingua-portuguesa",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Língua Portuguesa e Literatura",
     "periodSlug": "3-serie-em",
     "subjectSlug": "lingua-portuguesa",
@@ -760,7 +760,7 @@
   },
   {
     "key": "3-serie-em::redacao",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Redação",
     "periodSlug": "3-serie-em",
     "subjectSlug": "redacao",
@@ -771,7 +771,7 @@
   },
   {
     "key": "3-serie-em::matematica",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Matemática",
     "periodSlug": "3-serie-em",
     "subjectSlug": "matematica",
@@ -782,7 +782,7 @@
   },
   {
     "key": "3-serie-em::biologia",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Biologia",
     "periodSlug": "3-serie-em",
     "subjectSlug": "biologia",
@@ -793,7 +793,7 @@
   },
   {
     "key": "3-serie-em::fisica",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Física",
     "periodSlug": "3-serie-em",
     "subjectSlug": "fisica",
@@ -804,7 +804,7 @@
   },
   {
     "key": "3-serie-em::quimica",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Química",
     "periodSlug": "3-serie-em",
     "subjectSlug": "quimica",
@@ -815,7 +815,7 @@
   },
   {
     "key": "3-serie-em::historia",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "História",
     "periodSlug": "3-serie-em",
     "subjectSlug": "historia",
@@ -826,7 +826,7 @@
   },
   {
     "key": "3-serie-em::geografia",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Geografia",
     "periodSlug": "3-serie-em",
     "subjectSlug": "geografia",
@@ -837,7 +837,7 @@
   },
   {
     "key": "3-serie-em::filosofia",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Filosofia",
     "periodSlug": "3-serie-em",
     "subjectSlug": "filosofia",
@@ -848,7 +848,7 @@
   },
   {
     "key": "3-serie-em::sociologia",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Sociologia",
     "periodSlug": "3-serie-em",
     "subjectSlug": "sociologia",
@@ -859,7 +859,7 @@
   },
   {
     "key": "3-serie-em::lingua-inglesa",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Língua Inglesa",
     "periodSlug": "3-serie-em",
     "subjectSlug": "lingua-inglesa",
@@ -870,7 +870,7 @@
   },
   {
     "key": "3-serie-em::lingua-espanhola",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Língua Espanhola",
     "periodSlug": "3-serie-em",
     "subjectSlug": "lingua-espanhola",
@@ -881,7 +881,7 @@
   },
   {
     "key": "6-ano-ef::educacao-fisica",
-    "grade": "6º ano do Ensino Fundamental",
+    "grade": "6ª série do Ensino Fundamental",
     "subject": "Educação Física",
     "periodSlug": "6-ano-ef",
     "subjectSlug": "educacao-fisica",
@@ -892,7 +892,7 @@
   },
   {
     "key": "7-ano-ef::ciencias",
-    "grade": "7º ano do Ensino Fundamental",
+    "grade": "7ª série do Ensino Fundamental",
     "subject": "Ciências",
     "periodSlug": "7-ano-ef",
     "subjectSlug": "ciencias",
@@ -903,7 +903,7 @@
   },
   {
     "key": "8-ano-ef::geografia",
-    "grade": "8º ano do Ensino Fundamental",
+    "grade": "8ª série do Ensino Fundamental",
     "subject": "Geografia",
     "periodSlug": "8-ano-ef",
     "subjectSlug": "geografia",
@@ -914,7 +914,7 @@
   },
   {
     "key": "3-serie-em::arte",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Arte",
     "periodSlug": "3-serie-em",
     "subjectSlug": "arte",
@@ -925,7 +925,7 @@
   },
   {
     "key": "3-serie-em::educacao-fisica",
-    "grade": "3ª série do Ensino Médio",
+    "grade": "3º ano do Ensino Médio",
     "subject": "Educação Física",
     "periodSlug": "3-serie-em",
     "subjectSlug": "educacao-fisica",

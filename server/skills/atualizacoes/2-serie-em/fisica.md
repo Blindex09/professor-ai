@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Física (2ª série do Ensino Médio)
+Skill de Atualização Contínua: Física (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A legislação vigente para o Ensino Médio em 2026 é a Lei número 14.945, sancionada em 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996). Essa lei reestruturou o Ensino Médio, ampliando a Formação Geral Básica de 1.800 para 2.400 horas dentro da carga horária mínima total de 3.000 horas em três anos, além de restabelecer a obrigatoriedade integral de Física, Química e Biologia na área de Ciências da Natureza e suas Tecnologias. O cronograma nacional iniciou a implementação na 1ª série em 2025 e alcançou a 2ª série em 2026. No PNLD 2026 (ciclo de atendimento de 2026 a 2029), os materiais de Física integram coleções da área de Ciências da Natureza com livro impresso, versão digital em HTML5 e objetos educacionais digitais.
+A legislação vigente para o Ensino Médio em 2026 é a Lei número 14.945, sancionada em 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996). Essa lei reestruturou o Ensino Médio, ampliando a Formação Geral Básica de 1.800 para 2.400 horas dentro da carga horária mínima total de 3.000 horas em três anos, além de restabelecer a obrigatoriedade integral de Física, Química e Biologia na área de Ciências da Natureza e suas Tecnologias. O cronograma nacional iniciou a implementação no 1º ano em 2025 e alcançou o 2º ano em 2026. No PNLD 2026 (ciclo de atendimento de 2026 a 2029), os materiais de Física integram coleções da área de Ciências da Natureza com livro impresso, versão digital em HTML5 e objetos educacionais digitais.
 
 Na Base Nacional Comum Curricular (BNCC), os conteúdos desta série articulam-se principalmente às seguintes habilidades:
 EM13CNT102: prever, avaliar intervenções e construir protótipos de sistemas térmicos voltados à sustentabilidade, analisando variáveis termodinâmicas.
@@ -13,7 +13,7 @@ EM13CNT104 e EM13CNT207: analisar modelos ondulatórios, características de ond
 EM13CNT106: aplicar modelos geométricos e ondulatórios para explicar fenômenos ópticos e o funcionamento de instrumentos.
 EM13CNT205: interpretar fenômenos térmicos do cotidiano e os limites impostos pelas leis da termodinâmica.
 
-No ENEM e nas matrizes do INEP, a 2ª série concentra a Termologia, a Termodinâmica, a Óptica Geométrica e a Ondulatória, sempre com foco em eficiência energética, conforto térmico, visão, telecomunicações e poluição sonora.
+No ENEM e nas matrizes do INEP, o 2º ano concentra a Termologia, a Termodinâmica, a Óptica Geométrica e a Ondulatória, sempre com foco em eficiência energética, conforto térmico, visão, telecomunicações e poluição sonora.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

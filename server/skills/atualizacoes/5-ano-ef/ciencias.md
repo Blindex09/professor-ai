@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Ciências (5º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Ciências (5ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Ciências no 5º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), especialmente nas unidades temáticas Matéria e Energia e Vida e Evolução. As habilidades oficiais aplicadas aos tópicos desta grade são:
+O ensino de Ciências na 5ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), especialmente nas unidades temáticas Matéria e Energia e Vida e Evolução. As habilidades oficiais aplicadas aos tópicos desta grade são:
 EF05CI01: explorar propriedades físicas dos materiais (densidade, condutibilidade, solubilidade, magnetismo, dureza e elasticidade).
 EF05CI02: aplicar mudanças de estado físico da água para explicar o ciclo hidrológico e suas implicações no clima, agricultura, geração de energia elétrica, água potável e ecossistemas.
 EF05CI03: selecionar argumentos que justifiquem a importância da cobertura vegetal para o ciclo da água, conservação dos solos, cursos de água e qualidade do ar.
@@ -17,7 +17,7 @@ EF05CI09: discutir a ocorrência de distúrbios nutricionais (obesidade, subnutr
 
 Na legislação recente, destaca-se a Lei nº 14.926, de 17 de julho de 2024, que alterou a Política Nacional de Educação Ambiental (Lei nº 9.795 de 1999). Ela tornou obrigatória a inclusão transversal de temas sobre mudanças climáticas, proteção da biodiversidade e prevenção de riscos e desastres socioambientais (como enchentes e secas) nos currículos escolares.
 
-No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), os livros de Ciências do 3º ao 5º ano são classificados como reutilizáveis. Em 2026, o MEC e o FNDE divulgaram o Guia Digital do PNLD para os Anos Iniciais referente ao ciclo 2027 a 2030, reforçando a atitude investigativa e o letramento científico. Na área da saúde, o Ministério da Saúde mantém como referência oficial o Guia Alimentar para a População Brasileira (segunda edição), que classifica os alimentos pelo grau de processamento (Classificação NOVA).
+No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), os livros de Ciências do 3º à 5ª série são classificados como reutilizáveis. Em 2026, o MEC e o FNDE divulgaram o Guia Digital do PNLD para os Anos Iniciais referente ao ciclo 2027 a 2030, reforçando a atitude investigativa e o letramento científico. Na área da saúde, o Ministério da Saúde mantém como referência oficial o Guia Alimentar para a População Brasileira (segunda edição), que classifica os alimentos pelo grau de processamento (Classificação NOVA).
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

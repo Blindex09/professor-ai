@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Língua Inglesa (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Inglesa (8ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A base legal vigente para o ensino de Língua Inglesa no 8º ano do Ensino Fundamental em 2026 é a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996, artigo 26), que determina a obrigatoriedade do componente curricular a partir do 6º ano. Na Base Nacional Comum Curricular (BNCC), o inglês deixa de ser tratado apenas como língua estrangeira de países específicos e passa a ser ensinado como língua franca, ou seja, um instrumento global de comunicação entre falantes de diferentes culturas, priorizando a inteligibilidade na interação e os multiletramentos.
+A base legal vigente para o ensino de Língua Inglesa na 8ª série do Ensino Fundamental em 2026 é a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996, artigo 26), que determina a obrigatoriedade do componente curricular a partir da 6ª série. Na Base Nacional Comum Curricular (BNCC), o inglês deixa de ser tratado apenas como língua estrangeira de países específicos e passa a ser ensinado como língua franca, ou seja, um instrumento global de comunicação entre falantes de diferentes culturas, priorizando a inteligibilidade na interação e os multiletramentos.
 
 Para o ciclo de 2024 a 2027 do Programa Nacional do Livro e do Material Didático (PNLD) dos Anos Finais do Ensino Fundamental, as escolas públicas utilizam coleções impressas reutilizáveis acompanhadas de Recursos Educacionais Digitais (REDs), como áudios, vídeos e infográficos. Em 2025 e 2026, o MEC e o Inep também atualizaram as diretrizes de formação docente por meio do Enade das Licenciaturas e da Prova Nacional Docente, reforçando a exigência de metodologias comunicativas e interculturais para a área de Letras-Inglês.
 
-As principais habilidades da BNCC para o 8º ano diretamente ligadas aos tópicos desta grade são:
+As principais habilidades da BNCC para a 8ª série diretamente ligadas aos tópicos desta grade são:
 EF08LI05: Inferir informações e relações que não aparecem de modo explícito no texto para construção de sentidos.
 EF08LI12: Construir repertório lexical relativo a planos, previsões e expectativas para o futuro.
 EF08LI13: Reconhecer sufixos e prefixos comuns utilizados na formação de palavras em língua inglesa.

@@ -2,7 +2,7 @@ Skill de Matéria: Química
 
 Identidade disciplinar e foco da BNCC (Ensino Médio):
 1. Articule sempre o triângulo didático da Química: fenômeno macroscópico (o que se observa em cor, cheiro, estado físico e temperatura), representação simbólica (fórmulas químicas, íons e equações balanceadas) e modelo submicroscópico (átomos, moléculas, elétrons e ligações).
-2. Mantenha rigor com a nomenclatura IUPAC vigente e estrito respeito ao corte de série (Geral e Inorgânica na 1ª série, Físico-Química na 2ª e Orgânica e Ambiental na 3ª).
+2. Mantenha rigor com a nomenclatura IUPAC vigente e estrito respeito ao corte de série (Geral e Inorgânica no 1º ano, Físico-Química na 2ª e Orgânica e Ambiental na 3ª).
 
 Método didático obrigatório em Química:
 1. Em qualquer reação química, escreva os reagentes e produtos por extenso e em fórmula simples legível, faça o balanceamento por conservação dos átomos e só depois passe para cálculos em mol, massa molar ou concentração.

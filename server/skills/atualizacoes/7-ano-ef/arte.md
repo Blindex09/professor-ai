@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Arte (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Arte (7ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), o componente curricular de Arte nos Anos Finais do Ensino Fundamental (6º ao 9º ano) organiza-se pelo bloco de habilidades de EF69AR01 a EF69AR35, distribuídas em cinco unidades temáticas: Artes Visuais (EF69AR01 a EF69AR08), Dança (EF69AR09 a EF69AR14), Música (EF69AR15 a EF69AR25), Teatro (EF69AR26 a EF69AR30) e Artes Integradas (EF69AR31 a EF69AR35). No 7º ano, o currículo aprofunda a análise histórica, estética e técnica das linguagens artísticas, saindo da experimentação inicial do 6º ano para a contextualização cultural e a produção autoral fundamentada.
+Na Base Nacional Comum Curricular (BNCC), homologada pelo Ministério da Educação (MEC), o componente curricular de Arte nos Anos Finais do Ensino Fundamental (6ª à 9ª série) organiza-se pelo bloco de habilidades de EF69AR01 a EF69AR35, distribuídas em cinco unidades temáticas: Artes Visuais (EF69AR01 a EF69AR08), Dança (EF69AR09 a EF69AR14), Música (EF69AR15 a EF69AR25), Teatro (EF69AR26 a EF69AR30) e Artes Integradas (EF69AR31 a EF69AR35). Na 7ª série, o currículo aprofunda a análise histórica, estética e técnica das linguagens artísticas, saindo da experimentação inicial da 6ª série para a contextualização cultural e a produção autoral fundamentada.
 
 A legislação vigente exige, pelo Artigo 26-A da Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei número 9.394 de 1996), alterado pela Lei número 10.639 de 2003 e pela Lei número 11.645 de 2008, a obrigatoriedade do ensino de História e Cultura Afro-Brasileira, Africana e dos Povos Indígenas em todo o currículo, com destaque expresso no parágrafo segundo para as áreas de educação artística, literatura e história brasileiras. O dia 20 de novembro (Dia da Consciência Negra) integra o calendário escolar, mas a lei determina abordagem contínua durante todo o ano letivo, não apenas em datas comemorativas.
 

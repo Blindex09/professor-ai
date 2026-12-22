@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Geografia (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Geografia (7ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No 7º ano do Ensino Fundamental, o ensino de Geografia tem como objeto central o território brasileiro, sua formação histórica e espacial, sua população, suas regiões e suas dinâmicas naturais e econômicas.
+Na 7ª série do Ensino Fundamental, o ensino de Geografia tem como objeto central o território brasileiro, sua formação histórica e espacial, sua população, suas regiões e suas dinâmicas naturais e econômicas.
 
-Base Nacional Comum Curricular (BNCC), homologada em dezembro de 2017: define 12 habilidades obrigatórias para o 7º ano de Geografia, identificadas pelos códigos EF07GE01 a EF07GE12.
+Base Nacional Comum Curricular (BNCC), homologada em dezembro de 2017: define 12 habilidades obrigatórias para a 7ª série de Geografia, identificadas pelos códigos EF07GE01 a EF07GE12.
 EF07GE01: avaliar ideias e estereótipos sobre paisagens e formação territorial do Brasil nos meios de comunicação.
 EF07GE02: analisar a influência dos fluxos econômicos e populacionais na formação socioeconômica e territorial brasileira.
 EF07GE03: reconhecer as territorialidades de povos indígenas, comunidades quilombolas, povos das florestas e do cerrado, ribeirinhos e caiçaras como direitos legais.

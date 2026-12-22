@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Biologia (2ª série do Ensino Médio)
+Skill de Atualização Contínua: Biologia (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A legislação vigente que rege a 2ª série do Ensino Médio em 2026 é a Lei nº 14.945, de 31 de julho de 2024, que instituiu a nova Política Nacional de Ensino Médio. Essa lei ampliou a Formação Geral Básica de 1.800 horas para 2.400 horas dentro da carga mínima de 3.000 horas, garantindo espaço obrigatório e contínuo para Biologia, Física e Química. Conforme o cronograma oficial do Ministério da Educação, a implementação começou em 2025 na 1ª série e passou a valer obrigatoriamente na 2ª série em 2026.
+A legislação vigente que rege o 2º ano do Ensino Médio em 2026 é a Lei nº 14.945, de 31 de julho de 2024, que instituiu a nova Política Nacional de Ensino Médio. Essa lei ampliou a Formação Geral Básica de 1.800 horas para 2.400 horas dentro da carga mínima de 3.000 horas, garantindo espaço obrigatório e contínuo para Biologia, Física e Química. Conforme o cronograma oficial do Ministério da Educação, a implementação começou em 2025 no 1º ano e passou a valer obrigatoriamente no 2º ano em 2026.
 
-Na Base Nacional Comum Curricular, instituída pela Resolução CNE/CP nº 4, de 17 de dezembro de 2018, a Biologia integra a área de Ciências da Natureza e suas Tecnologias. As habilidades centrais para os conteúdos da 2ª série são: EM13CNT202, que trata da análise das diversas formas de manifestação da vida em diferentes níveis de organização e dos fatores ambientais favoráveis ou limitantes; EM13CNT203, que aborda a avaliação de intervenções nos ecossistemas e seus impactos nos seres vivos e no corpo humano; e EM13CNT301, voltada à investigação científica, formulação de hipóteses e interpretação de modelos e dados.
+Na Base Nacional Comum Curricular, instituída pela Resolução CNE/CP nº 4, de 17 de dezembro de 2018, a Biologia integra a área de Ciências da Natureza e suas Tecnologias. As habilidades centrais para os conteúdos do 2º ano são: EM13CNT202, que trata da análise das diversas formas de manifestação da vida em diferentes níveis de organização e dos fatores ambientais favoráveis ou limitantes; EM13CNT203, que aborda a avaliação de intervenções nos ecossistemas e seus impactos nos seres vivos e no corpo humano; e EM13CNT301, voltada à investigação científica, formulação de hipóteses e interpretação de modelos e dados.
 
 Em 2026 também entrou em vigor o ciclo do PNLD Ensino Médio 2026 a 2029, coordenado pelo MEC e pelo FNDE, com obras de Biologia alinhadas à BNCC. No ENEM, aplicado pelo INEP, esses conteúdos são cobrados de forma contextualizada em saúde pública, biodiversidade, fisiologia e ambiente.
 

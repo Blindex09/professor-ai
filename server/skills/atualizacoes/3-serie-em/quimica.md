@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Química (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Química (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A organização do Ensino Médio brasileiro segue a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 1996), alterada pela Lei nº 14.945, de 31 de julho de 2024, que instituiu a nova Política Nacional de Ensino Médio. Essa lei ampliou a carga horária mínima da Formação Geral Básica de 1.800 para 2.400 horas nos três anos, mantendo o mínimo de 600 horas para os itinerários formativos, totalizando 3.000 horas. A implementação ocorre de forma escalonada: começou na 1ª série em 2025, avançou para a 2ª série em 2026 e alcançará a 3ª série em 2027. Portanto, estudantes que cursam a 3ª série em 2026 ainda concluem o ciclo sob a transição curricular anterior, mas já com foco fortalecido na Formação Geral Básica e na preparação para o ENEM.
+A organização do Ensino Médio brasileiro segue a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394, de 1996), alterada pela Lei nº 14.945, de 31 de julho de 2024, que instituiu a nova Política Nacional de Ensino Médio. Essa lei ampliou a carga horária mínima da Formação Geral Básica de 1.800 para 2.400 horas nos três anos, mantendo o mínimo de 600 horas para os itinerários formativos, totalizando 3.000 horas. A implementação ocorre de forma escalonada: começou no 1º ano em 2025, avançou para o 2º ano em 2026 e alcançará o 3º ano em 2027. Portanto, estudantes que cursam o 3º ano em 2026 ainda concluem o ciclo sob a transição curricular anterior, mas já com foco fortalecido na Formação Geral Básica e na preparação para o ENEM.
 
 No âmbito dos materiais didáticos, vigora o PNLD 2026 para o Ensino Médio (Edital de Convocação CGPLI nº 02/2024, ciclo 2026 a 2029), que posiciona a Química na área de Ciências da Natureza e suas Tecnologias, com forte ênfase em contextualização socioambiental, Ciência, Tecnologia e Sociedade e recursos digitais acessíveis.
 
-Na Base Nacional Comum Curricular (BNCC), as habilidades centrais para Química na 3ª série do Ensino Médio são:
+Na Base Nacional Comum Curricular (BNCC), as habilidades centrais para Química no 3º ano do Ensino Médio são:
 EM13CNT101: analisar transformações e conservações de matéria e energia em sistemas cotidianos e processos produtivos sustentáveis.
 EM13CNT104: avaliar benefícios e riscos à saúde e ao ambiente considerando composição, toxicidade e reatividade de materiais e produtos, propondo soluções de uso e descarte responsáveis.
 EM13CNT105: analisar os ciclos biogeoquímicos (especialmente o ciclo do carbono) e a interferência humana sobre eles.

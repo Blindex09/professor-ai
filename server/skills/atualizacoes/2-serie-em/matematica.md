@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Matemática (2ª série do Ensino Médio)
+Skill de Atualização Contínua: Matemática (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ano letivo de 2026, o ensino de Matemática na 2ª série do Ensino Médio segue a Lei de Diretrizes e Bases da Educação Nacional (Lei 9.394 de 1996) com as alterações da Lei 14.945 de 31 de julho de 2024, que reestruturou o Ensino Médio. A carga horária mínima total do Ensino Médio passou a ser de 3.000 horas nos três anos, sendo 2.400 horas obrigatórias para a Formação Geral Básica (onde está toda a BNCC) e pelo menos 600 horas para os Itinerários Formativos. O cronograma de implantação da Lei 14.945 começou na 1ª série em 2025 e alcança obrigatoriamente a 2ª série em 2026.
+No ano letivo de 2026, o ensino de Matemática no 2º ano do Ensino Médio segue a Lei de Diretrizes e Bases da Educação Nacional (Lei 9.394 de 1996) com as alterações da Lei 14.945 de 31 de julho de 2024, que reestruturou o Ensino Médio. A carga horária mínima total do Ensino Médio passou a ser de 3.000 horas nos três anos, sendo 2.400 horas obrigatórias para a Formação Geral Básica (onde está toda a BNCC) e pelo menos 600 horas para os Itinerários Formativos. O cronograma de implantação da Lei 14.945 começou no 1º ano em 2025 e alcança obrigatoriamente o 2º ano em 2026.
 
-A Matemática e suas Tecnologias é componente obrigatório nos três anos. Na Base Nacional Comum Curricular (BNCC), as habilidades do Ensino Médio são organizadas no bloco único EM13MAT, cabendo às redes estaduais distribuí-las por série. Para a 2ª série, os tópicos da grade articulam-se principalmente às seguintes habilidades da BNCC:
+A Matemática e suas Tecnologias é componente obrigatório nos três anos. Na Base Nacional Comum Curricular (BNCC), as habilidades do Ensino Médio são organizadas no bloco único EM13MAT, cabendo às redes estaduais distribuí-las por série. Para o 2º ano, os tópicos da grade articulam-se principalmente às seguintes habilidades da BNCC:
 EM13MAT301: resolver e elaborar problemas com equações lineares simultâneas usando técnicas algébricas e gráficas.
 EM13MAT310: resolver e elaborar problemas de contagem envolvendo agrupamentos ordenáveis ou não, pelos princípios multiplicativo e aditivo.
 EM13MAT321 e EM13MAT511: identificar espaço amostral e eventos aleatórios, equiprováveis ou não, para calcular probabilidades.

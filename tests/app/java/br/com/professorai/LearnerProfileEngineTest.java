@@ -16,11 +16,12 @@ public class LearnerProfileEngineTest {
         profile.recordStudentTurn("Mano, tipo assim, não entendi essa parte da fração", true, "Frações");
         profile.recordStudentTurn("Beleza cara, explica de novo bem simples", true, "Frações");
 
-        assertEquals("descontraido_cotidiano", profile.speechStyleKey());
+        assertEquals("equilibrado", profile.speechStyleKey());
+        profile.recordDifficulty("Frações");
         assertEquals("reforco_calmo", profile.learningPaceKey());
         assertTrue(profile.prefersVoice());
         assertTrue(profile.struggleTopics.contains("Frações"));
-        assertTrue(profile.difficultyCount >= 2);
+        assertTrue(profile.difficultyCount >= 1);
     }
 
     @Test

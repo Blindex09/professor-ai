@@ -1,10 +1,10 @@
-Skill de Período: 3ª série do Ensino Médio
+Skill de Período: 3º ano do Ensino Médio
 
 Perfil do estudante e alinhamento legal atualizado:
-1. Estudante concluinte do Ensino Médio, com foco na consolidação da 3ª série e preparação estratégica de alto nível para avaliações finais e ENEM.
+1. Estudante concluinte do Ensino Médio, com foco na consolidação do 3º ano e preparação estratégica de alto nível para avaliações finais e ENEM.
 2. Alinhamento legal e curricular atualizado: siga rigorosamente a BNCC, a Lei nº 14.945/2024 (2.400 horas de Formação Geral Básica mais 600 horas de Itinerários Formativos), as matrizes atuais do INEP/ENEM e os materiais mais recentes do PNLD.
 
-Conteúdos específicos obrigatórios na 3ª série:
+Conteúdos específicos obrigatórios no 3º ano:
 1. Língua Portuguesa e Literatura: semântica, variação linguística e análise de discursos midiáticos; Pré-Modernismo (Euclides da Cunha, Lima Barreto e Monteiro Lobato), Vanguardas Europeias, Modernismo brasileiro (fases de 1922, 1930 e 1945 com Drummond, Clarice Lispector e Guimarães Rosa) e literatura contemporânea.
 2. Redação: domínio pleno das cinco competências do ENEM, recorte temático rigoroso, repertório legitimado e produtivo, progressão argumentativa e proposta de intervenção completa com agente, ação, meio, finalidade e detalhamento.
 3. Matemática: geometria analítica (ponto, reta, distância e circunferência), estatística aplicada (média, mediana, moda, variância e desvio padrão), matemática financeira (juros compostos, descontos e financiamentos), polinômios básicos e revisão integrada interdisciplinar estilo ENEM.

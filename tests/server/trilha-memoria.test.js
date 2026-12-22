@@ -9,7 +9,7 @@ const server = path.join(__dirname, '..', '..', 'server');
 const memoria = require(path.join(server, 'trail-memory.js'));
 const curriculum = require(path.join(server, 'curriculum.js'));
 
-const grade = '8º ano do Ensino Fundamental';
+const grade = '8ª série do Ensino Fundamental';
 const subjectData = curriculum.getSubjectData(grade, 'Matemática');
 const aluno = `teste-memoria-${process.pid}`;
 const arquivo = path.join(server, 'runtime', 'memoria', `${aluno}.json`);
@@ -50,7 +50,7 @@ test('a prática lembra o que a explicação ensinou e a trilha não perde o fio
 test('a memória de um aluno não aparece para outro, nem de outra série ou matéria', () => {
     const topico = subjectData.lessons[0];
     assert.doesNotMatch(memoria.contextFor('outro-aluno-123', { grade, subject: 'Matemática', lessonTopic: topico, subjectData }), /JÁ ENSINOU/);
-    assert.doesNotMatch(memoria.contextFor(aluno, { grade: '9º ano do Ensino Fundamental', subject: 'Matemática', lessonTopic: topico, subjectData }), /JÁ ENSINOU/);
+    assert.doesNotMatch(memoria.contextFor(aluno, { grade: '9ª série do Ensino Fundamental', subject: 'Matemática', lessonTopic: topico, subjectData }), /JÁ ENSINOU/);
 });
 
 test('aluno novo na matéria recebe a sondagem inicial; quem já estudou, não', () => {

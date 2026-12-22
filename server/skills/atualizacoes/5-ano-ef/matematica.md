@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Matemática (5º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Matemática (5ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Matemática no 5º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017. As habilidades centrais para os tópicos previstos são: EF05MA01 (sistema de numeração decimal até centenas de milhar), EF05MA02 (números racionais na forma decimal), EF05MA03 (frações como parte de um todo e quociente de divisão), EF05MA04 (frações equivalentes), EF05MA05 (comparação e ordenação de racionais na reta numérica), EF05MA06 (porcentagens 10%, 25%, 50%, 75% e 100%), EF05MA07 (adição e subtração com naturais e decimais), EF05MA08 (multiplicação e divisão com naturais e decimais por multiplicador ou divisor natural), EF05MA19 (medidas de comprimento, área, massa, tempo, temperatura e capacidade com conversão de unidades usuais) e EF05MA20 (relação entre perímetro e área em figuras planas).
+O ensino de Matemática na 5ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017. As habilidades centrais para os tópicos previstos são: EF05MA01 (sistema de numeração decimal até centenas de milhar), EF05MA02 (números racionais na forma decimal), EF05MA03 (frações como parte de um todo e quociente de divisão), EF05MA04 (frações equivalentes), EF05MA05 (comparação e ordenação de racionais na reta numérica), EF05MA06 (porcentagens 10%, 25%, 50%, 75% e 100%), EF05MA07 (adição e subtração com naturais e decimais), EF05MA08 (multiplicação e divisão com naturais e decimais por multiplicador ou divisor natural), EF05MA19 (medidas de comprimento, área, massa, tempo, temperatura e capacidade com conversão de unidades usuais) e EF05MA20 (relação entre perímetro e área em figuras planas).
 
 No âmbito das políticas recentes do Ministério da Educação (MEC) e do Inep, destacam-se três marcos vigentes em 2025 e 2026:
 Portaria MEC nº 835 de 2025, que regulamenta o Compromisso Nacional Toda Matemática, articulando orientações curriculares e recomposição de aprendizagens matemáticas nos anos iniciais.
-Portaria Inep nº 435 de 2025, que estabelece as diretrizes do Sistema de Avaliação da Educação Básica (SAEB), mantendo o 5º ano como etapa censitária obrigatória nas escolas públicas, com foco em resolução de problemas e alinhamento progressivo das matrizes de referência à BNCC.
+Portaria Inep nº 435 de 2025, que estabelece as diretrizes do Sistema de Avaliação da Educação Básica (SAEB), mantendo a 5ª série como etapa censitária obrigatória nas escolas públicas, com foco em resolução de problemas e alinhamento progressivo das matrizes de referência à BNCC.
 Portaria Inep nº 424 de 2026, que define critérios de transparência ativa e divulgação gradual de itens de edições anteriores do SAEB, permitindo aos professores usar itens oficiais como diagnóstico em sala.
 
 2. Plano de ensino e conteúdo exato por tópico da grade

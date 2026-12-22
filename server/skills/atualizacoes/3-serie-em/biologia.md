@@ -1,4 +1,4 @@
-Skill de Atualização Contínua: Biologia (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Biologia (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
@@ -6,7 +6,7 @@ Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de ref
 
 A organização do Ensino Médio brasileiro em 2026 segue a Lei número 14.945 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996) e redefiniu o Novo Ensino Médio, regulamentada pela Resolução CNE/CEB número 2 de novembro de 2024. Pela regra vigente, a Formação Geral Básica tem carga horária mínima obrigatória de 2.400 horas no ensino regular (e 2.100 horas nos cursos técnicos integrados), garantindo a presença obrigatória do componente Biologia dentro da área de Ciências da Natureza e suas Tecnologias, ao lado de Física e Química. O restante da carga horária até 3.000 horas compõe os Itinerários Formativos de Aprofundamento. No PNLD Ensino Médio do ciclo de 2026 a 2029, coordenado pelo MEC e pelo FNDE, as obras de Biologia seguem divididas entre livros específicos da área e projetos integradores.
 
-Na Base Nacional Comum Curricular (BNCC), os conteúdos da 3ª série do Ensino Médio mobilizam principalmente as habilidades:
+Na Base Nacional Comum Curricular (BNCC), os conteúdos do 3º ano do Ensino Médio mobilizam principalmente as habilidades:
 EM13CNT101: analisar transformações e conservações de matéria e energia em sistemas, base para cadeias alimentares e fluxo energético.
 EM13CNT105: analisar os ciclos biogeoquímicos e interpretar os efeitos de fenômenos naturais e da interferência humana.
 EM13CNT201: analisar e utilizar modelos científicos sobre surgimento e evolução da vida.

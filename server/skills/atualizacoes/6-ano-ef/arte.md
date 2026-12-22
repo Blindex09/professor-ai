@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Arte (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Arte (6ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No Brasil, o ensino de Arte no 6º ano do Ensino Fundamental é regido pela Lei de Diretrizes e Bases da Educação Nacional, Lei número 9.394 de 1996, cujo artigo 26, parágrafo 2º, estabelece a Arte como componente curricular obrigatório na Educação Básica. A Lei número 13.278, de 2 de maio de 2016, alterou o parágrafo 6º do artigo 26 da LDB e definiu que as artes visuais, a dança, a música e o teatro são as quatro linguagens que constituem obrigatoriamente esse componente curricular.
+No Brasil, o ensino de Arte na 6ª série do Ensino Fundamental é regido pela Lei de Diretrizes e Bases da Educação Nacional, Lei número 9.394 de 1996, cujo artigo 26, parágrafo 2º, estabelece a Arte como componente curricular obrigatório na Educação Básica. A Lei número 13.278, de 2 de maio de 2016, alterou o parágrafo 6º do artigo 26 da LDB e definiu que as artes visuais, a dança, a música e o teatro são as quatro linguagens que constituem obrigatoriamente esse componente curricular.
 
 Em agosto de 2026, o Ministério da Educação e o Conselho Nacional de Educação homologaram a Resolução CNE/CEB número 5, de 18 de agosto de 2026, baseada no Parecer CNE/CEB número 2 de 2026. Essa norma instituiu as Diretrizes Operacionais para o Ensino de Arte na Educação Básica, reforçando que a disciplina deve ser tratada como campo de conhecimento próprio, e não como atividade improvisada ou apenas para datas comemorativas, valorizando a atuação de professores habilitados nas quatro linguagens.
 
-Na Base Nacional Comum Curricular, homologada pelo MEC, as habilidades de Arte dos Anos Finais do Ensino Fundamental (6º ao 9º ano) usam o código unificado EF69AR, sendo aprofundadas gradualmente em cada série. Para os tópicos do 6º ano, destacam-se:
+Na Base Nacional Comum Curricular, homologada pelo MEC, as habilidades de Arte dos Anos Finais do Ensino Fundamental (6ª à 9ª série) usam o código unificado EF69AR, sendo aprofundadas gradualmente em cada série. Para os tópicos da 6ª série, destacam-se:
 Artes Visuais: EF69AR01 (pesquisar e analisar formas distintas das artes visuais tradicionais e contemporâneas), EF69AR02 (pesquisar estilos visuais no tempo e no espaço), EF69AR04 (analisar elementos constitutivos como ponto, linha, forma, direção, cor, tom, escala, dimensão, espaço e movimento) e EF69AR05 (experimentar desenho, pintura, colagem, escultura e modelagem).
 Dança: EF69AR09 (pesquisar formas de dança em diferentes tempos e espaços, combatendo preconceitos), EF69AR10 (experimentar fatores de movimento: tempo, peso, espaço e fluência) e EF69AR13 (investigar brincadeiras e danças coletivas de diferentes matrizes culturais).
 Música: EF69AR16 (analisar usos e funções da música tradicional e folclórica), EF69AR17 (explorar fontes sonoras e timbres), EF69AR19 (explorar formas de registro musical, tradicional e criativo) e EF69AR21 (analisar a paisagem sonora e os elementos constitutivos da música: altura, intensidade, timbre, duração, densidade e textura).

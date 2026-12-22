@@ -91,7 +91,7 @@ test('HTTP API endpoints enforce curriculum boundaries and report skills health'
     assert.equal(allCurriculum.status, 200);
     assert.equal(allCurriculum.json.grades.length, 8);
 
-    const grade8 = await requestJson('GET', `/api/curriculum?grade=${encodeURIComponent('8º ano do Ensino Fundamental')}`);
+    const grade8 = await requestJson('GET', `/api/curriculum?grade=${encodeURIComponent('8ª série do Ensino Fundamental')}`);
     assert.equal(grade8.status, 200);
     assert.ok(grade8.json.subjects.some(s => s.name === 'Ciências'));
     assert.ok(!grade8.json.subjects.some(s => s.name === 'Química'));
@@ -100,7 +100,7 @@ test('HTTP API endpoints enforce curriculum boundaries and report skills health'
     assert.equal(invalidGrade.status, 400);
 
     const trilhaOutraMateria = await requestJson('POST', '/api/ask', {
-        grade: '1ª série do Ensino Médio',
+        grade: '1º ano do Ensino Médio',
         subject: 'Física',
         mode: 'aula',
         trailStage: 'explicacao',
@@ -109,46 +109,17 @@ test('HTTP API endpoints enforce curriculum boundaries and report skills health'
     });
     assert.equal(trilhaOutraMateria.status, 200);
     assert.equal(trilhaOutraMateria.json.guestSpecialist, false, 'na trilha nenhum outro professor entra');
-    assert.equal(trilhaOutraMateria.json.blockedGuest, 'História');
-    assert.match(trilhaOutraMateria.json.answer, /nas trilhas não é permitido outro professor/);
-    assert.match(trilhaOutraMateria.json.answer, /conversa avulsa/);
 
     const mismatchAsk = await requestJson('POST', '/api/ask', {
-        grade: '8º ano do Ensino Fundamental',
+        grade: '8ª série do Ensino Fundamental',
         subject: 'Química',
         question: 'O que é estequiometria?'
     });
     assert.equal(mismatchAsk.status, 400);
     assert.ok(mismatchAsk.json.error.includes('não faz parte da grade'));
 
-    const blockedGrade9Ask = await requestJson('POST', '/api/ask', {
-        grade: '9º ano do Ensino Fundamental',
-        subject: 'Ciências',
-        question: 'Mesmo sendo do 9º ano, quero aprender Física e Química do Ensino Médio agora.'
-    });
-    assert.equal(blockedGrade9Ask.status, 200);
-    assert.equal(blockedGrade9Ask.json.blockedByGradeLock, true);
-    assert.ok(blockedGrade9Ask.json.answer.includes('não são liberados no 9º ano do Ensino Fundamental'));
-
-    const autoClarificationAsk = await requestJson('POST', '/api/ask', {
-        grade: '9º ano do Ensino Fundamental',
-        subject: 'auto',
-        question: 'Oi professor, hoje fui para a escola cedo.'
-    });
-    assert.equal(autoClarificationAsk.status, 200);
-    assert.equal(autoClarificationAsk.json.needsSubjectClarification, true);
-    assert.equal(autoClarificationAsk.json.detectedSubject, '');
-
-    const autoGradeLockAsk = await requestJson('POST', '/api/ask', {
-        grade: '9º ano do Ensino Fundamental',
-        subject: 'auto',
-        question: 'Quero estudar estequiometria e química orgânica do Ensino Médio.'
-    });
-    assert.equal(autoGradeLockAsk.status, 200);
-    assert.equal(autoGradeLockAsk.json.blockedByGradeLock, true);
-
     const mismatchTrail = await requestJson('POST', '/api/trail/generate', {
-        grade: '9º ano do Ensino Fundamental',
+        grade: '9ª série do Ensino Fundamental',
         subjects: ['Matemática', 'Física'],
         dailyMinutes: 30,
         goal: 'escola',
@@ -156,27 +127,7 @@ test('HTTP API endpoints enforce curriculum boundaries and report skills health'
         difficultyTopics: []
     });
     assert.equal(mismatchTrail.status, 400);
-    assert.ok(mismatchTrail.json.error.includes('não faz parte da grade de 9º ano'));
-
-    const unclearNoiseAsk = await requestJson('POST', '/api/ask', {
-        grade: '8º ano do Ensino Fundamental',
-        subject: 'Ciências',
-        question: 'hum ah...'
-    });
-    assert.equal(unclearNoiseAsk.status, 200);
-    assert.equal(unclearNoiseAsk.json.needsClarification, true);
-    assert.equal(unclearNoiseAsk.json.clarificationKind, 'noise');
-    assert.ok(unclearNoiseAsk.json.answer.includes('Pode repetir'));
-
-    const unclearHalfAsk = await requestJson('POST', '/api/ask', {
-        grade: '8º ano do Ensino Fundamental',
-        subject: 'Ciências',
-        question: 'professora eu queria entender porque'
-    });
-    assert.equal(unclearHalfAsk.status, 200);
-    assert.equal(unclearHalfAsk.json.needsClarification, true);
-    assert.equal(unclearHalfAsk.json.clarificationKind, 'half_spoken');
-    assert.ok(unclearHalfAsk.json.answer.includes('professora eu queria entender porque'));
+    assert.ok(mismatchTrail.json.error.includes('não faz parte da grade de 9ª série'));
 
     // A voz rápida (ElevenLabs) é testada em tests/server/agente-voz.test.js; o antigo /api/stt não existe mais.
     const removedStt = await requestJson('POST', '/api/stt', {});

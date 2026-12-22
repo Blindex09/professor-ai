@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Língua Espanhola (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Espanhola (7ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No Brasil, a Base Nacional Comum Curricular (BNCC, homologada pela Portaria MEC nº 1.570/2017 e Resolução CNE/CP nº 2/2017) estabelece a Língua Inglesa como língua estrangeira obrigatória nos Anos Finais do Ensino Fundamental. Por isso, não existem códigos nacionais exclusivos da BNCC para a Língua Espanhola nessa etapa. Os sistemas de ensino estaduais e municipais que ofertam espanhol no 7º ano adaptam a matriz de Língua Inglesa da BNCC (códigos EF07LI01 a EF07LI20) e organizam as aulas nos cinco eixos: Oralidade, Leitura, Escrita, Conhecimentos Linguísticos e Dimensão Intercultural.
+No Brasil, a Base Nacional Comum Curricular (BNCC, homologada pela Portaria MEC nº 1.570/2017 e Resolução CNE/CP nº 2/2017) estabelece a Língua Inglesa como língua estrangeira obrigatória nos Anos Finais do Ensino Fundamental. Por isso, não existem códigos nacionais exclusivos da BNCC para a Língua Espanhola nessa etapa. Os sistemas de ensino estaduais e municipais que ofertam espanhol na 7ª série adaptam a matriz de Língua Inglesa da BNCC (códigos EF07LI01 a EF07LI20) e organizam as aulas nos cinco eixos: Oralidade, Leitura, Escrita, Conhecimentos Linguísticos e Dimensão Intercultural.
 
-Na legislação recente, a Lei nº 14.945, de 31 de julho de 2024, reformulou a Política Nacional de Ensino Médio e incluiu o artigo 35-D na LDB (Lei nº 9.394/1996), determinando que os currículos do Ensino Médio poderão ofertar outras línguas estrangeiras, preferencialmente o espanhol, regulamentado pela Resolução CNE/CEB nº 5/2025. No Ensino Fundamental, a oferta do espanhol continua facultativa para as redes de ensino. No Programa Nacional do Livro e do Material Didático (PNLD), o ciclo PNLD 2024 para os Anos Finais não distribuiu coleções de espanhol, mas os editais preparatórios mais recentes do MEC e FNDE (como o ciclo PNLD 2028) passaram a contemplar novamente a Língua Espanhola para o 6º ao 9º ano.
+Na legislação recente, a Lei nº 14.945, de 31 de julho de 2024, reformulou a Política Nacional de Ensino Médio e incluiu o artigo 35-D na LDB (Lei nº 9.394/1996), determinando que os currículos do Ensino Médio poderão ofertar outras línguas estrangeiras, preferencialmente o espanhol, regulamentado pela Resolução CNE/CEB nº 5/2025. No Ensino Fundamental, a oferta do espanhol continua facultativa para as redes de ensino. No Programa Nacional do Livro e do Material Didático (PNLD), o ciclo PNLD 2024 para os Anos Finais não distribuiu coleções de espanhol, mas os editais preparatórios mais recentes do MEC e FNDE (como o ciclo PNLD 2028) passaram a contemplar novamente a Língua Espanhola para a 6ª à 9ª série.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 
@@ -73,7 +73,7 @@ O que cobrar no exercício: Completar frases com a forma correta do auxiliar hab
 Erros mais comuns dos alunos: Usar o verbo "tener" como auxiliar em vez de "haber" ("yo tengo hablado"), por tradução literal do português "eu tenho falado".
 
 Aula 2: Particípios regulares e irregulares mais usados
-Objetivo: Formar particípios regulares (ado, ido) e memorizar os principais particípios irregulares do 7º ano.
+Objetivo: Formar particípios regulares (ado, ido) e memorizar os principais particípios irregulares da 7ª série.
 Conceitos-chave: Verbos em ar formam ado; verbos em er e ir formam ido; irregulares frecuentes: hecho (hacer), dicho (decir), escrito (escribir), visto (ver), puesto (poner), abierto (abrir), vuelto (volver).
 Definições e regras: O particípio nunca concorda em gênero ou número quando acompanha haber.
 Exemplo resolvido: "Nós já fizemos a tarefa": Nosotros ya hemos hecho la tarea. "Eles viram o filme": Ellos han visto la película.

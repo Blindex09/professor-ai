@@ -13,8 +13,6 @@ const {
     buildAgyCombinedPrompt,
     buildStudentStdin,
     buildTrailStdin,
-    checkOutOfGradeRequest,
-    checkUnclearOrIncompleteInput,
     validateAndFilterTrailSteps
 } = require('../../server/index');
 
@@ -26,8 +24,8 @@ test('all 26 modular knowledge skills exist and are non-empty', () => {
 });
 
 test('composeSystemPrompt loads only the 4 matching skills for the selected period and subject', () => {
-    const g8 = curriculum.getGradeData('8º ano do Ensino Fundamental');
-    const es8 = curriculum.getSubjectData('8º ano do Ensino Fundamental', 'Língua Espanhola');
+    const g8 = curriculum.getGradeData('8ª série do Ensino Fundamental');
+    const es8 = curriculum.getSubjectData('8ª série do Ensino Fundamental', 'Língua Espanhola');
 
     const composed = skillLoader.composeSystemPrompt({
         gradeData: g8,
@@ -41,9 +39,9 @@ test('composeSystemPrompt loads only the 4 matching skills for the selected peri
         'periodos/8-ano-ef.md',
         'materias/lingua-espanhola.md'
     ]);
-    assert.ok(composed.content.includes('Skill de Período: 8º ano do Ensino Fundamental'));
+    assert.ok(composed.content.includes('Skill de Período: 8ª série do Ensino Fundamental'));
     assert.ok(composed.content.includes('Skill de Matéria: Língua Espanhola'));
-    assert.ok(!composed.content.includes('Skill de Período: 3ª série do Ensino Médio'));
+    assert.ok(!composed.content.includes('Skill de Período: 3º ano do Ensino Médio'));
     assert.ok(!composed.content.includes('Skill de Matéria: Química'));
 });
 
@@ -71,11 +69,11 @@ test('sanitizePlainText removes all Markdown, LaTeX, links, and stray asterisks'
 });
 
 test('buildStudentStdin includes period, subject, mode, trailStage, teaching preferences, syllabus, and grade boundary', () => {
-    const gradeData = curriculum.getGradeData('8º ano do Ensino Fundamental');
-    const subjectData = curriculum.getSubjectData('8º ano do Ensino Fundamental', 'Matemática');
+    const gradeData = curriculum.getGradeData('8ª série do Ensino Fundamental');
+    const subjectData = curriculum.getSubjectData('8ª série do Ensino Fundamental', 'Matemática');
 
     const stdin = buildStudentStdin({
-        grade: '8º ano do Ensino Fundamental',
+        grade: '8ª série do Ensino Fundamental',
         subject: 'Matemática',
         mode: 'aula',
         lessonTopic: 'Porcentagens e dízimas periódicas (fração geratriz)',
@@ -98,7 +96,7 @@ test('buildStudentStdin includes period, subject, mode, trailStage, teaching pre
         subjectData
     });
 
-    assert.ok(stdin.includes('Série/Período selecionado: 8º ano do Ensino Fundamental'));
+    assert.ok(stdin.includes('Série/Período selecionado: 8ª série do Ensino Fundamental'));
     assert.ok(stdin.includes('Matéria selecionada: Matemática'));
     assert.ok(stdin.includes('Modo: Aula guiada de escola'));
     assert.ok(stdin.includes('Tela atual da aula: Tela 2 de 4: Prática guiada'));
@@ -112,69 +110,37 @@ test('buildStudentStdin includes period, subject, mode, trailStage, teaching pre
     assert.ok(stdin.includes('NÃO ensine fórmula de Bhaskara'));
 
     const blindStdin = buildStudentStdin({
-        grade: '9º ano do Ensino Fundamental',
+        grade: '9ª série do Ensino Fundamental',
         subject: 'Ciências',
         mode: 'aula',
         lessonTopic: 'Hereditariedade e leis de Mendel',
         visionMode: 'cego',
         question: 'Explique',
         history: [],
-        gradeData: curriculum.getGradeData('9º ano do Ensino Fundamental'),
-        subjectData: curriculum.getSubjectData('9º ano do Ensino Fundamental', 'Ciências')
+        gradeData: curriculum.getGradeData('9ª série do Ensino Fundamental'),
+        subjectData: curriculum.getSubjectData('9ª série do Ensino Fundamental', 'Ciências')
     });
     assert.ok(blindStdin.includes('Estudante cego'));
     assert.ok(blindStdin.includes('audioDescription'));
 
     const sightedStdin = buildStudentStdin({
-        grade: '9º ano do Ensino Fundamental',
+        grade: '9ª série do Ensino Fundamental',
         subject: 'Ciências',
         mode: 'aula',
         lessonTopic: 'Hereditariedade e leis de Mendel',
         visionMode: 'vidente',
         question: 'Explique',
         history: [],
-        gradeData: curriculum.getGradeData('9º ano do Ensino Fundamental'),
-        subjectData: curriculum.getSubjectData('9º ano do Ensino Fundamental', 'Ciências')
+        gradeData: curriculum.getGradeData('9ª série do Ensino Fundamental'),
+        subjectData: curriculum.getSubjectData('9ª série do Ensino Fundamental', 'Ciências')
     });
     assert.ok(sightedStdin.includes('Estudante vidente'));
     assert.ok(sightedStdin.includes('imageSuggestion'));
 });
 
-test('checkOutOfGradeRequest enforces strict grade lock even when student explicitly asks', () => {
-    const req9Fisica = checkOutOfGradeRequest('9º ano do Ensino Fundamental', 'Quero aprender Física mesmo assim', '');
-    assert.equal(req9Fisica.blocked, true);
-    assert.ok(req9Fisica.reason.includes('não são liberados no 9º ano do Ensino Fundamental'));
-
-    const req9Quimica = checkOutOfGradeRequest('9º ano do Ensino Fundamental', 'Me ensina estequiometria e química orgânica', '');
-    assert.equal(req9Quimica.blocked, true);
-
-    const req8Bhaskara = checkOutOfGradeRequest('8º ano do Ensino Fundamental', 'Quero aprender fórmula de Bhaskara hoje', '');
-    assert.equal(req8Bhaskara.blocked, true);
-
-    const req5Bhaskara = checkOutOfGradeRequest('5º ano do Ensino Fundamental', 'Quero aprender fórmula de Bhaskara hoje', '');
-    assert.equal(req5Bhaskara.blocked, true);
-
-    const req6Fisica = checkOutOfGradeRequest('6º ano do Ensino Fundamental', 'Me ensina Física quântica ou cinemática', '');
-    assert.equal(req6Fisica.blocked, true);
-
-    const req7Quimica = checkOutOfGradeRequest('7º ano do Ensino Fundamental', 'Quero estudar estequiometria em Química', '');
-    assert.equal(req7Quimica.blocked, true);
-
-    // 9º ano Matemática CAN learn Bhaskara; 9º ano Educação Física CAN run normally
-    const req9Bhaskara = checkOutOfGradeRequest('9º ano do Ensino Fundamental', 'Como resolver equação com Bhaskara?', '');
-    assert.equal(req9Bhaskara.blocked, false);
-
-    const req9EdFisica = checkOutOfGradeRequest('9º ano do Ensino Fundamental', 'Quais regras do atletismo na Educação Física?', '');
-    assert.equal(req9EdFisica.blocked, false);
-
-    // Ensino Médio CAN learn Física & Química
-    const req1EMFisica = checkOutOfGradeRequest('1ª série do Ensino Médio', 'Explique leis de Newton em Física', '');
-    assert.equal(req1EMFisica.blocked, false);
-});
-
 test('validateAndFilterTrailSteps drops out-of-grade subjects, prohibited topics, and enforces contiguous per-subject order', () => {
     const filtered = validateAndFilterTrailSteps(
-        '9º ano do Ensino Fundamental',
+        '9ª série do Ensino Fundamental',
         ['Matemática', 'Ciências'],
         [
             { subjectName: 'Matemática', lessonTopic: 'Equações do 2º grau (Bhaskara)', stage: 'explicacao', estimatedMinutes: 15 },
@@ -185,20 +151,15 @@ test('validateAndFilterTrailSteps drops out-of-grade subjects, prohibited topics
         ]
     );
 
-    assert.equal(filtered.length, 3);
-    assert.equal(filtered[0].subjectName, 'Matemática');
-    assert.equal(filtered[0].lessonTopic, 'Equações do 2º grau (Bhaskara)');
-    assert.equal(filtered[1].subjectName, 'Matemática');
-    assert.equal(filtered[1].lessonTopic, 'Teorema de Pitágoras');
-    assert.equal(filtered[2].subjectName, 'Ciências');
-    assert.equal(filtered[2].lessonTopic, 'Hereditariedade e leis de Mendel');
-    assert.equal(filtered[2].stage, 'revisao');
+    // Matéria fora das escolhidas sai; o que cabe na série é o modelo que julga ao montar a trilha.
+    assert.equal(filtered.length, 4);
+    assert.deepEqual(filtered.map(e => e.subjectName), ['Matemática', 'Matemática', 'Ciências', 'Ciências']);
 
-    const grade9 = curriculum.getGradeData('9º ano do Ensino Fundamental');
+    const grade9 = curriculum.getGradeData('9ª série do Ensino Fundamental');
     const trailStdin = buildTrailStdin({
-        grade: '9º ano do Ensino Fundamental',
+        grade: '9ª série do Ensino Fundamental',
         gradeData: grade9,
-        selectedSubjectObjects: [curriculum.getSubjectData('9º ano do Ensino Fundamental', 'Matemática')],
+        selectedSubjectObjects: [curriculum.getSubjectData('9ª série do Ensino Fundamental', 'Matemática')],
         dailyMinutes: 30,
         goal: 'base',
         completedTopics: ['Matemática: Números reais e irracionais'],
@@ -242,24 +203,3 @@ test('all 15 subject skills and 8 period skills are deeply specific, plain text,
     assert.ok(combined.includes('Capítulo 4: Cinemática escalar aplicada ao metrô.'));
 });
 
-test('checkUnclearOrIncompleteInput asks clarification for noise and half-spoken fragments without blocking real replies', () => {
-    const noise1 = checkUnclearOrIncompleteInput('hum ah');
-    assert.equal(noise1.unclear, true);
-    assert.equal(noise1.kind, 'noise');
-
-    const noise2 = checkUnclearOrIncompleteInput('???');
-    assert.equal(noise2.unclear, true);
-
-    const half = checkUnclearOrIncompleteInput('professora eu queria entender porque');
-    assert.equal(half.unclear, true);
-    assert.equal(half.kind, 'half_spoken');
-    assert.ok(half.answer.includes('professora eu queria entender porque'));
-
-    assert.equal(checkUnclearOrIncompleteInput('sim').unclear, false);
-    assert.equal(checkUnclearOrIncompleteInput('b').unclear, false);
-    assert.equal(checkUnclearOrIncompleteInput('42').unclear, false);
-    assert.equal(checkUnclearOrIncompleteInput('Oi professora').unclear, false);
-    assert.equal(checkUnclearOrIncompleteInput('Tudo bem professor').unclear, false);
-    assert.equal(checkUnclearOrIncompleteInput('É assim').unclear, false);
-    assert.equal(checkUnclearOrIncompleteInput('Como funciona fração?').unclear, false);
-});

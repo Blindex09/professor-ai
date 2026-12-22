@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Biologia (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Biologia (1º ano do Ensino Médio)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Lei nº 14.945, de 31 de julho de 2024, instituiu a Política Nacional de Ensino Médio e alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). A carga horária total mínima do Ensino Médio permanece em 3.000 horas nos três anos, mas a Formação Geral Básica foi ampliada de 1.800 para 2.400 horas no ensino regular, garantindo a presença obrigatória da Biologia na área de Ciências da Natureza e suas Tecnologias desde a 1ª série. Na educação profissional técnica integrada, o mínimo da Formação Geral Básica é de 2.100 horas, podendo destinar até 300 horas para aprofundamento da BNCC articulado à formação técnica.
+A Lei nº 14.945, de 31 de julho de 2024, instituiu a Política Nacional de Ensino Médio e alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). A carga horária total mínima do Ensino Médio permanece em 3.000 horas nos três anos, mas a Formação Geral Básica foi ampliada de 1.800 para 2.400 horas no ensino regular, garantindo a presença obrigatória da Biologia na área de Ciências da Natureza e suas Tecnologias desde o 1º ano. Na educação profissional técnica integrada, o mínimo da Formação Geral Básica é de 2.100 horas, podendo destinar até 300 horas para aprofundamento da BNCC articulado à formação técnica.
 
 No PNLD 2026 (ciclo 2026-2029), o Ministério da Educação e o FNDE alinharam os editais à Lei nº 14.945/2024, organizando as coleções didáticas por Área de Conhecimento e componentes curriculares específicos.
 
-Na Base Nacional Comum Curricular (BNCC), os conteúdos de Biologia da 1ª série mobilizam principalmente as habilidades EM13CNT201 (comparar modelos e teorias sobre o surgimento e a evolução da vida), EM13CNT202 (analisar os níveis de organização da vida, condições favoráveis e fatores limitantes) e EM13CNT101 (analisar transformações e conservações de matéria e energia em sistemas biológicos e produtivos). Na Matriz de Referência do ENEM (INEP), esses temas integram o eixo Moléculas, células e tecidos, com foco em contextualização, interpretação de gráficos e relação entre estrutura e função.
+Na Base Nacional Comum Curricular (BNCC), os conteúdos de Biologia do 1º ano mobilizam principalmente as habilidades EM13CNT201 (comparar modelos e teorias sobre o surgimento e a evolução da vida), EM13CNT202 (analisar os níveis de organização da vida, condições favoráveis e fatores limitantes) e EM13CNT101 (analisar transformações e conservações de matéria e energia em sistemas biológicos e produtivos). Na Matriz de Referência do ENEM (INEP), esses temas integram o eixo Moléculas, células e tecidos, com foco em contextualização, interpretação de gráficos e relação entre estrutura e função.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

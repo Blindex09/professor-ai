@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Sociologia (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Sociologia (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A base legal vigente para o Ensino Médio em 2026 é a Lei nº 9.394 de 1996 (Lei de Diretrizes e Bases da Educação Nacional, LDB), alterada pela Lei nº 14.945, sancionada em 31 de julho de 2024. A Lei nº 14.945/2024 reestruturou o Ensino Médio, ampliando a carga horária mínima da Formação Geral Básica (FGB), vinculada à Base Nacional Comum Curricular (BNCC), de 1.800 horas para 2.400 horas ao longo dos três anos. Com isso, a Sociologia voltou a constar formalmente como componente obrigatório na área de Ciências Humanas e Sociais Aplicadas, ao lado de Filosofia, História e Geografia. A implementação escalonada começou em 2025 na 1ª série do Ensino Médio e avançou para a 2ª série em 2026.
+A base legal vigente para o Ensino Médio em 2026 é a Lei nº 9.394 de 1996 (Lei de Diretrizes e Bases da Educação Nacional, LDB), alterada pela Lei nº 14.945, sancionada em 31 de julho de 2024. A Lei nº 14.945/2024 reestruturou o Ensino Médio, ampliando a carga horária mínima da Formação Geral Básica (FGB), vinculada à Base Nacional Comum Curricular (BNCC), de 1.800 horas para 2.400 horas ao longo dos três anos. Com isso, a Sociologia voltou a constar formalmente como componente obrigatório na área de Ciências Humanas e Sociais Aplicadas, ao lado de Filosofia, História e Geografia. A implementação escalonada começou em 2025 no 1º ano do Ensino Médio e avançou para o 2º ano em 2026.
 
 No campo legislativo recente, em novembro de 2026 a Comissão de Educação da Câmara dos Deputados aprovou o Projeto de Lei nº 1.466/2026, que propõe carga horária mínima obrigatória para Sociologia e Filosofia e exige licenciatura específica na área. Trata-se de projeto em tramitação no Congresso Nacional, e não de norma já em vigor.
 
-Na BNCC do Ensino Médio, a Sociologia integra a área de Ciências Humanas e Sociais Aplicadas. Para a 1ª série, destacam-se as habilidades:
+Na BNCC do Ensino Médio, a Sociologia integra a área de Ciências Humanas e Sociais Aplicadas. Para o 1º ano, destacam-se as habilidades:
 EM13CHS101: identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens, para compreender ideias filosóficas e processos históricos, geográficos, políticos, econômicos, sociais, ambientais e culturais.
 EM13CHS102: identificar, analisar e discutir circunstâncias históricas, geográficas, políticas, econômicas, sociais, ambientais e culturais de matrizes conceituais como etnocentrismo, racismo, evolução e modernidade, avaliando criticamente seu significado e comparando-as a outras narrativas.
 EM13CHS104: analisar objetos e vestígios da cultura material e imaterial para identificar conhecimentos, valores, crenças e práticas que caracterizam a identidade e a diversidade cultural de diferentes sociedades.

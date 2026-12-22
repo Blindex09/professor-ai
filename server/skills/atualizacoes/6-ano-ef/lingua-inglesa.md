@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Língua Inglesa (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Inglesa (6ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A oferta obrigatória de Língua Inglesa no Brasil a partir do 6º ano do Ensino Fundamental está estabelecida pela Lei número 13.415, de 16 de fevereiro de 2017, que alterou o artigo 26, parágrafo 5º, da Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei número 9.394 de 1996). Pela legislação vigente, o inglês é o idioma estrangeiro obrigatório nos Anos Finais do Ensino Fundamental (6º ao 9º ano) e no Ensino Médio. Outras línguas, como o espanhol, podem ser ofertadas em caráter complementar, sem substituir o inglês.
+A oferta obrigatória de Língua Inglesa no Brasil a partir da 6ª série do Ensino Fundamental está estabelecida pela Lei número 13.415, de 16 de fevereiro de 2017, que alterou o artigo 26, parágrafo 5º, da Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei número 9.394 de 1996). Pela legislação vigente, o inglês é o idioma estrangeiro obrigatório nos Anos Finais do Ensino Fundamental (6ª à 9ª série) e no Ensino Médio. Outras línguas, como o espanhol, podem ser ofertadas em caráter complementar, sem substituir o inglês.
 
-Na Base Nacional Comum Curricular (BNCC), a Língua Inglesa no 6º ano é tratada sob a perspectiva de Língua Franca, ou seja, um instrumento de comunicação global entre falantes de diferentes culturas, sem privilegiar um único sotaque nativo. As principais habilidades da BNCC para os conteúdos desta série são:
+Na Base Nacional Comum Curricular (BNCC), a Língua Inglesa na 6ª série é tratada sob a perspectiva de Língua Franca, ou seja, um instrumento de comunicação global entre falantes de diferentes culturas, sem privilegiar um único sotaque nativo. As principais habilidades da BNCC para os conteúdos desta série são:
 EF06LI01: Interagir em situações de intercâmbio oral, demonstrando iniciativa para utilizar a língua inglesa.
 EF06LI07: Formular hipóteses sobre a finalidade de um texto em língua inglesa, com base em sua estrutura, organização textual e pistas gráficas.
 EF06LI08: Identificar o assunto de um texto, reconhecendo sua organização textual e palavras cognatas.
@@ -140,4 +140,4 @@ Erros mais comuns: Assumir que "library" significa livraria ou que "parents" sig
 
 3. Acessibilidade para estudantes cegos e com baixa visão
 
-No ensino de Língua Inglesa para o 6º ano, nenhum exercício deve pedir ao estudante para "olhar" a figura, a tabela ou o texto.
+No ensino de Língua Inglesa para a 6ª série, nenhum exercício deve pedir ao estudante para "olhar" a figura, a tabela ou o texto.

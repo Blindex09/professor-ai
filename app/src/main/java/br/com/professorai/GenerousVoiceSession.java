@@ -1,9 +1,6 @@
 package br.com.professorai;
 
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.Locale;
-import java.util.Set;
 
 final class GenerousVoiceSession {
     enum UtteranceClarity {
@@ -14,27 +11,12 @@ final class GenerousVoiceSession {
     }
 
     static final long DEFAULT_INITIAL_IDLE_MS = 9000L;
-    static final long CONTINUATION_CUE_BONUS_MS = 2500L;
-    static final long MICRO_START_BONUS_MS = 2000L;
     static final long SLOW_CADENCE_BONUS_MS = 2500L;
+    static final long UNFINISHED_BONUS_MS = 2500L;
     static final long SLOW_CADENCE_GAP_MS = 3200L;
     static final long MAX_EFFECTIVE_PATIENCE_MS = 15000L;
     static final float MIN_ACTIVE_VOICE_RMS_DB = 7.2f;
     static final float LOW_CONFIDENCE_THRESHOLD = 0.42f;
-
-    private static final Set<String> CONTINUATION_WORDS = new HashSet<>(Arrays.asList(
-        "e", "ou", "mas", "porque", "porquê", "que", "então", "entao",
-        "para", "pra", "com", "sobre", "de", "do", "da", "dos", "das",
-        "no", "na", "nos", "nas", "em", "se", "espera", "calma"
-    ));
-
-    private static boolean isShortCompleteAnswer(String text) {
-        String w = text.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L} ]", "").trim();
-        return w.equals("sim") || w.equals("não") || w.equals("nao") || w.equals("ok")
-            || w.equals("isso") || w.equals("certo") || w.equals("pode") || w.equals("claro")
-            || w.equals("obrigado") || w.equals("obrigada") || w.equals("tá") || w.equals("ta")
-            || w.equals("entendi") || w.equals("continua") || w.equals("próximo") || w.equals("proximo");
-    }
 
     /** Decides whether a live transcript should be held back waiting for the student to continue. */
     static boolean shouldHoldTranscript(String text, int patienceIndex) {
@@ -45,7 +27,6 @@ final class GenerousVoiceSession {
         boolean terminal = t.endsWith(".") || t.endsWith("?") || t.endsWith("!");
         int words = t.split("\\s+").length;
         if (!terminal && words <= 3) return true;
-        if (words <= 2 && !isShortCompleteAnswer(t)) return true;
         return !terminal && patienceIndex >= 2;
     }
 
@@ -58,43 +39,8 @@ final class GenerousVoiceSession {
                 || t.endsWith(":") || t.endsWith(";")) {
             return true;
         }
-        if (t.endsWith(".") || t.endsWith("?") || t.endsWith("!")) return false;
-        String[] words = t.toLowerCase(Locale.ROOT).split("[^\\p{L}]+");
-        if (words.length == 0) return false;
-        return CONTINUATION_WORDS.contains(words[words.length - 1]);
+        return false;
     }
-
-    private static final String[] CONTINUATION_PHRASES = {
-        "deixa eu pensar",
-        "deixa pensar",
-        "como que",
-        "eu acho que",
-        "eu quero",
-        "só um segundo",
-        "so um segundo",
-        "um momento",
-        "pera aí",
-        "peraí"
-    };
-
-    private static final Set<String> STANDALONE_SHORT_REPLIES = new HashSet<>(Arrays.asList(
-        "sim", "não", "nao", "ok", "certo", "entendi", "próximo", "proximo",
-        "voltar", "repita", "repete", "obrigado", "obrigada", "tchau", "parar",
-        "exemplo", "dica", "continuar", "continua"
-    ));
-
-    private static final Set<String> NOISE_ONLY_WORDS = new HashSet<>(Arrays.asList(
-        "ah", "ãh", "ahn", "eh", "éh", "ih", "oh", "uh",
-        "hum", "humm", "hummm", "hmm", "hm", "hã", "ham",
-        "é", "éé", "ééé", "sss", "shh", "shhh", "psiu",
-        "tsk", "cof", "uff", "pff", "zzz", "bla", "blá"
-    ));
-
-    private static final Set<String> AFFIRMATIVE_CONFIRMATIONS = new HashSet<>(Arrays.asList(
-        "sim", "isso", "isso mesmo", "era isso", "era isso mesmo",
-        "exato", "exatamente", "é isso", "e isso", "correto",
-        "pode responder", "sim professora", "sim professor"
-    ));
 
     private boolean active;
     private long patienceMs = 4500L;
@@ -243,29 +189,6 @@ final class GenerousVoiceSession {
         return userSpokeAnything || committedSegments.length() > 0 || !livePartial.isEmpty();
     }
 
-    static boolean endsWithContinuationCue(String text) {
-        String normalized = normalizeTrailingSpeech(text);
-        if (normalized.isEmpty()) {
-            return false;
-        }
-        for (String phrase : CONTINUATION_PHRASES) {
-            if (normalized.equals(phrase) || normalized.endsWith(" " + phrase)) {
-                return true;
-            }
-        }
-        String[] words = normalized.split("\\s+");
-        String lastWord = words[words.length - 1];
-        return CONTINUATION_WORDS.contains(lastWord);
-    }
-
-    static boolean isStandaloneShortReply(String text) {
-        String normalized = normalizeTrailingSpeech(text);
-        if (normalized.isEmpty()) {
-            return false;
-        }
-        return STANDALONE_SHORT_REPLIES.contains(normalized);
-    }
-
     static boolean isUnintelligibleNoiseText(String text) {
         if (text == null) return true;
         String cleaned = text.trim()
@@ -279,18 +202,7 @@ final class GenerousVoiceSession {
         if (cleaned.matches("^([\\p{L}])\\1{2,}$")) {
             return true;
         }
-        String[] words = cleaned.split("\\s+");
-        for (String word : words) {
-            if (!NOISE_ONLY_WORDS.contains(word)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    static boolean isAffirmativeConfirmation(String text) {
-        String normalized = normalizeTrailingSpeech(text);
-        return !normalized.isEmpty() && AFFIRMATIVE_CONFIRMATIONS.contains(normalized);
+        return false;
     }
 
     static UtteranceClarity classifyUtterance(String text, float lowestConfidence, boolean manualFinish) {
@@ -298,12 +210,12 @@ final class GenerousVoiceSession {
             return UtteranceClarity.UNINTELLIGIBLE_SOUND;
         }
         if (!manualFinish && lowestConfidence >= 0f && lowestConfidence < LOW_CONFIDENCE_THRESHOLD
-                && countWords(text) <= 4 && !isStandaloneShortReply(text)) {
+                && countWords(text) <= 4) {
             return UtteranceClarity.LOW_CONFIDENCE;
         }
         String trimmedRaw = text == null ? "" : text.trim();
         if (!manualFinish && !trimmedRaw.endsWith("?") && !trimmedRaw.endsWith("!")
-                && endsWithContinuationCue(text)) {
+                && endsUnfinished(text)) {
             return UtteranceClarity.HALF_SPOKEN;
         }
         return UtteranceClarity.CLEAR;
@@ -341,12 +253,8 @@ final class GenerousVoiceSession {
         if (spokenOnly.isEmpty()) {
             spokenOnly = currentText();
         }
-        if (endsWithContinuationCue(spokenOnly)) {
-            effective += CONTINUATION_CUE_BONUS_MS;
-        }
-        int words = countWords(spokenOnly);
-        if (words > 0 && words <= 2 && !isStandaloneShortReply(spokenOnly)) {
-            effective += MICRO_START_BONUS_MS;
+        if (endsUnfinished(spokenOnly)) {
+            effective += UNFINISHED_BONUS_MS;
         }
         if (slowCadenceDetected) {
             effective += SLOW_CADENCE_BONUS_MS;

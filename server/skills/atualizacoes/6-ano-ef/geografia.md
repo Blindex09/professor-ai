@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Geografia (6º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Geografia (6ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Geografia no 6º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Para esta série, a BNCC estabelece treze habilidades específicas, numeradas de EF06GE01 a EF06GE13, distribuídas em quatro unidades temáticas: O sujeito e seu lugar no mundo; Conexões e escalas; Mundo do trabalho; Formas de representação e pensamento espacial; e Natureza, ambientes e qualidade de vida.
+O ensino de Geografia na 6ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Para esta série, a BNCC estabelece treze habilidades específicas, numeradas de EF06GE01 a EF06GE13, distribuídas em quatro unidades temáticas: O sujeito e seu lugar no mundo; Conexões e escalas; Mundo do trabalho; Formas de representação e pensamento espacial; e Natureza, ambientes e qualidade de vida.
 
-No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), os livros didáticos de Geografia dos Anos Finais do Ensino Fundamental (6º ao 9º ano) em uso passam pela atualização do ciclo regido pelo Edital de Convocação nº 01/2026 do MEC e FNDE (ciclo 2028-2031), que reforça a exigência de materiais acessíveis e alinhados à BNCC. Além disso, está em vigor a Lei nº 15.100, de 13 de janeiro de 2025, regulamentada pelo Decreto nº 12.385/2025, que proíbe o uso de celulares e dispositivos eletrônicos portáteis pessoais pelos estudantes durante aulas, recreios e intervalos na educação básica, permitindo exceções apenas para fins pedagógicos orientados pelo professor, acessibilidade e inclusão, ou condições de saúde.
+No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), os livros didáticos de Geografia dos Anos Finais do Ensino Fundamental (6ª à 9ª série) em uso passam pela atualização do ciclo regido pelo Edital de Convocação nº 01/2026 do MEC e FNDE (ciclo 2028-2031), que reforça a exigência de materiais acessíveis e alinhados à BNCC. Além disso, está em vigor a Lei nº 15.100, de 13 de janeiro de 2025, regulamentada pelo Decreto nº 12.385/2025, que proíbe o uso de celulares e dispositivos eletrônicos portáteis pessoais pelos estudantes durante aulas, recreios e intervalos na educação básica, permitindo exceções apenas para fins pedagógicos orientados pelo professor, acessibilidade e inclusão, ou condições de saúde.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

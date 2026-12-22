@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Geografia (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Geografia (3º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Geografia na 3ª série do Ensino Médio integra a área de Ciências Humanas e Sociais Aplicadas da Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 4, de 17 de dezembro de 2018. Na estrutura curricular vigente em 2026, a principal mudança recente é a implementação progressiva da Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei nº 9.394/1996). A nova lei elevou a carga horária mínima da Formação Geral Básica (FGB) de 1.800 horas para 2.400 horas no Ensino Médio regular (ou 2.100 horas no Ensino Técnico Integrado), dentro das 3.000 horas totais dos três anos, garantindo a presença obrigatória da Geografia em todas as séries, incluindo a 3ª série, e reduzindo os itinerários formativos para o mínimo de 600 horas.
+A Geografia no 3º ano do Ensino Médio integra a área de Ciências Humanas e Sociais Aplicadas da Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 4, de 17 de dezembro de 2018. Na estrutura curricular vigente em 2026, a principal mudança recente é a implementação progressiva da Lei nº 14.945, de 31 de julho de 2024, que alterou a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei nº 9.394/1996). A nova lei elevou a carga horária mínima da Formação Geral Básica (FGB) de 1.800 horas para 2.400 horas no Ensino Médio regular (ou 2.100 horas no Ensino Técnico Integrado), dentro das 3.000 horas totais dos três anos, garantindo a presença obrigatória da Geografia em todas as séries, incluindo o 3º ano, e reduzindo os itinerários formativos para o mínimo de 600 horas.
 
 As habilidades da BNCC mobilizadas nesta série e nos tópicos da grade são:
 EM13CHS201: analisar dinâmicas de populações, mercadorias e capital nos continentes, com foco em mobilidade e fixação.

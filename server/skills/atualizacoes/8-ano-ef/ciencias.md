@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Ciências (8º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Ciências (8ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No 8º ano do Ensino Fundamental, o ensino de Ciências da Natureza segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e estruturada em três unidades temáticas: Matéria e Energia (habilidades EF08CI01 a EF08CI06), Vida e Evolução (habilidades EF08CI07 a EF08CI11) e Terra e Universo (habilidades EF08CI12 a EF08CI16).
+Na 8ª série do Ensino Fundamental, o ensino de Ciências da Natureza segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e estruturada em três unidades temáticas: Matéria e Energia (habilidades EF08CI01 a EF08CI06), Vida e Evolução (habilidades EF08CI07 a EF08CI11) e Terra e Universo (habilidades EF08CI12 a EF08CI16).
 
-As habilidades obrigatórias da BNCC para o 8º ano são:
+As habilidades obrigatórias da BNCC para a 8ª série são:
 EF08CI01: identificar e classificar diferentes fontes renováveis e não renováveis e tipos de energia em residências, comunidades ou cidades.
 EF08CI02: construir circuitos elétricos com pilha ou bateria, fios e lâmpada ou outros dispositivos, comparando com circuitos residenciais.
 EF08CI03: classificar equipamentos elétricos residenciais segundo o tipo de transformação de energia (elétrica para térmica, luminosa, sonora ou mecânica).

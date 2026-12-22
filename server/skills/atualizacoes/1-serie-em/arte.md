@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Arte (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Arte (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na 1ª série do Ensino Médio em 2026, o ensino de Arte segue a Lei nº 9.394 de 1996 (LDB) atualizada pela Lei nº 14.945 de 31 de julho de 2024, que reestruturou o Ensino Médio. A Formação Geral Básica passou de 1.800 para 2.400 horas nos três anos, com no mínimo 600 horas para Itinerários Formativos, totalizando 3.000 horas. Arte é componente curricular obrigatório dentro da área de Linguagens e suas Tecnologias. O cronograma oficial do MEC iniciou a implementação na 1ª série em 2025, avançou para a 2ª série em 2026 e se conclui na 3ª série em 2027.
+No 1º ano do Ensino Médio em 2026, o ensino de Arte segue a Lei nº 9.394 de 1996 (LDB) atualizada pela Lei nº 14.945 de 31 de julho de 2024, que reestruturou o Ensino Médio. A Formação Geral Básica passou de 1.800 para 2.400 horas nos três anos, com no mínimo 600 horas para Itinerários Formativos, totalizando 3.000 horas. Arte é componente curricular obrigatório dentro da área de Linguagens e suas Tecnologias. O cronograma oficial do MEC iniciou a implementação no 1º ano em 2025, avançou para o 2º ano em 2026 e se conclui no 3º ano em 2027.
 
 A Resolução CNE/CEB nº 2 de 13 de novembro de 2024 instituiu as novas Diretrizes Curriculares Nacionais para o Ensino Médio, revogando a Resolução CNE/CEB nº 3 de 2018. Permanecem vigentes a Lei nº 13.278 de 2016, que define artes visuais, dança, música e teatro como linguagens do componente Arte, e as Leis nº 10.639 de 2003 e nº 11.645 de 2008, que tornam obrigatório o ensino de história e cultura afro-brasileira e indígena.
 
-Na BNCC, o trabalho de Arte na 1ª série concentra-se na Competência Específica 6 de Linguagens e suas Tecnologias, com as habilidades:
+Na BNCC, o trabalho de Arte no 1º ano concentra-se na Competência Específica 6 de Linguagens e suas Tecnologias, com as habilidades:
 EM13LGG601: apropriar-se do patrimônio artístico de diferentes tempos e lugares, compreendendo sua diversidade e os processos de legitimação das manifestações artísticas.
 EM13LGG602: fruir e apreciar esteticamente diversas manifestações artísticas e culturais, das locais às mundiais, desenvolvendo sensibilidade, imaginação e criatividade.
 EM13LGG603: expressar-se e atuar em processos de criação autorais individuais e coletivos nas diferentes linguagens artísticas e em suas intersecções.

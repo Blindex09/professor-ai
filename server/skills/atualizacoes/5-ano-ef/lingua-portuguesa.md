@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Língua Portuguesa (5º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Língua Portuguesa (5ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ensino de Língua Portuguesa para o 5º ano do Ensino Fundamental em 2026, a referência curricular central é a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). No 5º ano, consolidam-se as habilidades do bloco EF35LP (3º ao 5º ano) e aplicam-se as habilidades específicas EF05LP, que preparam o estudante para a transição ao Ensino Fundamental II.
+No ensino de Língua Portuguesa para a 5ª série do Ensino Fundamental em 2026, a referência curricular central é a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Na 5ª série, consolidam-se as habilidades do bloco EF35LP (3º à 5ª série) e aplicam-se as habilidades específicas EF05LP, que preparam o estudante para a transição ao Ensino Fundamental II.
 
 Principais habilidades da BNCC para os tópicos desta série:
 Leitura e compreensão: EF35LP01 (ler com autonomia textos narrativos de maior porte), EF35LP03 (identificar a ideia central), EF35LP04 (inferir informações implícitas), EF35LP05 (inferir sentido de palavras pelo contexto), EF35LP06 (coesão por sinônimos e pronomes) e EF05LP15 / EF05LP16 (ler e compreender notícias e reportagens).
@@ -13,7 +13,7 @@ Classes de palavras: EF05LP05 (tempos do modo indicativo: presente, passado e fu
 Semântica e léxico: EF05LP02 (polissemia) e EF05LP08 (palavras primitivas, derivadas, compostas, prefixos e sufixos).
 Produção textual: EF35LP07 (ortografia, concordância e pontuação na escrita), EF35LP08 (coesão e vocabulário) e EF35LP09 (organização em parágrafos).
 
-Na avaliação externa, o Sistema de Avaliação da Educação Básica (SAEB) do INEP/MEC avalia o 5º ano em Língua Portuguesa com foco em leitura e análise linguística, utilizando descritores como D1 (informação explícita), D3 (sentido de palavra), D4 (informação implícita), D5 (linguagem gráfica), D6 (tema central), D9 (finalidade do texto) e D11 (distinção entre fato e opinião).
+Na avaliação externa, o Sistema de Avaliação da Educação Básica (SAEB) do INEP/MEC avalia a 5ª série em Língua Portuguesa com foco em leitura e análise linguística, utilizando descritores como D1 (informação explícita), D3 (sentido de palavra), D4 (informação implícita), D5 (linguagem gráfica), D6 (tema central), D9 (finalidade do texto) e D11 (distinção entre fato e opinião).
 
 Quanto aos materiais didáticos, o ano letivo de 2026 encerra o ciclo de quatro anos do Programa Nacional do Livro e do Material Didático (PNLD 2023, Edital nº 01/2021-CGPLI/MEC/FNDE) para os Anos Iniciais, enquanto as redes preparam a transição para o PNLD 2027, alinhado ao Compromisso Nacional Criança Alfabetizada. Na ortografia, vigora integralmente o Acordo Ortográfico da Língua Portuguesa (Decreto nº 6.583/2008), chancelado pela Academia Brasileira de Letras (ABL) no Vocabulário Ortográfico da Língua Portuguesa (VOLP). Em termos de rotina escolar, a Lei nº 15.100, de 13 de janeiro de 2025, regulamentada pelo Decreto nº 12.385/2025 e pela Resolução CNE/CEB nº 2/2025, proibiu o uso recreativo de celulares nas escolas, reforçando a leitura em suporte físico e a educação midiática orientada pelo professor.
 

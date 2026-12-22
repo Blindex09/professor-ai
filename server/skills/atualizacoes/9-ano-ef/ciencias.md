@@ -1,18 +1,18 @@
-Skill de Atualização Contínua: Ciências (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Ciências (9ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Ciências no 9º ano do Ensino Fundamental é regido pela Base Nacional Comum Curricular (BNCC), homologada pela Portaria MEC nº 1.570, de 20 de dezembro de 2017, e pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996).
+O ensino de Ciências na 9ª série do Ensino Fundamental é regido pela Base Nacional Comum Curricular (BNCC), homologada pela Portaria MEC nº 1.570, de 20 de dezembro de 2017, e pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996).
 
-As habilidades da BNCC para Ciências no 9º ano vão de EF09CI01 a EF09CI17, organizadas em três unidades temáticas:
+As habilidades da BNCC para Ciências na 9ª série vão de EF09CI01 a EF09CI17, organizadas em três unidades temáticas:
 Matéria e Energia: EF09CI01 (mudanças de estado físico no modelo submicroscópico), EF09CI02 (comparação de quantidades de reagentes e produtos em transformações químicas), EF09CI03 (modelos que descrevem a estrutura da matéria), EF09CI04 (planejamento e execução de experimentos com luz e cores), EF09CI05 (principais mecanismos de transmissão de calor e radiações eletromagnéticas na comunicação), EF09CI06 (classificação das radiações eletromagnéticas por frequência, fontes e aplicações) e EF09CI07 (avanços tecnológicos na aplicação das radiações na medicina diagnóstica e terapêutica).
 Vida e Evolução: EF09CI08 (associação dos gametas à transmissão de características hereditárias), EF09CI09 (discussão das ideias de Mendel sobre hereditariedade), EF09CI10 (comparação das ideias evolucionistas de Lamarck e Darwin), EF09CI11 (variação de características hereditárias e seleção natural), EF09CI12 (importância das unidades de conservação para a biodiversidade e sustentabilidade) e EF09CI13 (proposição de iniciativas individuais e coletivas para solução de problemas ambientais da cidade ou comunidade).
 Terra e Universo: EF09CI14 (descrição da composição e estrutura do Sistema Solar), EF09CI15 (diferentes leituras do céu e explicação da origem da Terra, do Sol ou do Sistema Solar em diferentes culturas), EF09CI16 (seleção de argumentos sobre a viabilidade da sobrevivência humana fora da Terra) e EF09CI17 (análise do ciclo evolutivo do Sol e de estrelas de diferentes massas).
 
 Mudanças e marcos normativos recentes (2024 a 2026):
-Programa Escola das Adolescências, instituído pela Portaria MEC nº 635/2024, que orienta os anos finais do Ensino Fundamental (6º ao 9º ano) a considerar o desenvolvimento cognitivo, social e emocional dos adolescentes, fortalecendo o protagonismo estudantil e a investigação científica.
+Programa Escola das Adolescências, instituído pela Portaria MEC nº 635/2024, que orienta os anos finais do Ensino Fundamental (6ª à 9ª série) a considerar o desenvolvimento cognitivo, social e emocional dos adolescentes, fortalecendo o protagonismo estudantil e a investigação científica.
 Pacto Nacional pela Recomposição das Aprendizagens, instituído pelo Decreto nº 12.391/2025, que orienta redes e escolas a identificar lacunas de aprendizagem e monitorar o progresso individual dos estudantes.
 Edital de Convocação nº 01/2026 MEC/FNDE (PNLD 2028-2031 para os Anos Finais do Ensino Fundamental), publicado em março de 2026, que reforça para Ciências da Natureza o enfoque investigativo, a experimentação contextualizada, o combate à desinformação científica e exigências mais rigorosas de acessibilidade digital em HTML5 para livros e recursos digitais.
 

@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Língua Espanhola (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Língua Espanhola (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ensino de Língua Espanhola para a 1ª série do Ensino Médio em 2026, a base legal principal é a Lei número 14.945, de 31 de julho de 2024, que reestruturou a Política Nacional de Ensino Médio e alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996). Sua implementação começou em 2025 na 1ª série do Ensino Médio e segue em 2026. A carga horária mínima total do Ensino Médio é de 3.000 horas nos três anos, sendo 2.400 horas para a Formação Geral Básica.
+No ensino de Língua Espanhola para o 1º ano do Ensino Médio em 2026, a base legal principal é a Lei número 14.945, de 31 de julho de 2024, que reestruturou a Política Nacional de Ensino Médio e alterou a Lei de Diretrizes e Bases da Educação Nacional (Lei número 9.394 de 1996). Sua implementação começou em 2025 no 1º ano do Ensino Médio e segue em 2026. A carga horária mínima total do Ensino Médio é de 3.000 horas nos três anos, sendo 2.400 horas para a Formação Geral Básica.
 
 Diferentemente da Língua Inglesa, que é obrigatória na Formação Geral Básica, a Língua Espanhola não é obrigatória em âmbito nacional pela Lei 14.945 de 2024. Contudo, a lei determina que os currículos poderão ofertar outras línguas estrangeiras com preferência explícita pelo espanhol, conforme a disponibilidade de oferta, locais e horários definidos pelos sistemas de ensino, podendo figurar tanto na Formação Geral Básica quanto nos itinerários formativos. Em 2025, o Ministério da Educação (MEC) e o Conselho Nacional de Educação (CNE) homologaram diretrizes que normatizam essa oferta optativa e preferencial.
 

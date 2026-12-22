@@ -1,18 +1,16 @@
 package br.com.professorai;
 
-import java.text.Normalizer;
-import java.util.Locale;
 
 final class SchoolCurriculum {
     static final String[] GRADES = {
-        "5º ano do Ensino Fundamental",
-        "6º ano do Ensino Fundamental",
-        "7º ano do Ensino Fundamental",
-        "8º ano do Ensino Fundamental",
-        "9º ano do Ensino Fundamental",
-        "1ª série do Ensino Médio",
-        "2ª série do Ensino Médio",
-        "3ª série do Ensino Médio"
+        "5ª série do Ensino Fundamental",
+        "6ª série do Ensino Fundamental",
+        "7ª série do Ensino Fundamental",
+        "8ª série do Ensino Fundamental",
+        "9ª série do Ensino Fundamental",
+        "1º ano do Ensino Médio",
+        "2º ano do Ensino Médio",
+        "3º ano do Ensino Médio"
     };
 
     static final class Subject {
@@ -26,7 +24,7 @@ final class SchoolCurriculum {
     }
 
     private static final Subject[][] BY_GRADE = {
-        // 5º ano do Ensino Fundamental
+        // 5ª série do Ensino Fundamental
         {
             new Subject("Língua Portuguesa", new String[] {
                 "Leitura e compreensão de contos, fábulas e notícias",
@@ -75,7 +73,7 @@ final class SchoolCurriculum {
                 "Cooperação, respeito às regras e cuidado com o corpo"
             })
         },
-        // 6º ano do Ensino Fundamental
+        // 6ª série do Ensino Fundamental
         {
             new Subject("Língua Portuguesa", new String[] {
                 "Leitura de crônicas, histórias em quadrinhos e relatos",
@@ -136,7 +134,7 @@ final class SchoolCurriculum {
                 "Postura, alongamento e importância do movimento"
             })
         },
-        // 7º ano do Ensino Fundamental
+        // 7ª série do Ensino Fundamental
         {
             new Subject("Língua Portuguesa", new String[] {
                 "Leitura de notícias, reportagens e poemas",
@@ -197,7 +195,7 @@ final class SchoolCurriculum {
                 "Hábitos saudáveis e convivência respeitosa nos jogos"
             })
         },
-        // 8º ano do Ensino Fundamental
+        // 8ª série do Ensino Fundamental
         {
             new Subject("Língua Portuguesa", new String[] {
                 "Textos de opinião e argumentação",
@@ -264,7 +262,7 @@ final class SchoolCurriculum {
                 "Saúde, sedentarismo e qualidade de vida"
             })
         },
-        // 9º ano do Ensino Fundamental
+        // 9ª série do Ensino Fundamental
         {
             new Subject("Língua Portuguesa", new String[] {
                 "Leitura de crônicas, contos e poemas",
@@ -332,7 +330,7 @@ final class SchoolCurriculum {
                 "Treinamento físico saudável e padrões corporais"
             })
         },
-        // 1ª série do Ensino Médio
+        // 1º ano do Ensino Médio
         {
             new Subject("Língua Portuguesa e Literatura", new String[] {
                 "Variação linguística e gêneros digitais",
@@ -424,7 +422,7 @@ final class SchoolCurriculum {
                 "Práticas corporais e promoção da saúde"
             })
         },
-        // 2ª série do Ensino Médio
+        // 2º ano do Ensino Médio
         {
             new Subject("Língua Portuguesa e Literatura", new String[] {
                 "Romantismo no Brasil (poesia e prosa)",
@@ -517,7 +515,7 @@ final class SchoolCurriculum {
                 "Cultura corporal, mídia e inclusão"
             })
         },
-        // 3ª série do Ensino Médio
+        // 3º ano do Ensino Médio
         {
             new Subject("Língua Portuguesa e Literatura", new String[] {
                 "Pré-Modernismo no Brasil",
@@ -626,183 +624,5 @@ final class SchoolCurriculum {
     static String[] lessonsFor(int gradeIndex, int subjectIndex) {
         Subject subject = subjectAt(gradeIndex, subjectIndex);
         return subject == null ? new String[0] : subject.lessons;
-    }
-
-    private static final String[] NARRATIVE_HISTORY_PHRASES = {
-        " historia do texto ",
-        " historia do livro ",
-        " historia do conto ",
-        " historia da narrativa ",
-        " historia em quadrinhos ",
-        " contar uma historia ",
-        " essa historia "
-    };
-
-    private static int[] scoreSubjects(Subject[] subjects, String text, boolean suppressNarrativeHistory) {
-        String normalized = normalizeForMatch(text);
-        if (suppressNarrativeHistory) {
-            for (String phrase : NARRATIVE_HISTORY_PHRASES) {
-                normalized = normalized.replace(phrase, " ");
-            }
-        }
-        boolean hasEdFisica = normalized.contains(" educacao fisica ") || normalized.contains(" ed fisica ");
-        String withoutEdFisica = hasEdFisica
-            ? normalized.replace(" educacao fisica ", " ").replace(" ed fisica ", " ")
-            : normalized;
-
-        int[] scores = new int[subjects.length];
-        for (int i = 0; i < subjects.length; i++) {
-            Subject subj = subjects[i];
-            String subjNorm = normalizeForMatch(subj.name).trim();
-            String haystack = "Física".equals(subj.name) ? withoutEdFisica : normalized;
-            int score = 0;
-
-            if (haystack.contains(" " + subjNorm + " ")) {
-                score += 25;
-            }
-            for (String alias : subjectAliases(subj.name)) {
-                if ("fisica".equals(alias) && hasEdFisica && !withoutEdFisica.contains(" fisica ")) {
-                    continue;
-                }
-                if (haystack.contains(" " + alias + " ")) {
-                    score += alias.contains(" ") ? 16 : 11;
-                }
-            }
-            for (String lesson : subj.lessons) {
-                String lessonNorm = normalizeForMatch(lesson).trim();
-                if (lessonNorm.isEmpty()) continue;
-                if (haystack.contains(" " + lessonNorm + " ")) {
-                    score += 18;
-                    continue;
-                }
-                String[] tokens = lessonNorm.split(" ");
-                for (String token : tokens) {
-                    if (token.length() >= 4 && !isStopWord(token) && haystack.contains(" " + token + " ")) {
-                        score += 4;
-                    }
-                }
-            }
-            scores[i] = score;
-        }
-        return scores;
-    }
-
-    static int detectSubjectIndex(int gradeIndex, String text) {
-        Subject[] subjects = subjectsForGrade(gradeIndex);
-        if (subjects.length == 0 || text == null || text.trim().isEmpty()) {
-            return -1;
-        }
-        int[] scores = scoreSubjects(subjects, text, false);
-        int bestIdx = -1;
-        int bestScore = 0;
-        for (int i = 0; i < scores.length; i++) {
-            if (scores[i] > bestScore) {
-                bestScore = scores[i];
-                bestIdx = i;
-            }
-        }
-        return bestScore >= 6 ? bestIdx : -1;
-    }
-
-    static int detectSubjectSwitchIndex(int gradeIndex, int currentSubjectIndex, String text) {
-        Subject[] subjects = subjectsForGrade(gradeIndex);
-        if (subjects.length == 0 || currentSubjectIndex < 0 || currentSubjectIndex >= subjects.length
-            || text == null || text.trim().isEmpty()) {
-            return -1;
-        }
-        boolean suppressNarrative = "Língua Portuguesa".equals(subjects[currentSubjectIndex].name);
-        int[] scores = scoreSubjects(subjects, text, suppressNarrative);
-        int currentScore = scores[currentSubjectIndex];
-        int bestIdx = -1;
-        int bestScore = 0;
-        for (int i = 0; i < scores.length; i++) {
-            if (scores[i] > bestScore) {
-                bestScore = scores[i];
-                bestIdx = i;
-            }
-        }
-        if (bestIdx < 0 || bestScore < 11 || bestIdx == currentSubjectIndex) {
-            return -1;
-        }
-        if (currentScore > 0 && bestScore < currentScore + 12) {
-            return -1;
-        }
-        return bestIdx;
-    }
-
-    private static String normalizeForMatch(String input) {
-        String decomposed = Normalizer.normalize(input == null ? "" : input, Normalizer.Form.NFD);
-        String stripped = decomposed.replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
-            .toLowerCase(Locale.ROOT)
-            .replaceAll("[^a-z0-9]+", " ")
-            .trim();
-        return " " + stripped + " ";
-    }
-
-    private static boolean isStopWord(String token) {
-        return "para".equals(token) || "como".equals(token) || "sobre".equals(token)
-            || "entre".equals(token) || "mais".equals(token) || "menos".equals(token)
-            || "muito".equals(token) || "pelo".equals(token) || "pela".equals(token)
-            || "este".equals(token) || "esta".equals(token) || "esse".equals(token)
-            || "essa".equals(token) || "isso".equals(token) || "estou".equals(token)
-            || "estudando".equals(token) || "aprendendo".equals(token) || "aprender".equals(token)
-            || "aula".equals(token) || "hoje".equals(token) || "escola".equals(token)
-            || "materia".equals(token) || "disciplina".equals(token) || "professor".equals(token)
-            || "professora".equals(token) || "duvida".equals(token) || "revisao".equals(token)
-            || "integrada".equals(token) || "analise".equals(token) || "basica".equals(token)
-            || "geral".equals(token) || "nocoes".equals(token) || "introducao".equals(token)
-            || "temas".equals(token) || "tema".equals(token) || "exames".equals(token)
-            || "enem".equals(token) || "serie".equals(token) || "fundamental".equals(token)
-            || "medio".equals(token) || "ensino".equals(token) || "obras".equals(token)
-            || "textos".equals(token) || "texto".equals(token);
-    }
-
-    private static String[] subjectAliases(String subjectName) {
-        if ("Língua Portuguesa".equals(subjectName)) {
-            return new String[] { "lingua portuguesa", "portugues", "gramatica", "oracao", "oracoes", "concordancia", "crase", "pontuacao", "sintaxe", "morfologia", "interpretacao", "verbo", "verbos", "literatura" };
-        }
-        if ("Matemática".equals(subjectName)) {
-            return new String[] { "matematica", "equacao", "equacoes", "fracao", "fracoes", "porcentagem", "juros", "geometria", "triangulo", "triangulos", "algebra", "funcao", "funcoes", "trigonometria", "probabilidade", "estatistica", "matriz", "logaritmo", "bhaskara", "pitagoras", "tales", "calculo" };
-        }
-        if ("Ciências".equals(subjectName)) {
-            return new String[] { "ciencias", "celula", "celulas", "sistema nervoso", "endocrino", "digestorio", "respiratorio", "atomo", "tabela periodica", "eletricidade", "energia", "genetica", "hereditariedade", "sistema solar", "ecologia", "corpo humano", "vacina", "fotossintese" };
-        }
-        if ("Física".equals(subjectName)) {
-            return new String[] { "fisica", "cinematica", "mru", "mruv", "leis de newton", "newton", "dinamica", "velocidade", "aceleracao", "optica", "termodinamica", "calorimetria", "eletromagnetismo", "corrente eletrica", "ohm", "gravidade" };
-        }
-        if ("Química".equals(subjectName)) {
-            return new String[] { "quimica", "estequiometria", "quimica organica", "hidrocarboneto", "ligacao quimica", "ligacoes quimicas", "acido", "acidos", "base", "oxido", "molaridade", "solucao", "reacao quimica", "balanceamento", "tabela periodica", "eletroquimica" };
-        }
-        if ("Biologia".equals(subjectName)) {
-            return new String[] { "biologia", "citologia", "dna", "rna", "mitose", "meiose", "genetica", "darwin", "evolucao", "ecossistema", "botanica", "zoologia", "fisiologia humana" };
-        }
-        if ("História".equals(subjectName)) {
-            return new String[] { "historia", "revolucao", "imperio", "republica", "idade media", "brasil colonia", "vargas", "ditadura", "independencia", "guerra mundial", "guerra fria", "escravidao", "renascimento", "iluminismo" };
-        }
-        if ("Geografia".equals(subjectName)) {
-            return new String[] { "geografia", "cartografia", "relevo", "clima", "climatologia", "bioma", "biomas", "globalizacao", "urbanizacao", "populacao", "hidrografia", "geopolitica", "placas tectonicas" };
-        }
-        if ("Filosofia".equals(subjectName)) {
-            return new String[] { "filosofia", "socrates", "platao", "aristoteles", "kant", "descartes", "etica", "epistemologia", "logica", "estetica", "bioetica" };
-        }
-        if ("Sociologia".equals(subjectName)) {
-            return new String[] { "sociologia", "durkheim", "weber", "marx", "etnocentrismo", "desigualdade social", "cidadania", "industria cultural" };
-        }
-        if ("Língua Inglesa".equals(subjectName)) {
-            return new String[] { "lingua inglesa", "ingles", "english", "verb to be", "simple past", "present perfect", "cognatos" };
-        }
-        if ("Língua Espanhola".equals(subjectName)) {
-            return new String[] { "lingua espanhola", "espanhol", "spanish", "falsos cognatos", "hispanicas" };
-        }
-        if ("Arte".equals(subjectName)) {
-            return new String[] { "arte", "artes", "pintura", "escultura", "teatro", "musica", "barroco", "modernismo", "arte urbana" };
-        }
-        if ("Educação Física".equals(subjectName)) {
-            return new String[] { "educacao fisica", "ed fisica", "esporte", "esportes", "atletismo", "ginastica", "futsal", "volei", "basquete", "handebol", "lazer", "praticas corporais" };
-        }
-        if ("Redação".equals(subjectName)) {
-            return new String[] { "redacao", "dissertativo", "dissertacao", "proposta de intervencao", "tese", "argumentacao" };
-        }
-        return new String[0];
     }
 }

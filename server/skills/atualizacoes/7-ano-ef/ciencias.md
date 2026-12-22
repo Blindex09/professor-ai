@@ -1,10 +1,10 @@
-Skill de Atualização Contínua: Ciências (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Ciências (7ª série do Ensino Fundamental)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-No ensino de Ciências para o 7º ano do Ensino Fundamental, a referência central é a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, organizada em três unidades temáticas: Matéria e Energia, Vida e Evolução, e Terra e Universo. Para os tópicos desta série, as habilidades oficiais da BNCC são: EF07CI01 (máquinas simples), EF07CI02, EF07CI03 e EF07CI04 (calor, temperatura, equilíbrio termodinâmico e propagação térmica), EF07CI07 e EF07CI08 (ecossistemas e biomas brasileiros e impactos ambientais), além de EF07CI09, EF07CI10 e EF07CI11 (saúde pública, indicadores de qualidade de vida, vacinação e uso de medicamentos).
+No ensino de Ciências para a 7ª série do Ensino Fundamental, a referência central é a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, organizada em três unidades temáticas: Matéria e Energia, Vida e Evolução, e Terra e Universo. Para os tópicos desta série, as habilidades oficiais da BNCC são: EF07CI01 (máquinas simples), EF07CI02, EF07CI03 e EF07CI04 (calor, temperatura, equilíbrio termodinâmico e propagação térmica), EF07CI07 e EF07CI08 (ecossistemas e biomas brasileiros e impactos ambientais), além de EF07CI09, EF07CI10 e EF07CI11 (saúde pública, indicadores de qualidade de vida, vacinação e uso de medicamentos).
 
 No âmbito do Programa Nacional do Livro e do Material Didático, vigora o ciclo PNLD 2024 a 2027 para os Anos Finais do Ensino Fundamental, que exige abordagem investigativa, formulação de hipóteses, leitura de dados e integração com temas contemporâneos transversais como saúde e sustentabilidade. Na avaliação nacional, o Sistema de Avaliação da Educação Básica (Saeb) teve sua edição de 2025 aplicada pelo Inep entre 20 de outubro e 7 de novembro de 2025, com resultados finais divulgados em 6 de agosto de 2026, reforçando a cobrança de interpretação de gráficos, tabelas e situações-problema cotidianas.
 

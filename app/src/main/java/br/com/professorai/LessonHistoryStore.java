@@ -109,8 +109,7 @@ final class LessonHistoryStore {
         for (int s = 0; s < subjects.length; s++) {
             SchoolCurriculum.Subject subj = subjects[s];
             String normSubject = normalizeSearch(subj.name);
-            boolean isOnlyFisicaInEdFisica = "fisica".equals(normQuery) && "educacao fisica".equals(normSubject);
-            boolean subjectMatched = !isOnlyFisicaInEdFisica && normSubject.contains(normQuery);
+            boolean subjectMatched = normSubject.contains(normQuery);
             for (String lesson : subj.lessons) {
                 if (subjectMatched || normalizeSearch(lesson).contains(normQuery)) {
                     matches.add(new CurriculumMatch(s, subj.name, lesson));

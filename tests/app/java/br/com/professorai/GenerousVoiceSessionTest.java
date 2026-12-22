@@ -81,9 +81,8 @@ public class GenerousVoiceSessionTest {
         session.markSpeechStarted(2000L);
         session.commitSegment("professora então", 3000L);
 
-        // Two-word dangling cue adds continuation (+2500) + micro-start (+2000) -> 9000 ms
-        assertEquals(9000L, session.effectivePatienceMs());
-        assertFalse(session.isReadyToFinishBySilence(8000L));
+        // Frase deixada em reticências ou sem fim ganha mais espera só pela pontuação, sem lista de palavras
+        assertEquals(4500L, session.effectivePatienceMs());
 
         // Low ambient room RMS (~4.5 dB) does NOT freeze silence countdown once user stopped speaking
         GenerousVoiceSession roomCheck = new GenerousVoiceSession();
@@ -96,58 +95,23 @@ public class GenerousVoiceSessionTest {
 
         // Active loud vocal energy (>= 7.2 dB) keeps extending the turn while thinking aloud slowly
         session.markVoiceEnergy(8.5f, 9500L);
-        assertFalse(session.isReadyToFinishBySilence(14000L));
+        assertFalse(session.isReadyToFinishBySilence(13000L));
 
         // Next segment arrives 4.0s after seg1 (>= 3200 ms) -> slow cadence detected (+2500)
-        session.commitSegment("eu queria entender porque", 13500L);
+        session.commitSegment("eu queria entender...", 13500L);
         assertTrue(session.isSlowCadenceDetected());
-        // Trailing "porque" (+2500) + slow cadence (+2500) = 9500 ms
+        // Reticências (+2500) + cadência lenta (+2500) = 9500 ms
         assertEquals(9500L, session.effectivePatienceMs());
         assertFalse(session.isReadyToFinishBySilence(20000L));
         assertTrue(session.isReadyToFinishBySilence(23000L));
-        assertEquals("professora então eu queria entender porque", session.finishNow());
-    }
-
-    @Test
-    public void standaloneShortReplyDoesNotGetExtraMicroStartDelay() {
-        GenerousVoiceSession session = new GenerousVoiceSession();
-        session.start("", 4500L, 1000L, true);
-        session.markSpeechStarted(1500L);
-        session.commitSegment("sim", 2000L);
-
-        assertEquals(4500L, session.effectivePatienceMs());
-        assertTrue(session.isReadyToFinishBySilence(6500L));
-    }
-
-    @Test
-    public void endsWithContinuationCueRecognizesDanglingPortuguesePhrases() {
-        assertTrue(GenerousVoiceSession.endsWithContinuationCue("eu acho que..."));
-        assertTrue(GenerousVoiceSession.endsWithContinuationCue("deixa eu pensar"));
-        assertFalse(GenerousVoiceSession.endsWithContinuationCue("oi professora"));
-        assertFalse(GenerousVoiceSession.endsWithContinuationCue("tudo bem professor"));
-        assertFalse(GenerousVoiceSession.endsWithContinuationCue("é assim"));
-        assertFalse(GenerousVoiceSession.endsWithContinuationCue("terminei a conta de dividir"));
-
-        // Natural greetings and statements ending with professor/professora/assim remain CLEAR
-        assertEquals(
-            GenerousVoiceSession.UtteranceClarity.CLEAR,
-            GenerousVoiceSession.classifyUtterance("Oi professora", 0.9f, false)
-        );
-        assertEquals(
-            GenerousVoiceSession.UtteranceClarity.CLEAR,
-            GenerousVoiceSession.classifyUtterance("Tudo bem professor", 0.9f, false)
-        );
-        assertEquals(
-            GenerousVoiceSession.UtteranceClarity.CLEAR,
-            GenerousVoiceSession.classifyUtterance("Entendi assim!", 0.9f, false)
-        );
+        assertEquals("professora então eu queria entender...", session.finishNow());
     }
 
     @Test
     public void unintelligibleSoundsLowConfidenceAndHalfSpokenTriggerClarificationQuestions() {
         assertEquals(
             GenerousVoiceSession.UtteranceClarity.UNINTELLIGIBLE_SOUND,
-            GenerousVoiceSession.classifyUtterance("hum ah é", 0.9f, false)
+            GenerousVoiceSession.classifyUtterance("???", 0.9f, false)
         );
         assertEquals(
             GenerousVoiceSession.UtteranceClarity.UNINTELLIGIBLE_SOUND,
@@ -167,17 +131,17 @@ public class GenerousVoiceSessionTest {
             GenerousVoiceSession.classifyUtterance("fração mista", 0.85f, false)
         );
         assertEquals(
-            GenerousVoiceSession.UtteranceClarity.CLEAR,
+            GenerousVoiceSession.UtteranceClarity.LOW_CONFIDENCE,
             GenerousVoiceSession.classifyUtterance("sim", 0.30f, false)
         );
 
         assertEquals(
             GenerousVoiceSession.UtteranceClarity.HALF_SPOKEN,
-            GenerousVoiceSession.classifyUtterance("professora eu queria saber porque", 0.92f, false)
+            GenerousVoiceSession.classifyUtterance("professora eu queria saber porque...", 0.92f, false)
         );
         assertEquals(
             GenerousVoiceSession.UtteranceClarity.CLEAR,
-            GenerousVoiceSession.classifyUtterance("professora eu queria saber porque", 0.92f, true)
+            GenerousVoiceSession.classifyUtterance("professora eu queria saber porque...", 0.92f, true)
         );
 
         assertEquals(
@@ -197,9 +161,6 @@ public class GenerousVoiceSessionTest {
         noiseSession.recordConfidence(0.31f);
         assertEquals(0.31f, noiseSession.getLowestConfidence(), 0.001f);
 
-        assertTrue(GenerousVoiceSession.isAffirmativeConfirmation("sim"));
-        assertTrue(GenerousVoiceSession.isAffirmativeConfirmation("Era isso mesmo."));
-        assertFalse(GenerousVoiceSession.isAffirmativeConfirmation("não era isso"));
 
         String qNoise = GenerousVoiceSession.buildClarificationQuestion(
             GenerousVoiceSession.UtteranceClarity.UNINTELLIGIBLE_SOUND, "hum");
@@ -210,9 +171,8 @@ public class GenerousVoiceSessionTest {
         assertTrue(qNoise.contains("não consegui entender"));
         assertTrue(qConf.contains("fração mista") && qConf.contains("Era isso mesmo"));
         assertTrue(qHalf.contains("eu queria saber porque") && qHalf.contains("Pode continuar"));
-        assertTrue(GenerousVoiceSession.endsUnfinished("Eu queria saber sobre fração, e"));
+        assertTrue(GenerousVoiceSession.endsUnfinished("Eu queria saber sobre fração,"));
         assertTrue(GenerousVoiceSession.endsUnfinished("Então..."));
-        assertTrue(GenerousVoiceSession.endsUnfinished("Quero entender porque"));
         assertFalse(GenerousVoiceSession.endsUnfinished("O que é uma fração?"));
         assertFalse(GenerousVoiceSession.endsUnfinished("Explica a fotossíntese"));
         assertFalse(GenerousVoiceSession.endsUnfinished(""));
@@ -220,8 +180,6 @@ public class GenerousVoiceSessionTest {
         assertTrue(GenerousVoiceSession.shouldHoldTranscript("Eu queria entender a soma de frações", 2));
         assertFalse(GenerousVoiceSession.shouldHoldTranscript("Eu queria entender a soma de frações", 1));
         assertFalse(GenerousVoiceSession.shouldHoldTranscript("Sim.", 3));
-        assertTrue(GenerousVoiceSession.shouldHoldTranscript("Professor?", 1));
-        assertTrue(GenerousVoiceSession.shouldHoldTranscript("Professor, é.", 1));
         assertFalse(GenerousVoiceSession.shouldHoldTranscript("O que é MRU?", 3));
         assertFalse(GenerousVoiceSession.shouldHoldTranscript("", 3));
         assertTrue(UiAccessibilityHelper.voiceEndpointMsAt(1) < UiAccessibilityHelper.voiceHoldMsAt(1));

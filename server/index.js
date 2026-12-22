@@ -137,68 +137,6 @@ const FIXED_TRAIL_PROMPT = 'Monte uma trilha de estudos personalizada para este 
 
 const FIXED_VIDEO_PROMPT = 'Crie o roteiro de um vídeo escolar curto (3 ou 4 cenas), estritamente dentro da série informada na entrada padrão, com descrições visuais acessíveis para estudantes cegos. Responda APENAS com um único objeto JSON válido sem Markdown.';
 
-const FUNDAMENTAL_GRADES = new Set([
-    '5º ano do Ensino Fundamental',
-    '6º ano do Ensino Fundamental',
-    '7º ano do Ensino Fundamental',
-    '8º ano do Ensino Fundamental',
-    '9º ano do Ensino Fundamental'
-]);
-
-const PRE_GRADE_9_GRADES = new Set([
-    '5º ano do Ensino Fundamental',
-    '6º ano do Ensino Fundamental',
-    '7º ano do Ensino Fundamental',
-    '8º ano do Ensino Fundamental'
-]);
-
-const HIGH_SCHOOL_BLOCKED_PATTERNS = [
-    /\bfisica\b/,
-    /\bquimica\b/,
-    /\bbiologia\b/,
-    /\bfilosofia\b/,
-    /\bsociologia\b/,
-    /\bredacao\s+enem\b/,
-    /\benem\b/,
-    /\bvestibular(?:es)?\b/,
-    /\bensino\s+medio\b/,
-    /\b(?:1a|2a|3a)\s+serie\b/,
-    /\bestequiometria\b/,
-    /\btermodinamica\b/,
-    /\beletromagnetismo\b/,
-    /\blogaritmo(?:s)?\b/,
-    /\bmatriz(?:es)?\b/,
-    /\bdeterminante(?:s)?\b/,
-    /\btrigonometria\b/,
-    /\bciclo\s+trigonometrico\b/,
-    /\bgeometria\s+analitica\b/,
-    /\bcinematica\b/,
-    /\bmru\b/,
-    /\bmruv\b/,
-    /\bleis\s+de\s+newton\b/,
-    /\bfunc(?:ao|oes)\s+organicas?\b/,
-    /\bhidrocarbonetos?\b/,
-    /\beletroquimica\b/,
-    /\bcitologia\b/,
-    /\bmitose\b/,
-    /\bmeiose\b/
-];
-
-const GRADE_9_ONLY_PATTERNS = [
-    /\b9o?\s+ano\b/,
-    /\bbhaskara\b/,
-    /\bformula\s+de\s+bhaskara\b/,
-    /\bequacao\s+do\s+2o?\s+grau\b/,
-    /\bteorema\s+de\s+pitagoras\b/,
-    /\bpitagoras\b/,
-    /\bteorema\s+de\s+tales\b/,
-    /\bmendel\b/,
-    /\bhereditariedade\b/,
-    /\blamarck\b/,
-    /\bdarwin\b/,
-    /\bevolucionism[oa]\b/
-];
-
 function ensureRuntimeDir() {
     fs.mkdirSync(RUNTIME_DIR, { recursive: true });
     fs.mkdirSync(VIDEOS_DIR, { recursive: true });
@@ -511,152 +449,6 @@ function normalizeForMatch(text) {
         .toLowerCase();
 }
 
-const UNCLEAR_NOISE_WORDS = new Set([
-    'ah', 'ãh', 'ahn', 'eh', 'éh', 'ih', 'oh', 'uh',
-    'hum', 'humm', 'hummm', 'hmm', 'hm', 'hã', 'ham',
-    'é', 'éé', 'ééé', 'sss', 'shh', 'shhh', 'psiu',
-    'tsk', 'cof', 'uff', 'pff', 'zzz', 'bla', 'blá'
-]);
-
-const UNCLEAR_DANGLING_WORDS = new Set([
-    'e', 'ou', 'mas', 'porque', 'porquê', 'que', 'então', 'entao',
-    'para', 'pra', 'com', 'sobre', 'de', 'do', 'da', 'dos', 'das',
-    'no', 'na', 'nos', 'nas', 'em', 'se', 'espera', 'calma'
-]);
-
-const UNCLEAR_DANGLING_PHRASES = [
-    'deixa eu pensar',
-    'deixa pensar',
-    'como que',
-    'eu acho que',
-    'eu queria',
-    'eu quero',
-    'só um segundo',
-    'so um segundo',
-    'um momento',
-    'pera aí',
-    'peraí'
-];
-
-function checkUnclearOrIncompleteInput(question) {
-    const raw = typeof question === 'string' ? question.trim() : '';
-    if (!raw) {
-        return {
-            unclear: true,
-            kind: 'noise',
-            answer: 'Desculpe, não consegui ouvir ou ler sua mensagem. Pode repetir ou escrever com calma?'
-        };
-    }
-
-    const punctuationStripped = raw
-        .toLowerCase()
-        .replace(/[.,!?;:…"'()\-]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    if (!punctuationStripped || !/[\p{L}\p{N}]/u.test(punctuationStripped)) {
-        return {
-            unclear: true,
-            kind: 'noise',
-            answer: 'Desculpe, chegou apenas um som ou sinal que não deu para entender. Pode repetir ou escrever com calma a sua dúvida?'
-        };
-    }
-
-    if (/^([\p{L}])\1{2,}$/u.test(punctuationStripped)) {
-        return {
-            unclear: true,
-            kind: 'noise',
-            answer: 'Desculpe, não consegui entender o que chegou para mim. Pode repetir com calma o que você queria dizer?'
-        };
-    }
-
-    const tokens = punctuationStripped.split(/\s+/).filter(Boolean);
-    if (tokens.length > 0 && tokens.every(token => UNCLEAR_NOISE_WORDS.has(token))) {
-        return {
-            unclear: true,
-            kind: 'noise',
-            answer: 'Desculpe, ouvi um som, mas não consegui entender direito o que você queria perguntar. Pode repetir com calma?'
-        };
-    }
-
-    if (tokens.length === 1) {
-        const single = tokens[0];
-        if (single.length >= 4 && !/[aeiouáéíóúâêîôûãõüy0-9]/i.test(single) && !/^[ivxlcdm]+$/i.test(single)) {
-            return {
-                unclear: true,
-                kind: 'noise',
-                answer: 'Desculpe, não consegui entender essa mensagem. Pode escrever ou falar novamente com calma?'
-            };
-        }
-    }
-
-    if (/[?!]\s*$/.test(raw)) {
-        return { unclear: false, kind: '', answer: '' };
-    }
-
-    const cleanForQuote = sanitizePlainText(raw).replace(/["]/g, '').replace(/\s+/g, ' ').trim();
-    const trailingNormalized = raw
-        .toLowerCase()
-        .replace(/[.,!;…"'()]+$/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    for (const phrase of UNCLEAR_DANGLING_PHRASES) {
-        if (trailingNormalized === phrase || trailingNormalized.endsWith(` ${phrase}`)) {
-            return {
-                unclear: true,
-                kind: 'half_spoken',
-                answer: `Parece que a sua mensagem ficou pela metade em ${cleanForQuote}. Pode completar o que você queria perguntar? Estou te ouvindo com calma.`
-            };
-        }
-    }
-
-    const trailingWords = trailingNormalized.split(/\s+/).filter(Boolean);
-    const lastWord = trailingWords.length > 0 ? trailingWords[trailingWords.length - 1] : '';
-    if (lastWord && UNCLEAR_DANGLING_WORDS.has(lastWord)) {
-        return {
-            unclear: true,
-            kind: 'half_spoken',
-            answer: `Parece que a sua frase ficou pela metade em ${cleanForQuote}. Pode continuar de onde parou, estou te ouvindo com calma.`
-        };
-    }
-
-    return { unclear: false, kind: '', answer: '' };
-}
-
-function checkOutOfGradeRequest(grade, question, lessonTopic) {
-    if (!FUNDAMENTAL_GRADES.has(grade)) {
-        return { blocked: false, reason: '' };
-    }
-    const rawCombined = `${lessonTopic || ''} ${question || ''}`;
-    const cleaned = normalizeForMatch(rawCombined)
-        .replace(/\beducacao\s+fisica\b/g, ' ')
-        .replace(/\batividade\s+fisica\b/g, ' ')
-        .replace(/\bexercicio(?:s)?\s+fisico(?:s)?\b/g, ' ');
-
-    for (const pattern of HIGH_SCHOOL_BLOCKED_PATTERNS) {
-        if (pattern.test(cleaned)) {
-            return {
-                blocked: true,
-                reason: `Física, Química, Biologia, Filosofia, Sociologia, Redação ENEM e conteúdos do Ensino Médio não são liberados no ${grade}, mesmo quando solicitados. Isso respeita o seu ano escolar e o seu progresso atual. Vamos continuar com uma aula própria do ${grade} dentro das matérias deste ano.`
-            };
-        }
-    }
-
-    if (PRE_GRADE_9_GRADES.has(grade)) {
-        for (const pattern of GRADE_9_ONLY_PATTERNS) {
-            if (pattern.test(cleaned)) {
-                return {
-                    blocked: true,
-                    reason: `Esse tema pertence ao 9º ano do Ensino Fundamental e não é antecipado no ${grade}, mesmo quando solicitado. Respeitando o seu ano escolar e o seu progresso atual, vamos estudar um conteúdo próprio do ${grade}.`
-                };
-            }
-        }
-    }
-
-    return { blocked: false, reason: '' };
-}
-
 function validateAndFilterTrailSteps(grade, allowedSubjectNames, rawSteps) {
     if (!Array.isArray(rawSteps) || !Array.isArray(allowedSubjectNames) || allowedSubjectNames.length === 0) {
         return [];
@@ -686,9 +478,6 @@ function validateAndFilterTrailSteps(grade, allowedSubjectNames, rawSteps) {
                 : (typeof item.topic === 'string' ? item.topic : '')
         ).replace(/\s+/g, ' ').trim();
         if (!lessonTopic || lessonTopic.length > 140) continue;
-
-        const lock = checkOutOfGradeRequest(grade, lessonTopic, lessonTopic);
-        if (lock.blocked) continue;
 
         const rawStage = typeof item.stage === 'string' ? normalizeForMatch(item.stage.trim()) : '';
         const stage = VALID_TRAIL_STAGES.has(rawStage) ? rawStage : 'explicacao';
@@ -790,7 +579,7 @@ function buildTrailStdin({ grade, gradeData, selectedSubjectObjects, dailyMinute
     lines.push('1. Crie entre 6 e 12 etapas progressivas cobrindo apenas as matérias selecionadas acima, rigorosamente dentro da série atual.');
     lines.push('2. Se houver tópicos com dificuldade, coloque etapas com stage="revisao" ou "pratica" logo no início para consolidar esses temas antes de avançar.');
     lines.push('3. Respeite os tópicos já concluídos para não repetir do zero o que o aluno já dominou; avance para o próximo passo natural.');
-    lines.push('4. Se o estudante estiver no 8º ou 9º ano do Ensino Fundamental, É PROIBIDO incluir Física, Química, Biologia, Filosofia, Sociologia, Redação ENEM ou temas do Ensino Médio.');
+    lines.push('4. Se o estudante estiver na 8ª ou 9ª série do Ensino Fundamental, É PROIBIDO incluir Física, Química, Biologia, Filosofia, Sociologia, Redação ENEM ou temas do Ensino Médio.');
     lines.push('5. Use exclusivamente nomes exatos das matérias selecionadas e stage entre "explicacao", "pratica", "exercicio" ou "revisao".');
     lines.push('6. Ordene as etapas de forma estritamente sequencial, matéria por matéria em blocos contíguos na ordem selecionada (todas as etapas da primeira matéria antes de iniciar a segunda, e assim por diante), pois o estudante só libera a próxima matéria após concluir todas as etapas da matéria atual.');
     lines.push('7. Responda APENAS com um JSON válido exatamente neste formato:');
@@ -801,7 +590,7 @@ function buildTrailStdin({ grade, gradeData, selectedSubjectObjects, dailyMinute
 function buildFallbackBoardNotes(cleanText, subject, lessonTopic, grade) {
     const fallbackTitle = sanitizePlainText(lessonTopic || (subject ? `Lousa de ${subject}` : 'Lousa da aula'))
         .replace(/\s+/g, ' ').trim();
-    const safeTitle = (grade && checkOutOfGradeRequest(grade, fallbackTitle, fallbackTitle).blocked)
+    const safeTitle = false
         ? 'Lousa da aula'
         : fallbackTitle;
 
@@ -812,7 +601,6 @@ function buildFallbackBoardNotes(cleanText, subject, lessonTopic, grade) {
 
     const points = [];
     for (const s of sentences) {
-        if (grade && checkOutOfGradeRequest(grade, s, safeTitle).blocked) continue;
         points.push(s.length > 110 ? `${s.slice(0, 107)}...` : s);
         if (points.length >= 3) break;
     }
@@ -892,12 +680,10 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
         for (const pt of rawPoints) {
             const cleanPt = sanitizePlainText(String(pt || '')).replace(/\s+/g, ' ').trim();
             if (!cleanPt) continue;
-            if (grade && checkOutOfGradeRequest(grade, cleanPt, bTitle).blocked) continue;
             safePoints.push(cleanPt.slice(0, 120));
             if (safePoints.length >= 4) break;
         }
-        const lockBoard = grade ? checkOutOfGradeRequest(grade, `${bTitle} ${bHighlight}`, bTitle) : { blocked: false };
-        if (!lockBoard.blocked && (bTitle || safePoints.length > 0)) {
+        if (bTitle || safePoints.length > 0) {
             boardNotes = {
                 title: bTitle || sanitizePlainText(contextInfo.lessonTopic || contextInfo.subject || 'Lousa da aula'),
                 points: safePoints.length > 0 ? safePoints : [bHighlight || bTitle],
@@ -912,15 +698,12 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
     const rawInsight = metaObj && typeof metaObj.learnerInsight === 'string'
         ? sanitizePlainText(metaObj.learnerInsight).replace(/\s+/g, ' ').trim().slice(0, 140)
         : '';
-    const learnerInsight = (rawInsight && !(grade && checkOutOfGradeRequest(grade, rawInsight, rawInsight).blocked))
-        ? rawInsight
-        : '';
+    const learnerInsight = rawInsight;
 
     let videoSuggestion = null;
     if (metaObj && metaObj.videoSuggestion && typeof metaObj.videoSuggestion === 'object') {
         const rawTitle = sanitizePlainText(String(metaObj.videoSuggestion.title || '')).replace(/\s+/g, ' ').trim();
-        const lockTitle = grade ? checkOutOfGradeRequest(grade, rawTitle, rawTitle) : { blocked: false };
-        if (rawTitle && !lockTitle.blocked && Array.isArray(metaObj.videoSuggestion.scenes)) {
+        if (rawTitle && Array.isArray(metaObj.videoSuggestion.scenes)) {
             const validScenes = [];
             for (const sc of metaObj.videoSuggestion.scenes) {
                 if (!sc || typeof sc !== 'object') continue;
@@ -928,10 +711,6 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
                 const narration = sanitizePlainText(String(sc.narration || '')).replace(/\s+/g, ' ').trim();
                 const visualNote = sanitizePlainText(String(sc.visualNote || '')).replace(/\s+/g, ' ').trim();
                 if (!narration) continue;
-                const lockScene = grade
-                    ? checkOutOfGradeRequest(grade, `${scTitle} ${narration} ${visualNote}`, scTitle)
-                    : { blocked: false };
-                if (lockScene.blocked) continue;
                 const bullets = Array.isArray(sc.bulletPoints)
                     ? sc.bulletPoints.map(b => sanitizePlainText(String(b || '')).trim()).filter(Boolean).slice(0, 4)
                     : [];
@@ -967,13 +746,11 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
         for (const opt of rawOptions) {
             const cleanOpt = sanitizePlainText(String(opt || '')).replace(/\s+/g, ' ').trim().slice(0, 120);
             if (!cleanOpt) continue;
-            if (grade && checkOutOfGradeRequest(grade, cleanOpt, exTitle).blocked) continue;
             safeOptions.push(cleanOpt);
             if (safeOptions.length >= 4) break;
         }
         const exCheckText = `${exTitle} ${exPrompt} ${exHint}`;
-        const lockEx = grade ? checkOutOfGradeRequest(grade, exCheckText, exTitle) : { blocked: false };
-        if (!lockEx.blocked && exPrompt) {
+        if (exPrompt) {
             exerciseCard = {
                 title: exTitle || 'Exercício da aula',
                 prompt: exPrompt,
@@ -998,12 +775,10 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
             const label = sanitizePlainText(String(el.label || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
             const detail = sanitizePlainText(String(el.detail || '')).replace(/\s+/g, ' ').trim().slice(0, 140);
             if (!label && !detail) continue;
-            if (grade && checkOutOfGradeRequest(grade, `${label} ${detail}`, imgTitle).blocked) continue;
             safeElements.push({ label: label || 'Etapa', detail: detail || label });
             if (safeElements.length >= 4) break;
         }
-        const lockImg = grade ? checkOutOfGradeRequest(grade, `${imgTitle} ${rawAudioDesc}`, imgTitle) : { blocked: false };
-        if (!lockImg.blocked && safeElements.length > 0) {
+        if (safeElements.length > 0) {
             imageSuggestion = {
                 title: imgTitle || (boardNotes ? boardNotes.title : 'Esquema da aula'),
                 diagramType,
@@ -1017,7 +792,7 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
     let delegateToSubject = '';
     if (metaObj && typeof metaObj.delegateToSubject === 'string') {
         const rawDelegate = sanitizePlainText(metaObj.delegateToSubject).replace(/\s+/g, ' ').trim();
-        if (rawDelegate && !(grade && checkOutOfGradeRequest(grade, rawDelegate, rawDelegate).blocked)) {
+        if (rawDelegate) {
             const resolvedDelegate = resolveGradeSubjectByName(grade, rawDelegate);
             const currentSubjectNorm = String(contextInfo.subject || '').trim().toLowerCase();
             if (resolvedDelegate && resolvedDelegate.name.toLowerCase() !== currentSubjectNorm) {
@@ -1031,9 +806,16 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
         .filter(f => f.text && /^[a-z]{2,3}(-[A-Za-z0-9]{2,4})?$/.test(f.lang))
         .slice(0, 30);
 
+    let switchToSubject = '';
+    if (metaObj && typeof metaObj.switchToSubject === 'string') {
+        const alvo = resolveGradeSubjectByName(grade, sanitizePlainText(metaObj.switchToSubject).trim());
+        if (alvo && alvo.name !== String(contextInfo.subject || '').trim()) switchToSubject = alvo.name;
+    }
+
     return {
         text: cleanText,
         delegateToSubject,
+        switchToSubject,
         classroom: {
             foreignPhrases,
             phase,
@@ -1161,8 +943,6 @@ function buildVideoStoryboardFromContext({ grade, subject, lessonTopic, teacher,
             const narration = sanitizePlainText(String(item.narration || '')).replace(/\s+/g, ' ').trim();
             const visualNote = sanitizePlainText(String(item.visualNote || '')).replace(/\s+/g, ' ').trim();
             if (!narration) continue;
-            const lock = grade ? checkOutOfGradeRequest(grade, `${scTitle} ${narration} ${visualNote}`, scTitle) : { blocked: false };
-            if (lock.blocked) continue;
             const bulletPoints = Array.isArray(item.bulletPoints)
                 ? item.bulletPoints.map(b => sanitizePlainText(String(b || '')).trim()).filter(Boolean).slice(0, 4)
                 : narration.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean).slice(0, 3);
@@ -1329,7 +1109,7 @@ function buildStudentStdin({ trailMemoryText, grade, subject, mode, lessonTopic,
             .map(s => s && s.name ? s.name : '')
             .filter(name => name && name !== subject);
         if (otherSubjects.length > 0) {
-            lines.push(`REGRA DE ESPECIALISTA (NUNCA FORCE OUTRA MATÉRIA): se a pergunta atual do estudante NÃO tiver relação real com ${subject} e pertencer claramente a uma destas outras matérias do ${grade}: ${otherSubjects.join(', ')}, NÃO tente forçar uma resposta pela visão de ${subject}. Apenas preencha "delegateToSubject":"<Nome exato da matéria da lista>" em [[PROFESSOR_META:...]] e escreva uma frase bem curta chamando o colega. Quando a pergunta for da sua matéria ou continuação da aula, deixe "delegateToSubject":null.`);
+            lines.push(`REGRA DE ESPECIALISTA (NUNCA FORCE OUTRA MATÉRIA): se a pergunta atual do estudante NÃO tiver relação real com ${subject} e pertencer claramente a uma destas outras matérias do ${grade}: ${otherSubjects.join(', ')}, NÃO tente forçar uma resposta pela visão de ${subject}. Apenas preencha "delegateToSubject":"<Nome exato da matéria da lista>" em [[PROFESSOR_META:...]] e escreva uma frase bem curta chamando o colega. Quando a pergunta for da sua matéria ou continuação da aula, deixe "delegateToSubject":null. Se o estudante pedir para TROCAR de matéria e passar a estudar outra da lista (não apenas tirar uma dúvida), preencha "switchToSubject":"<Nome exato>" em vez de delegateToSubject.`);
         }
     }
 
@@ -1348,6 +1128,8 @@ function buildStudentStdin({ trailMemoryText, grade, subject, mode, lessonTopic,
         lines.push(`Restrição curricular obrigatória deste período: ${boundaryParts.join(' ')}`);
     }
 
+    lines.push(`Trava de série, julgada por você pelo sentido do pedido: se o estudante pedir conteúdo que não pertence a ${grade}, mesmo insistindo, recuse com gentileza, diga em que etapa escolar ele é visto e volte ao conteúdo desta turma. Vale para a fala, a lousa, o exercício, a figura e o vídeo.`);
+    lines.push('Se a mensagem do estudante chegar cortada, só com ruído ou sem sentido, não adivinhe: peça com calma que ele complete ou repita. Respostas curtas como "sim", "b" ou um número são respostas válidas.');
     lines.push('');
 
     if (Array.isArray(history) && history.length > 0) {
@@ -1767,6 +1549,41 @@ async function perguntarAoModelo(systemPromptContent, stdinText, fixedPrompt) {
     throw ultimoErro || { status: 503, message: 'Nenhum motor de IA foi encontrado neste computador.' };
 }
 
+// Qual matéria o estudante quer: quem decide é o modelo, pelo sentido da fala e da conversa.
+async function identificarMateriaPeloModelo(grade, gradeData, question, lessonTopic, history) {
+    const conversa = history.slice(-4).map(t => (t && typeof t.text === 'string' ? t.text.trim() : '')).filter(Boolean);
+    const entrada = [
+        `Turma: ${grade}.`,
+        `Matérias desta turma: ${gradeData.subjects.map(item => item.name).join('; ')}.`,
+        conversa.length ? `Conversa recente: ${conversa.join(' | ')}` : '',
+        lessonTopic ? `Tema em andamento: ${lessonTopic}` : '',
+        `Mensagem do estudante: ${question}`
+    ].filter(Boolean).join('\n');
+    const sistema = 'Você identifica de qual matéria escolar o estudante está falando. Responda somente com JSON: {"materia":"nome exato da lista ou vazio se não der para saber","tema":"tema curto ou vazio"}.';
+    try {
+        const resposta = await perguntarAoModelo(sistema, entrada, 'Responda somente com o JSON pedido.');
+        const json = extractJsonObject(resposta.responseText) || extractJsonObject(resposta.rawStdout);
+        const subjectData = json ? resolveGradeSubjectByName(grade, String(json.materia || '')) : null;
+        return subjectData ? { subjectData, tema: sanitizePlainText(String(json.tema || '')).trim().slice(0, 140) } : null;
+    } catch (_) {
+        return null;   // sem modelo, pergunta ao estudante em vez de adivinhar
+    }
+}
+
+// Se algum vídeo da busca serve para a aula (assunto, ano escolar, conteúdo adequado), quem decide é o modelo.
+async function escolherVideoPeloModelo(grade, subject, tema, candidatos) {
+    const sistema = 'Você escolhe um vídeo curto para uma aula escolar. Aceite só se for claramente didático, sobre o tema pedido, adequado à idade e ao ano escolar e sem conteúdo de anos seguintes. Responda somente com JSON: {"indice":número do vídeo ou -1 se nenhum servir}.';
+    const lista = candidatos.map((c, i) => `${i}. ${c.title} | canal: ${c.channel} | ${c.description}`).join('\n');
+    try {
+        const r = await perguntarAoModelo(sistema, `Turma: ${grade}. Matéria: ${subject}. Tema: ${tema}.\n${lista}`, 'Responda somente com o JSON pedido.');
+        const json = extractJsonObject(r.responseText) || extractJsonObject(r.rawStdout);
+        const i = json ? Number(json.indice) : -1;
+        return Number.isInteger(i) && i >= 0 && i < candidatos.length ? candidatos[i] : null;
+    } catch (_) {
+        return null;   // sem julgamento do modelo não entra vídeo de fora: fica o vídeo gerado pela aula
+    }
+}
+
 async function askGeminiCli(cliEntry, requestContext) {
     try {
         requestContext.trailMemoryText = trailMemory.contextFor(requestContext.studentId || '', requestContext);
@@ -1825,6 +1642,7 @@ async function askGeminiCli(cliEntry, requestContext) {
     return {
         answer: parsedMeta.text,
         delegateToSubject: parsedMeta.delegateToSubject || '',
+        switchToSubject: parsedMeta.switchToSubject || '',
         teacher: {
             id: teacher.id,
             name: teacher.name,
@@ -2892,97 +2710,16 @@ const server = http.createServer(async (req, res) => {
             return;
         }
 
-        const gradeLock = checkOutOfGradeRequest(grade, question, lessonTopic);
-        if (gradeLock.blocked) {
-            const lockTeacher = subject
-                ? teachers.getTeacherForSubject(subject)
-                : { id: 'professor-ai', name: 'Professor AI', gender: 'male', voiceSlot: 0 };
-            sendJson(res, 200, {
-                answer: gradeLock.reason,
-                blockedByGradeLock: true,
-                detectedSubject: subject || '',
-                detectedLessonTopic: '',
-                teacher: {
-                    id: lockTeacher.id,
-                    name: lockTeacher.name,
-                    gender: lockTeacher.gender,
-                    voiceSlot: lockTeacher.voiceSlot
-                },
-                classroom: {
-                    phase: 'retomada',
-                    phaseLabel: CLASSROOM_PHASE_LABELS.retomada,
-                    nextAction: 'continuar_explicacao',
-                    nextActionLabel: NEXT_ACTION_LABELS.continuar_explicacao,
-                    shouldAdvanceTrail: false,
-                    boardNotes: buildFallbackBoardNotes(gradeLock.reason, subject || 'Série atual', lessonTopic, grade),
-                    learnerInsight: '',
-                    imageSuggestion: null,
-                    videoSuggestion: null
-                }
-            });
-            return;
-        }
-
-        if (rawQuestion) {
-            const unclearCheck = checkUnclearOrIncompleteInput(rawQuestion);
-            if (unclearCheck.unclear) {
-                const clarifyTeacher = subject
-                    ? teachers.getTeacherForSubject(subject)
-                    : { id: 'professor-ai', name: 'Professor AI', gender: 'male', voiceSlot: 0 };
-                sendJson(res, 200, {
-                    answer: unclearCheck.answer,
-                    needsClarification: true,
-                    clarificationKind: unclearCheck.kind,
-                    detectedSubject: subject || '',
-                    detectedLessonTopic: lessonTopic || '',
-                    teacher: {
-                        id: clarifyTeacher.id,
-                        name: clarifyTeacher.name,
-                        gender: clarifyTeacher.gender,
-                        voiceSlot: clarifyTeacher.voiceSlot
-                    },
-                    classroom: {
-                        phase: 'retomada',
-                        phaseLabel: CLASSROOM_PHASE_LABELS.retomada,
-                        nextAction: 'fazer_pergunta',
-                        nextActionLabel: NEXT_ACTION_LABELS.fazer_pergunta,
-                        shouldAdvanceTrail: false,
-                        autoShowVideo: false,
-                        boardNotes: null,
-                        learnerInsight: '',
-                        imageSuggestion: null,
-                        videoSuggestion: null
-                    }
-                });
-                return;
-            }
-        }
-
         const history = Array.isArray(payload.history) ? payload.history : [];
         const permanentSwitchAllowed = payload.allowSubjectSwitch !== false && !trailStage && !lessonStage;
         let detectedSubject = '';
         let detectedLessonTopic = '';
         let handoffFromSubject = '';
         let handoffFromTeacher = '';
-        let guestConsultation = false;
-        let hostSubject = '';
-        let hostTeacherObj = null;
-        let hostLessonTopic = '';
-        let specialistSubject = '';
 
         if (isAutoSubject) {
-            let detected = curriculum.detectSubjectForGrade(grade, `${lessonTopic} ${question}`.trim());
-            if (!detected.matched && history.length > 0) {
-                const recentText = history
-                    .slice(-4)
-                    .map(t => (t && typeof t.text === 'string' ? t.text.trim() : ''))
-                    .filter(Boolean)
-                    .join(' ');
-                if (recentText) {
-                    detected = curriculum.detectSubjectForGrade(grade, `${recentText} ${lessonTopic} ${question}`.trim());
-                }
-            }
-            if (!detected.matched) {
+            const detected = await identificarMateriaPeloModelo(grade, gradeData, question, lessonTopic, history);
+            if (!detected) {
                 const clarificationText =
                     `Olá! Que bom conversar com você sobre seus estudos do ${grade}. `
                     + 'Me conte com calma qual matéria ou assunto você está aprendendo na escola hoje '
@@ -3029,62 +2766,9 @@ const server = http.createServer(async (req, res) => {
             subject = detected.subjectData.name;
             subjectData = detected.subjectData;
             detectedSubject = subject;
-            detectedLessonTopic = detected.matchedLesson || '';
+            detectedLessonTopic = detected.tema || '';
             if (!lessonTopic && detectedLessonTopic) {
                 lessonTopic = detectedLessonTopic;
-            }
-        } else {
-            const handoff = curriculum.detectSubjectSwitchForGrade(grade, subject, question);
-            if (handoff.switched) {
-                if (permanentSwitchAllowed && curriculum.isExplicitPermanentSubjectSwitch(question)) {
-                    handoffFromSubject = subject;
-                    handoffFromTeacher = teachers.getTeacherForSubject(subject).name;
-                    subject = handoff.subjectData.name;
-                    subjectData = handoff.subjectData;
-                    detectedSubject = subject;
-                    detectedLessonTopic = handoff.matchedLesson || '';
-                    lessonTopic = detectedLessonTopic;
-                } else if (trailStage || lessonStage) {
-                    // Na trilha ninguém mais entra: só o professor da matéria. Outro professor só na conversa avulsa.
-                    const dono = teachers.getTeacherForSubject(subject);
-                    const outra = handoff.subjectData.name;
-                    const topicoTxt = lessonTopic ? ` Vamos continuar com ${sanitizePlainText(lessonTopic)}?` : ' Vamos continuar a aula?';
-                    const resposta = `Aqui é ${dono.gender === 'female' ? 'a' : 'o'} ${dono.name}. Essa dúvida é de ${outra}, mas nas trilhas não é permitido outro professor entrar: aqui só eu acompanho a aula de ${subject}. Para falar com o professor de ${outra}, use a conversa avulsa, fora da trilha.${topicoTxt}`;
-                    sendJson(res, 200, {
-                        answer: resposta,
-                        detectedSubject: subject,
-                        detectedLessonTopic: lessonTopic || '',
-                        switchedFromSubject: '',
-                        guestSpecialist: false,
-                        guestSubject: '',
-                        hostSubject: '',
-                        hostTeacherName: '',
-                        hostReturnMessage: '',
-                        blockedGuest: outra,
-                        teacher: { id: dono.id, name: dono.name, gender: dono.gender, voiceSlot: dono.voiceSlot },
-                        classroom: {
-                            phase: 'acolhimento',
-                            phaseLabel: CLASSROOM_PHASE_LABELS.acolhimento,
-                            nextAction: 'fazer_pergunta',
-                            nextActionLabel: NEXT_ACTION_LABELS.fazer_pergunta,
-                            shouldAdvanceTrail: false,
-                            boardNotes: { title: `Trilha de ${subject}`, points: ['Na trilha só o professor desta matéria acompanha a aula', 'Dúvida de outra matéria: use a conversa avulsa'], highlight: lessonTopic || subject },
-                            learnerInsight: '',
-                            imageSuggestion: null,
-                            videoSuggestion: null
-                        }
-                    });
-                    return;
-                } else {
-                    guestConsultation = true;
-                    hostSubject = subject;
-                    hostTeacherObj = teachers.getTeacherForSubject(subject);
-                    hostLessonTopic = lessonTopic;
-                    specialistSubject = handoff.subjectData.name;
-                    subject = specialistSubject;
-                    subjectData = handoff.subjectData;
-                    lessonTopic = handoff.matchedLesson || '';
-                }
             }
         }
 
@@ -3101,49 +2785,6 @@ const server = http.createServer(async (req, res) => {
                 knowledgeUpdater.scheduleBackgroundRefreshIfStale(grade, subject, getUpdaterHelpers());
             }
             let askResult;
-            if (guestConsultation) {
-                askResult = await askGeminiCli(cliEntry, {
-                    grade,
-                    subject: specialistSubject,
-                    mode: 'duvida',
-                    lessonTopic,
-                    trailStage: '',
-                    lessonStage: '',
-                    lessonStageTitle: '',
-                    learnerProfile,
-                    visionMode,
-                    explanationStyle,
-                    responseLength,
-                    question,
-                    history: history.slice(-4),
-                    gradeData,
-                    subjectData,
-                    studentId,
-                    handoffFromSubject: '',
-                    handoffFromTeacher: '',
-                    guestConsultation: true,
-                    hostSubject,
-                    hostTeacherName: hostTeacherObj.name,
-                    hostLessonTopic,
-                    allowDelegation: false
-                });
-                const specialistTeacherObj = teachers.getTeacherForSubject(specialistSubject);
-                delete askResult.delegateToSubject;
-                askResult.guestSpecialist = true;
-                askResult.guestSubject = specialistSubject;
-                askResult.hostSubject = hostSubject;
-                askResult.hostTeacherName = hostTeacherObj.name;
-                askResult.hostReturnMessage = buildHostReturnMessage(
-                    hostTeacherObj,
-                    hostSubject,
-                    hostLessonTopic,
-                    specialistTeacherObj,
-                    specialistSubject
-                );
-                askResult.detectedSubject = hostSubject;
-                askResult.detectedLessonTopic = hostLessonTopic || '';
-                askResult.switchedFromSubject = '';
-            } else {
                 askResult = await askGeminiCli(cliEntry, {
                     grade,
                     subject,
@@ -3169,7 +2810,28 @@ const server = http.createServer(async (req, res) => {
                     hostLessonTopic: '',
                     allowDelegation: !isAutoSubject && !(trailStage || lessonStage)
                 });
-                const delegatedName = (!isAutoSubject && !(trailStage || lessonStage)) ? (askResult.delegateToSubject || '') : '';
+                // O próprio professor diz, pelo sentido, se o estudante quer trocar de matéria ou só tirar uma dúvida de outra.
+                const pediuTroca = (permanentSwitchAllowed && !isAutoSubject)
+                    ? resolveGradeSubjectByName(grade, askResult.switchToSubject || '') : null;
+                delete askResult.switchToSubject;
+                if (pediuTroca) {
+                    handoffFromSubject = subject;
+                    handoffFromTeacher = teachers.getTeacherForSubject(subject).name;
+                    subject = pediuTroca.name;
+                    subjectData = pediuTroca;
+                    detectedSubject = subject;
+                    detectedLessonTopic = '';
+                    lessonTopic = '';
+                    askResult = await askGeminiCli(cliEntry, {
+                        grade, subject, mode, lessonTopic: '', trailStage: '', lessonStage: '', lessonStageTitle: '',
+                        learnerProfile, visionMode, explanationStyle, responseLength, question, history,
+                        gradeData, subjectData, studentId, handoffFromSubject, handoffFromTeacher,
+                        guestConsultation: false, hostSubject: '', hostTeacherName: '', hostLessonTopic: '',
+                        allowDelegation: false
+                    });
+                    delete askResult.switchToSubject;
+                }
+                const delegatedName = (!pediuTroca && !isAutoSubject && !(trailStage || lessonStage)) ? (askResult.delegateToSubject || '') : '';
                 const delegatedSubjectData = delegatedName
                     ? resolveGradeSubjectByName(grade, delegatedName)
                     : null;
@@ -3230,7 +2892,6 @@ const server = http.createServer(async (req, res) => {
                     askResult.detectedLessonTopic = detectedLessonTopic || lessonTopic || '';
                     askResult.switchedFromSubject = handoffFromSubject || '';
                 }
-            }
             try {
                 if (studentId && lessonTopic && !askResult.guestSpecialist) {
                     trailMemory.record(studentId, { grade, subject, lessonTopic, stage: lessonStage || trailStage, question: rawQuestion }, askResult);
@@ -3397,12 +3058,6 @@ const server = http.createServer(async (req, res) => {
         const rawVisionMode = typeof payload.visionMode === 'string' ? payload.visionMode.trim().toLowerCase() : '';
         const visionMode = VISION_MODES[rawVisionMode] ? rawVisionMode : 'cego';
 
-        const lockCheck = checkOutOfGradeRequest(grade, `${title} ${contextText}`, lessonTopic);
-        if (lockCheck.blocked) {
-            sendJson(res, 400, { error: lockCheck.reason });
-            return;
-        }
-
         const teacher = teachers.getTeacherForSubject(subject);
         let storyboard = null;
         if (rawScenes && rawScenes.length > 0) {
@@ -3475,13 +3130,23 @@ const server = http.createServer(async (req, res) => {
                         topic: lessonTopic || title,
                         title: storyboard.title
                     }, null, 2), 'utf8');
-                    const ytRes = await runPythonMediaGenerator(
+                    let ytRes = await runPythonMediaGenerator(
                         YOUTUBE_CLIPPER_PATH,
                         ytSpecPath,
                         outputPath,
                         'vídeo curto do YouTube',
                         28000
                     );
+                    const candidatos = (ytRes && ytRes.candidates) || [];
+                    const escolhido = candidatos.length
+                        ? await escolherVideoPeloModelo(grade, subject, lessonTopic || title, candidatos) : null;
+                    if (escolhido) {
+                        const spec = JSON.parse(fs.readFileSync(ytSpecPath, 'utf8'));
+                        fs.writeFileSync(ytSpecPath, JSON.stringify({ ...spec, chosen: escolhido }), 'utf8');
+                        ytRes = await runPythonMediaGenerator(
+                            YOUTUBE_CLIPPER_PATH, ytSpecPath, outputPath, 'vídeo curto do YouTube', 60000
+                        );
+                    }
                     if (ytRes && ytRes.ok && ytRes.matched && fs.existsSync(outputPath)) {
                         cleanupOldFiles(VIDEOS_DIR, '.mp4', 20);
                         const ytTitle = String(ytRes.youtubeTitle || storyboard.title).trim();
@@ -3658,12 +3323,6 @@ const server = http.createServer(async (req, res) => {
         const rawVisionMode = typeof payload.visionMode === 'string' ? payload.visionMode.trim().toLowerCase().replace('-', '_') : '';
         const visionMode = VISION_MODES[rawVisionMode] ? rawVisionMode : 'vidente';
 
-        const lockCheck = checkOutOfGradeRequest(grade, `${title} ${contextText} ${audioDescription}`, lessonTopic);
-        if (lockCheck.blocked) {
-            sendJson(res, 400, { error: lockCheck.reason });
-            return;
-        }
-
         const teacher = teachers.getTeacherForSubject(subject);
         const dica = [payload.diagramType, audioDescription,
             Array.isArray(payload.elements) ? JSON.stringify(payload.elements).slice(0, 800) : ''].filter(Boolean).join(' | ');
@@ -3684,11 +3343,6 @@ const server = http.createServer(async (req, res) => {
             const figTitle = sanitizePlainText(String(feita.title || title || lessonTopic)).replace(/\s+/g, ' ').trim().slice(0, 100);
             const longDesc = sanitizePlainText(String(feita.description || '')).replace(/\s+/g, ' ').trim();
             const altText = sanitizePlainText(String(feita.altText || figTitle)).replace(/\s+/g, ' ').trim().slice(0, 160);
-            const lockFig = checkOutOfGradeRequest(grade, `${figTitle} ${longDesc}`, lessonTopic);
-            if (lockFig.blocked) {
-                sendJson(res, 400, { error: lockFig.reason });
-                return;
-            }
             fs.writeFileSync(specPath, JSON.stringify({ figure: feita.figure }, null, 2), 'utf8');
             await runPythonMediaGenerator(IMAGE_SCRIPT_PATH, specPath, outputPath, 'a figura da aula');
             cleanupOldFiles(IMAGES_DIR, '.png', 30);
@@ -3787,8 +3441,6 @@ module.exports = {
     buildVideoStoryboardFromContext,
     buildStudentStdin,
     buildTrailStdin,
-    checkOutOfGradeRequest,
-    checkUnclearOrIncompleteInput,
     validateAndFilterTrailSteps,
     runGeminiCli,
     resolveGeminiEntry,

@@ -92,7 +92,7 @@ public class MainActivity extends Activity {
         "O Professor AI tem quatro abas de navegação: Aula, Trilha, Matérias e Ajustes. "
         + "Na aba Aula, você conversa por voz ao vivo ou por texto com o professor de cada matéria, com voz própria, exercícios e vídeos educativos, além do botão Pesquisar para rever aulas ou tirar dúvidas fora da trilha. "
         + "Na aba Trilha, fica sua sequência de estudos por matéria, concluindo uma matéria inteira antes de liberar a próxima. "
-        + "Na aba Matérias, você escolhe sua série e disciplina. "
+        + "Na aba Matérias, você escolhe sua série ou ano e a disciplina. "
         + "E na aba Ajustes, você personaliza estilo de explicação, tamanho das respostas, "
         + "vozes dos professores, paciência na escuta de voz, tamanho do texto, velocidade e tom da voz, alto contraste, conta Google e servidor.";
 
@@ -1238,7 +1238,7 @@ public class MainActivity extends Activity {
         ((LinearLayout.LayoutParams) hero.getLayoutParams()).setMargins(0, 0, 0, dp(8));
         badge(hero, "Reforço escolar");
         mainHeading = headingIn(hero, "Bem-vindo ao Professor AI");
-        textIn(hero, "Aulas passo a passo e dúvidas por voz ou texto nas matérias da sua série.", 15);
+        textIn(hero, "Aulas passo a passo e dúvidas por voz ou texto nas matérias da sua turma.", 15);
         TextView disclaimer = textIn(hero, UiAccessibilityHelper.WELCOME_DISCLAIMER, 14);
         disclaimer.setTypeface(null, android.graphics.Typeface.BOLD);
 
@@ -1983,7 +1983,7 @@ public class MainActivity extends Activity {
             });
         } else {
             textIn(trailCard,
-                "Monte uma trilha escolhendo as matérias do seu ano e o seu tempo diário. Você conclui uma matéria por vez em sequência, com revisões automáticas.",
+                "Monte uma trilha escolhendo as matérias da sua turma e o seu tempo diário. Você conclui uma matéria por vez em sequência, com revisões automáticas.",
                 15);
             if (!editingTrail) {
                 editingTrail = true;
@@ -2106,7 +2106,7 @@ public class MainActivity extends Activity {
         }
 
         badge(periodCard, SchoolCurriculum.GRADES[grade]);
-        secondaryTextIn(periodCard, "Matérias exclusivas deste ano escolar.", 14);
+        secondaryTextIn(periodCard, "Matérias exclusivas desta turma.", 14);
         buttonIn(periodCard, "Trocar período", false, () -> {
             choosingGrade = true;
             focusHeadingOnRender = true;
@@ -2278,7 +2278,7 @@ public class MainActivity extends Activity {
             headingIn(curriculumCard, "Outros conteúdos de " + SchoolCurriculum.GRADES[grade] + " (fora da trilha)");
             if (curriculumMatches.isEmpty()) {
                 secondaryTextIn(curriculumCard,
-                    "Nenhum conteúdo deste ano encontrado para \"" + searchQuery.trim() + "\".",
+                    "Nenhum conteúdo desta turma encontrado para \"" + searchQuery.trim() + "\".",
                     14);
             } else {
                 int cap = Math.min(curriculumMatches.size(), 8);
@@ -2316,7 +2316,7 @@ public class MainActivity extends Activity {
             : LessonHistoryStore.searchCurriculum(grade, searchQuery).size();
         int total = visitedCount + historyCount + curriculumCount;
         if (total == 0) {
-            return "Nenhum resultado encontrado nesta série.";
+            return "Nenhum resultado encontrado nesta turma.";
         }
         return total == 1
             ? "1 resultado encontrado dentro do seu ano escolar."
@@ -2579,7 +2579,7 @@ public class MainActivity extends Activity {
         LinearLayout apostilaSettingsCard = card(page);
         headingIn(apostilaSettingsCard, "Minha escola");
         buttonIn(apostilaSettingsCard, grade >= 0 && grade < SchoolCurriculum.GRADES.length
-            ? "Trocar de série (" + SchoolCurriculum.GRADES[grade] + ")" : "Escolher a série", false, () -> {
+            ? "Trocar de turma (" + SchoolCurriculum.GRADES[grade] + ")" : "Escolher série ou ano", false, () -> {
             if (loading) return;
             choosingGrade = true;
             switchToTab(Screen.TAB_SUBJECTS);
@@ -3764,13 +3764,13 @@ public class MainActivity extends Activity {
     private void handleClassroomVoiceTranscript(String spokenText, float lowestConf,
             boolean manualFinish, boolean wasLive) {
         String finalText = spokenText == null ? "" : spokenText.trim();
-        if (!pendingLowConfidenceText.isEmpty()
-                && GenerousVoiceSession.isAffirmativeConfirmation(finalText)) {
-            finalText = pendingLowConfidenceText;
+        if (!pendingLowConfidenceText.isEmpty() && !finalText.isEmpty()) {
+            // Se "sim", "não" ou a correção confirmam o que foi ouvido, quem entende é o modelo.
+            finalText = "Antes o app entendeu: " + pendingLowConfidenceText
+                + ". Você perguntou se era isso e respondi: " + finalText;
             pendingLowConfidenceText = "";
             lastHalfSpokenPromptedText = "";
-        } else if (!finalText.isEmpty()) {
-            pendingLowConfidenceText = "";
+            manualFinish = true;
         }
 
         if (finalText.isEmpty()) {
@@ -4234,9 +4234,8 @@ public class MainActivity extends Activity {
         }
         stopListeningTurnOnly();
         SchoolCurriculum.Subject currentSubject = SchoolCurriculum.subjectAt(grade, subject);
-        int localMatchedSubjectIndex = currentSubject == null
-            ? SchoolCurriculum.detectSubjectIndex(grade, messageText)
-            : subject;
+        // Sem matéria escolhida, quem identifica pelo sentido é o modelo, no servidor.
+        int localMatchedSubjectIndex = currentSubject == null ? -1 : subject;
         SchoolCurriculum.Subject initialSubject = SchoolCurriculum.subjectAt(grade, localMatchedSubjectIndex);
 
         stopAllVoicePlayback();
@@ -4385,6 +4384,11 @@ public class MainActivity extends Activity {
                 activeLessonSession.recordTeacherReply();
                 saveLessonSession();
             }
+        }
+        // A dificuldade é o professor (modelo) que percebe e sinaliza.
+        if ("revisar_dificuldade".equals(result.nextAction)) {
+            learnerProfile.recordDifficulty(result.detectedLessonTopic.isEmpty() ? lessonTopic : result.detectedLessonTopic);
+            saveLearnerProfile();
         }
         if (!result.learnerInsight.isEmpty()) {
             learnerProfile.recordTeacherInsight(result.learnerInsight);
@@ -5040,14 +5044,14 @@ public class MainActivity extends Activity {
         mainHeading = headingIn(headerCard, "Minha apostila da escola");
         if (currentSubject == null || gradeName.isEmpty()) {
             textIn(headerCard,
-                "Selecione sua série e sua matéria antes de enviar a apostila ou foto do caderno da sua escola.",
+                "Selecione sua turma e sua matéria antes de enviar a apostila ou foto do caderno da sua escola.",
                 16);
-            buttonIn(headerCard, "Escolher série e matéria", true, () -> switchToTab(Screen.TAB_SUBJECTS));
+            buttonIn(headerCard, "Escolher turma e matéria", true, () -> switchToTab(Screen.TAB_SUBJECTS));
             return;
         }
-        textIn(headerCard, "Série: " + gradeName + "\nMatéria: " + subjectName, 15);
+        textIn(headerCard, "Turma: " + gradeName + "\nMatéria: " + subjectName, 15);
         secondaryTextIn(headerCard,
-            "As apostilas enviadas aqui ficam separadas exclusivamente para você nesta matéria e série, sem misturar com outros alunos ou outros anos escolares.",
+            "As apostilas enviadas aqui ficam separadas exclusivamente para você nesta matéria e turma, sem misturar com outros alunos ou outros anos escolares.",
             13);
 
         // Card 1: Enviar apostila ou foto
@@ -5313,7 +5317,7 @@ public class MainActivity extends Activity {
         if (grade < 0 || grade >= SchoolCurriculum.GRADES.length || currentSubject == null) {
             runOnUiThread(() -> {
                 apostilasBusy = false;
-                setStatus("Selecione série e matéria antes de enviar a apostila.");
+                setStatus("Selecione turma e matéria antes de enviar a apostila.");
                 if (screen == Screen.APOSTILAS) render();
             });
             return;

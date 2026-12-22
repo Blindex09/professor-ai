@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Matemática (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Matemática (1º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Matemática na 1ª série do Ensino Médio em 2026 é regido pela Base Nacional Comum Curricular (BNCC), homologada pela Portaria MEC nº 1.570 de 2017, e pela Lei nº 14.945, de 31 de julho de 2024, que reestruturou a Política Nacional de Ensino Médio alterando a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996). A implementação obrigatória da Lei nº 14.945 começou em 2025 para a 1ª série e avançou em 2026 para a 2ª série.
+O ensino de Matemática no 1º ano do Ensino Médio em 2026 é regido pela Base Nacional Comum Curricular (BNCC), homologada pela Portaria MEC nº 1.570 de 2017, e pela Lei nº 14.945, de 31 de julho de 2024, que reestruturou a Política Nacional de Ensino Médio alterando a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394 de 1996). A implementação obrigatória da Lei nº 14.945 começou em 2025 para o 1º ano e avançou em 2026 para o 2º ano.
 
 Com a Lei nº 14.945 de 2024, a carga horária mínima total do Ensino Médio permaneceu em 3.000 horas nos três anos (pelo menos 1.000 horas anuais e 200 dias letivos), mas a Formação Geral Básica subiu do teto anterior de 1.800 horas para o mínimo de 2.400 horas (ou 2.100 horas no ensino técnico integrado). Isso devolveu espaço garantido e ampliado à Matemática na grade obrigatória de todos os estudantes, enquanto as 600 horas restantes ficam para os Itinerários Formativos de Aprofundamento.
 
-As habilidades da BNCC diretamente ligadas aos tópicos da 1ª série são:
+As habilidades da BNCC diretamente ligadas aos tópicos do 1º ano são:
 EM13MAT302: construir modelos empregando funções polinomiais de 1º ou 2º graus para resolver problemas em contextos diversos.
 EM13MAT303: interpretar e comparar situações de juros simples e juros compostos por meio de gráficos ou planilhas, destacando o crescimento linear ou exponencial.
 EM13MAT304: resolver e elaborar problemas com funções exponenciais, compreendendo a variação das grandezas envolvidas.

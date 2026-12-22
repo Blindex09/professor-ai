@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: Redação (2ª série do Ensino Médio)
+Skill de Atualização Contínua: Redação (2º ano do Ensino Médio)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Em 2026, o ensino de Redação na 2ª série do Ensino Médio segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP número 4, de 17 de dezembro de 2018, e passa pela implementação direta da Lei número 14.945, de 31 de julho de 2024, que reestruturou o Ensino Médio ao alterar a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei número 9.394 de 1996). Pela Lei 14.945 de 2024, a Formação Geral Básica foi ampliada de 1.800 horas para 2.400 horas nos três anos do Ensino Médio, dentro de um total mínimo de 3.000 horas, com aplicação obrigatória na 1ª série em 2025, na 2ª série em 2026 e na 3ª série em 2027. Isso fortaleceu a carga horária regular de Língua Portuguesa e Redação.
+Em 2026, o ensino de Redação no 2º ano do Ensino Médio segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP número 4, de 17 de dezembro de 2018, e passa pela implementação direta da Lei número 14.945, de 31 de julho de 2024, que reestruturou o Ensino Médio ao alterar a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei número 9.394 de 1996). Pela Lei 14.945 de 2024, a Formação Geral Básica foi ampliada de 1.800 horas para 2.400 horas nos três anos do Ensino Médio, dentro de um total mínimo de 3.000 horas, com aplicação obrigatória no 1º ano em 2025, no 2º ano em 2026 e no 3º ano em 2027. Isso fortaleceu a carga horária regular de Língua Portuguesa e Redação.
 
 No Programa Nacional do Livro e do Material Didático (PNLD 2026, ciclo 2026 a 2029), coordenado pelo MEC e pelo FNDE, o componente de Redação integra a área de Linguagens e suas Tecnologias junto com Língua Portuguesa e Arte, com foco no trabalho contextualizado de gêneros discursivos, leitura crítica e produção escrita formal.
 
-Na BNCC, as habilidades centrais para Redação na 2ª série do Ensino Médio são:
+Na BNCC, as habilidades centrais para Redação no 2º ano do Ensino Médio são:
 EM13LP01: relacionar o texto, na produção e na leitura, com suas condições de produção e seu contexto sócio-histórico de circulação.
 EM13LP02: estabelecer relações entre as partes do texto, considerando a construção composicional, o estilo do gênero e os recursos coesivos para garantir coerência, progressão temática e relações lógico-discursivas como tese e argumentos, causa e consequência, problema e solução.
 EM13LP04: estabelecer relações de interdiscursividade e intertextualidade para explicitar, sustentar e conferir consistência a posicionamentos, usando citações, alusões e paráfrases fundamentadas.

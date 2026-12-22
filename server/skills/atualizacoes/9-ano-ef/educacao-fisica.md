@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Educação Física (9º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Educação Física (9ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Educação Física no 9º ano do Ensino Fundamental é regida pela Base Nacional Comum Curricular, homologada pelas Resoluções CNE/CP número 2 de 2017 e número 4 de 2018, e pela Lei de Diretrizes e Bases da Educação Nacional. Na BNCC, a disciplina integra a Área de Linguagens, tratando as práticas corporais como manifestações culturais e não apenas como treino físico ou rendimento atlético.
+A Educação Física na 9ª série do Ensino Fundamental é regida pela Base Nacional Comum Curricular, homologada pelas Resoluções CNE/CP número 2 de 2017 e número 4 de 2018, e pela Lei de Diretrizes e Bases da Educação Nacional. Na BNCC, a disciplina integra a Área de Linguagens, tratando as práticas corporais como manifestações culturais e não apenas como treino físico ou rendimento atlético.
 
-Para o bloco do 8º e 9º ano, as habilidades oficiais da BNCC usam o prefixo EF89EF:
+Para o bloco da 8ª e 9ª série, as habilidades oficiais da BNCC usam o prefixo EF89EF:
 Esportes (EF89EF01 a EF89EF06): vivência de papéis (jogador, árbitro, técnico), aplicação de habilidades técnico-táticas, lógica interna, transformações históricas, doping, violência e mapeamento de espaços comunitários.
 Ginásticas e condicionamento físico (EF89EF07 a EF89EF09): programas de exercícios individualizados, crítica aos padrões históricos de beleza e desempenho na mídia e problematização do uso de substâncias para rendimento ou estética.
 Danças (EF89EF12 a EF89EF15): experimentação e recriação das danças de salão, apropriação de ritmo, espaço e gestos, e combate a estereótipos e preconceitos.

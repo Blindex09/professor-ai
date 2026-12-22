@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Física (1ª série do Ensino Médio)
+Skill de Atualização Contínua: Física (1º ano do Ensino Médio)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-A Lei nº 14.945, de 31 de julho de 2024, alterou a LDB (Lei nº 9.394/1996) e reestruturou o Ensino Médio brasileiro. A Formação Geral Básica passou de 1.800 para no mínimo 2.400 horas ao longo dos três anos, dentro de uma carga horária total mínima de 3.000 horas, garantindo a presença contínua da Física na área de Ciências da Natureza e suas Tecnologias. O cronograma oficial do MEC iniciou a implementação obrigatória na 1ª série em 2025, avançou para a 2ª série em 2026 e chegará à 3ª série em 2027. Portanto, em 2026, a 1ª série opera integralmente sob a nova regra.
+A Lei nº 14.945, de 31 de julho de 2024, alterou a LDB (Lei nº 9.394/1996) e reestruturou o Ensino Médio brasileiro. A Formação Geral Básica passou de 1.800 para no mínimo 2.400 horas ao longo dos três anos, dentro de uma carga horária total mínima de 3.000 horas, garantindo a presença contínua da Física na área de Ciências da Natureza e suas Tecnologias. O cronograma oficial do MEC iniciou a implementação obrigatória no 1º ano em 2025, avançou para o 2º ano em 2026 e chegará ao 3º ano em 2027. Portanto, em 2026, o 1º ano opera integralmente sob a nova regra.
 
-No PNLD 2026 (ciclo 2026 a 2029), os livros didáticos de Física são ofertados em coleções por área de conhecimento, preservando a identidade do componente curricular. Na BNCC, os conteúdos da 1ª série articulam-se principalmente às habilidades EM13CNT101 (analisar e representar transformações e conservações em sistemas com matéria, energia e movimento) e EM13CNT204 (elaborar explicações, previsões e cálculos sobre movimentos na Terra, no Sistema Solar e no Universo com base nas interações gravitacionais). Na Matriz de Referência do ENEM (INEP), destacam-se a Competência de Área 6 e as habilidades H20 (causas e efeitos dos movimentos) e H22 (produção, distribuição e uso de energia).
+No PNLD 2026 (ciclo 2026 a 2029), os livros didáticos de Física são ofertados em coleções por área de conhecimento, preservando a identidade do componente curricular. Na BNCC, os conteúdos do 1º ano articulam-se principalmente às habilidades EM13CNT101 (analisar e representar transformações e conservações em sistemas com matéria, energia e movimento) e EM13CNT204 (elaborar explicações, previsões e cálculos sobre movimentos na Terra, no Sistema Solar e no Universo com base nas interações gravitacionais). Na Matriz de Referência do ENEM (INEP), destacam-se a Competência de Área 6 e as habilidades H20 (causas e efeitos dos movimentos) e H22 (produção, distribuição e uso de energia).
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 

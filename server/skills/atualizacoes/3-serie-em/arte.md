@@ -1,17 +1,17 @@
-Skill de Atualização Contínua: Arte (3ª série do Ensino Médio)
+Skill de Atualização Contínua: Arte (3º ano do Ensino Médio)
 Atualizada em: 22/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-Na Base Nacional Comum Curricular (BNCC), Arte integra a área de Linguagens e suas Tecnologias. Para a 3ª série do Ensino Médio, as habilidades centrais de Arte pertencem à Competência Específica 6:
+Na Base Nacional Comum Curricular (BNCC), Arte integra a área de Linguagens e suas Tecnologias. Para o 3º ano do Ensino Médio, as habilidades centrais de Arte pertencem à Competência Específica 6:
 EM13LGG601: apropriar-se do patrimônio artístico de diferentes tempos e lugares, compreendendo sua diversidade e os processos de legitimação das manifestações artísticas na sociedade, com visão crítica e histórica.
 EM13LGG602: fruir e apreciar esteticamente diversas manifestações artísticas e culturais, locais e mundiais, participando delas para aguçar sensibilidade, imaginação e criatividade.
 EM13LGG603: expressar-se e atuar em processos de criação autorais individuais e coletivos nas diferentes linguagens artísticas (artes visuais, audiovisual, dança, música e teatro) e em suas intersecções, mobilizando referências estéticas, culturais, históricas, sociais e políticas.
 EM13LGG604: relacionar as práticas artísticas às diferentes dimensões da vida social, cultural, política e econômica e identificar o processo histórico de construção dessas práticas.
 
 Legislação vigente e mudanças recentes (2024 a 2026):
-A Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei nº 9.394/1996) e reestruturou o Ensino Médio, substituindo o modelo anterior da Lei nº 13.415/2017. A carga horária mínima total do Ensino Médio permanece em 3.000 horas nos três anos, mas a Formação Geral Básica (FGB) foi ampliada de 1.800 horas para 2.400 horas, enquanto os Itinerários Formativos passaram a ter 600 horas. A Arte foi explicitamente garantida como componente curricular obrigatório na Formação Geral Básica dentro da área de Linguagens e suas Tecnologias, assegurando espaço regular para todos os estudantes sem depender da escolha de itinerários. A implementação começou em 2025 para a 1ª série e segue de forma progressiva nas redes estaduais e privadas em 2026. A lei também veda a oferta de carga horária regular do Ensino Médio na modalidade a distância, salvo exceções regulamentadas.
+A Lei nº 14.945, de 31 de julho de 2024, alterou a Lei de Diretrizes e Bases da Educação Nacional (LDB, Lei nº 9.394/1996) e reestruturou o Ensino Médio, substituindo o modelo anterior da Lei nº 13.415/2017. A carga horária mínima total do Ensino Médio permanece em 3.000 horas nos três anos, mas a Formação Geral Básica (FGB) foi ampliada de 1.800 horas para 2.400 horas, enquanto os Itinerários Formativos passaram a ter 600 horas. A Arte foi explicitamente garantida como componente curricular obrigatório na Formação Geral Básica dentro da área de Linguagens e suas Tecnologias, assegurando espaço regular para todos os estudantes sem depender da escolha de itinerários. A implementação começou em 2025 para o 1º ano e segue de forma progressiva nas redes estaduais e privadas em 2026. A lei também veda a oferta de carga horária regular do Ensino Médio na modalidade a distância, salvo exceções regulamentadas.
 
 No ENEM (INEP), Arte é cobrada na prova de Linguagens, Códigos e suas Tecnologias, com forte presença de arte contemporânea, ressignificação de objetos, relação entre obra e espaço público, arte urbana e leitura de textos curatoriais.
 

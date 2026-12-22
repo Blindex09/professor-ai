@@ -1,14 +1,14 @@
-Skill de Atualização Contínua: História (7º ano do Ensino Fundamental)
+Skill de Atualização Contínua: História (7ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de História no 7º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e as Diretrizes Curriculares Nacionais para o Ensino Fundamental de 9 anos, definidas pela Resolução CNE/CEB nº 7, de 14 de dezembro de 2010. O ensino da história e cultura afro-brasileira e africana é obrigatório pela Lei nº 10.639, de 9 de janeiro de 2003, e o da história e cultura indígena pela Lei nº 11.645, de 10 de março de 2008, ambas integradas à Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996).
+O ensino de História na 7ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), homologada pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, e as Diretrizes Curriculares Nacionais para o Ensino Fundamental de 9 anos, definidas pela Resolução CNE/CEB nº 7, de 14 de dezembro de 2010. O ensino da história e cultura afro-brasileira e africana é obrigatório pela Lei nº 10.639, de 9 de janeiro de 2003, e o da história e cultura indígena pela Lei nº 11.645, de 10 de março de 2008, ambas integradas à Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996).
 
 No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), vigora em 2026 o ciclo plurianual do PNLD 2024 Anos Finais (2024 a 2027), que exige obras alinhadas à BNCC, com foco na leitura crítica de fontes históricas, diversidade étnico-racial e Temas Contemporâneos Transversais.
 
-As habilidades da BNCC para História no 7º ano vão de EF07HI01 a EF07HI17:
+As habilidades da BNCC para História na 7ª série vão de EF07HI01 a EF07HI17:
 EF07HI01: explicar o significado de modernidade e suas lógicas de inclusão e exclusão, com base em concepção europeia.
 EF07HI02: identificar conexões e interações entre sociedades do Novo Mundo, Europa, África e Ásia nas navegações pelos oceanos Atlântico, Índico e Pacífico.
 EF07HI03: identificar aspectos e processos das sociedades africanas e americanas antes da chegada dos europeus.

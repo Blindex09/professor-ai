@@ -1,12 +1,12 @@
-Skill de Atualização Contínua: Geografia (5º ano do Ensino Fundamental)
+Skill de Atualização Contínua: Geografia (5ª série do Ensino Fundamental)
 Atualizada em: 21/12/2026 , Ano letivo: 2026
 Referências consultadas: Pesquisa na web: MEC, BNCC, INEP, IBGE e fontes de referência
 
 1. Referências oficiais e mudanças recentes desta série e matéria
 
-O ensino de Geografia no 5º ano do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). No 5º ano, a BNCC organiza a Geografia em cinco unidades temáticas: O sujeito e seu lugar no mundo; Conexões e escalas; Mundo do trabalho; Formas de representação e pensamento espacial; Natureza, ambientes e qualidade de vida.
+O ensino de Geografia na 5ª série do Ensino Fundamental segue a Base Nacional Comum Curricular (BNCC), instituída pela Resolução CNE/CP nº 2, de 22 de dezembro de 2017, em consonância com a Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996). Na 5ª série, a BNCC organiza a Geografia em cinco unidades temáticas: O sujeito e seu lugar no mundo; Conexões e escalas; Mundo do trabalho; Formas de representação e pensamento espacial; Natureza, ambientes e qualidade de vida.
 
-As doze habilidades oficiais da BNCC para Geografia no 5º ano são:
+As doze habilidades oficiais da BNCC para Geografia na 5ª série são:
 EF05GE01: descrever e analisar dinâmicas populacionais na Unidade da Federação em que vive, relacionando migrações e condições de infraestrutura.
 EF05GE02: identificar diferenças étnico-raciais e étnico-culturais e desigualdades sociais entre grupos em diferentes territórios.
 EF05GE03: identificar as formas e funções das cidades e analisar mudanças sociais, econômicas e ambientais provocadas pelo seu crescimento.
@@ -20,7 +20,7 @@ EF05GE10: reconhecer e comparar atributos da qualidade ambiental e formas de pol
 EF05GE11: identificar e descrever problemas ambientais no entorno da escola e da residência, propondo soluções.
 EF05GE12: identificar órgãos do poder público e canais de participação social responsáveis por melhorias na qualidade de vida.
 
-No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), o Edital de Convocação nº 1/2025 - MEC/FNDE estruturou os materiais dos Anos Iniciais para o ciclo 2027-2030. Nele, o 5º ano integra a Categoria 2 (3º ao 5º ano), em que Geografia é componente curricular específico (livro reutilizável), acompanhado de Livro Regionalizado de História e Geografia. Em 2025 e 2026, a avaliação pedagógica das obras foi conduzida pelas comissões instituídas pela Portaria SEB/MEC nº 124/2025, com resultados prévios divulgados pela Portaria SEB/MEC nº 131, de 28 de maio de 2026.
+No âmbito do Programa Nacional do Livro e do Material Didático (PNLD), o Edital de Convocação nº 1/2025 - MEC/FNDE estruturou os materiais dos Anos Iniciais para o ciclo 2027-2030. Nele, a 5ª série integra a Categoria 2 (3º à 5ª série), em que Geografia é componente curricular específico (livro reutilizável), acompanhado de Livro Regionalizado de História e Geografia. Em 2025 e 2026, a avaliação pedagógica das obras foi conduzida pelas comissões instituídas pela Portaria SEB/MEC nº 124/2025, com resultados prévios divulgados pela Portaria SEB/MEC nº 131, de 28 de maio de 2026.
 
 2. Plano de ensino e conteúdo exato por tópico da grade
 
