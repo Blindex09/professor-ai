@@ -29,12 +29,17 @@ test('o prompt do professor de voz leva série, matéria, tema, perfil visual e 
 
     const baixa = agenteVoz.montarPrompt({ ...ctxBase, visionMode: 'baixa-visao' }, professor);
     assert.match(baixa, /baixa visão/i);
-    // acessibilidade e precisão valem para qualquer perfil, inclusive o vidente
+    // fala clara e precisão valem para qualquer perfil; a descrição de figuras segue o perfil visual
     const vidente = agenteVoz.montarPrompt({ ...ctxBase, visionMode: 'vidente' }, professor);
     for (const p of [prompt, baixa, vidente]) {
         assert.match(p, /ACESSIBILIDADE SEMPRE/);
         assert.match(p, /consultar_especialista/);
     }
+    assert.match(prompt, /Descreva em palavras qualquer figura/);
+    assert.match(baixa, /BEM conciso/);
+    assert.match(vidente, /não descreva imagens/);
+    assert.doesNotMatch(vidente, /Descreva em palavras/);
+    assert.match(agenteVoz.montarPrompt({ ...ctxBase, visionMode: 'baixa_visao' }, professor), /BEM conciso/);
 });
 
 test('matérias de cálculo usam o modelo maior na voz; as outras, o rápido', () => {

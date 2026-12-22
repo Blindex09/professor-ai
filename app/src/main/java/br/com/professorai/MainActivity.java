@@ -1662,7 +1662,8 @@ public class MainActivity extends Activity {
         copyBoardButton = buttonIn(boardCard, "Copiar resumo da lousa", false, this::copyBoardSummary);
 
         illustrationCard = card(boardDrawerContent);
-        badge(illustrationCard, "Esquema visual e audiodescrição");
+        final boolean semDescricao = visionModeIndex == UiAccessibilityHelper.VISION_MODE_SIGHTED;
+        badge(illustrationCard, semDescricao ? "Esquema visual" : "Esquema visual e audiodescrição");
         illustrationImageView = new ImageView(this);
         illustrationImageView.setAdjustViewBounds(true);
         illustrationImageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -1672,12 +1673,17 @@ public class MainActivity extends Activity {
         illustrationCard.addView(illustrationImageView, imgParams);
         illustrationCaptionView = textIn(illustrationCard, "", 14);
         illustrationCaptionView.setFocusable(true);
-        buttonIn(illustrationCard, "Ouvir audiodescrição do esquema", false, () -> {
+        Button ouvirDescricao = buttonIn(illustrationCard, "Ouvir audiodescrição do esquema", false, () -> {
             String desc = !currentImageDescription.isEmpty()
                 ? currentImageDescription
                 : suggestedImageDescription;
             speakTextWithTeacherVoice(desc);
         });
+        if (semDescricao) {
+            // Quem enxerga não precisa da descrição: fica só a figura.
+            ouvirDescricao.setVisibility(View.GONE);
+            illustrationCaptionView.setVisibility(View.GONE);
+        }
 
         toggleActionsDrawerButton = buttonIn(page, "Mais ações da aula", false, () -> {
             actionsDrawerExpanded = !actionsDrawerExpanded;
@@ -4424,7 +4430,9 @@ public class MainActivity extends Activity {
                     }
                     updateClassroomUi();
                     if (!automatic) {
-                        String msg = "Imagem educativa pronta com audiodescrição.";
+                        String msg = visionModeIndex == UiAccessibilityHelper.VISION_MODE_SIGHTED
+                            ? "Imagem educativa pronta."
+                            : "Imagem educativa pronta com audiodescrição.";
                         setStatus(msg);
                         if (autoRead) speakText(msg);
                     }
@@ -4587,7 +4595,8 @@ public class MainActivity extends Activity {
             }
             setStatus("Vídeo reiniciado.");
         });
-        buttonIn(playerCard, "Ouvir roteiro e audiodescrição", false, () -> {
+        final boolean comDescricao = visionModeIndex != UiAccessibilityHelper.VISION_MODE_SIGHTED;
+        buttonIn(playerCard, comDescricao ? "Ouvir roteiro e audiodescrição" : "Ouvir roteiro", false, () -> {
             if (videoView != null && videoView.isPlaying()) {
                 videoPausedByUser = true;
                 videoView.pause();
@@ -4600,7 +4609,7 @@ public class MainActivity extends Activity {
         buttonIn(playerCard, "Parar leitura", false, this::stopAllVoicePlayback);
 
         LinearLayout transcriptCard = card(page);
-        headingIn(transcriptCard, "Roteiro e audiodescrição");
+        headingIn(transcriptCard, comDescricao ? "Roteiro e audiodescrição" : "Roteiro");
         TextView transcriptView = textIn(transcriptCard,
             currentVideoTranscript.isEmpty() ? "Sem roteiro adicional." : currentVideoTranscript,
             16);
@@ -6008,7 +6017,8 @@ public class MainActivity extends Activity {
                     String captionText = (!currentImageTitle.isEmpty() ? currentImageTitle + "\n" : "") + caption;
                     String cleanCaption = captionText.trim();
                     illustrationCaptionView.setText(cleanCaption);
-                    illustrationCaptionView.setVisibility(cleanCaption.isEmpty() ? View.GONE : View.VISIBLE);
+                    illustrationCaptionView.setVisibility(cleanCaption.isEmpty()
+                        || visionModeIndex == UiAccessibilityHelper.VISION_MODE_SIGHTED ? View.GONE : View.VISIBLE);
                 }
             }
         }

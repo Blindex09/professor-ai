@@ -141,7 +141,7 @@ def render_figure_image(fig):
             size = int(num(item.get("size"), 28, 14, 72))
             f = font(bool(item.get("bold")), size)
             x, y = num(item.get("x")), num(item.get("y"))
-            anchor = {"center": "ma", "right": "ra"}.get(str(item.get("anchor") or "left"), "la")
+            anchor = {"center": "ms", "right": "rs"}.get(str(item.get("anchor") or "left"), "ls")   # y = linha de base, como no SVG
             ink = color(item.get("fill"), default_ink)
             for n, line in enumerate(text.split("\n")[:6]):
                 draw.text((x, y + n * (size + 6)), line, font=f, fill=ink, anchor=anchor)

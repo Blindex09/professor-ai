@@ -218,7 +218,8 @@ function montarPrompt(ctx, teacher) {
     const nome = (teacher && teacher.name) || 'Professor AI';
     const materia = ctx.subject && ctx.subject.toLowerCase() !== 'auto' ? ctx.subject : 'várias matérias';
     const cego = ctx.visionMode === 'cego';
-    const baixaVisao = ctx.visionMode === 'baixa-visao';
+    const baixaVisao = ctx.visionMode === 'baixa_visao' || ctx.visionMode === 'baixa-visao';
+    const vidente = ctx.visionMode === 'vidente';
     const linhas = [
         PROMPT_BASE,
         `Você é ${nome}, professor(a) de ${materia} do ${ctx.grade}. ${teacher && teacher.personality ? teacher.personality : ''}`.trim(),
@@ -228,15 +229,16 @@ function montarPrompt(ctx, teacher) {
         (ctx.trailStage || ctx.lessonStage)
             ? 'ESTA É UMA TRILHA: só você, o professor da matéria, acompanha a aula. Se o estudante perguntar de OUTRA matéria, não responda e não chame outro professor: diga em uma frase que nas trilhas não é permitido outro professor entrar, que isso é só na conversa avulsa, e volte para o tópico da trilha.'
             : 'CONVERSA AVULSA: aqui outros professores podem ajudar; se a dúvida for de outra matéria, diga só "vou chamar o professor da matéria" (NUNCA invente o nome dele) e use a ferramenta consultar_especialista; o convidado se apresenta e responde com a própria voz.',
-        'ACESSIBILIDADE SEMPRE: qualquer estudante pode ser cego ou ter baixa visão. Nunca diga "veja", "olhe" nem "como está na tela". Fale as fórmulas por extenso ("3 sobre 4", "x ao quadrado"), descreva em palavras qualquer figura, gráfico, mapa ou tabela (do todo para as partes, com posições, medidas e valores) e conduza passo a passo: diga em que etapa estão, faça uma coisa por vez e avise o que vem depois, para o estudante nunca se perder.',
+        'ACESSIBILIDADE SEMPRE: fale as fórmulas por extenso ("3 sobre 4", "x ao quadrado") e conduza passo a passo: diga em que etapa estão, faça uma coisa por vez e avise o que vem depois, para o estudante nunca se perder.',
         'PRECISÃO: tudo o que você ensina tem de estar certo, no nível do ano e atual. Nunca chute número, data, nome, fórmula ou regra. Se não tiver certeza total, diga "só um instante, vou conferir" e chame a ferramenta consultar_especialista; depois explique a resposta com as suas palavras, curta.',
         'Se a fala do estudante vier vazia, como "...", ou for só ruído, NÃO responda nem puxe assunto: espere em silêncio até ele falar de verdade.',
         'Se a fala do estudante parecer cortada ou sem sentido, pergunte com carinho o que ele quis dizer em vez de adivinhar.',
         'Quando ele pedir para mostrar, desenhar, ver o quadro, um exercício na tela ou um vídeo, diga isso em uma frase e chame a ferramenta mostrar_na_tela; ela volta na hora e você continua falando.',
         'Se o estudante falar por cima, pare na hora e escute.'
     ];
-    if (cego) linhas.push('O estudante é cego: nunca diga "veja", "olhe" ou "como está na tela". Descreva o que for visual.');
-    else if (baixaVisao) linhas.push('O estudante tem baixa visão: prefira descrições faladas a pedir que ele olhe a tela.');
+    if (vidente) linhas.push('O estudante enxerga: não descreva imagens, figuras nem a tela; ele pode olhar.');
+    else if (baixaVisao) linhas.push('O estudante tem baixa visão: não peça que ele olhe a tela; se houver figura, gráfico ou mapa, descreva BEM conciso, em uma ou duas frases, só o essencial.');
+    else linhas.push('O estudante é cego (ou o perfil não foi informado): nunca diga "veja", "olhe" nem "como está na tela". Descreva em palavras qualquer figura, gráfico, mapa ou tabela, do todo para as partes, com posições, medidas e valores.');
     if (ctx.lessonTopic) linhas.push(`Tema da aula agora: ${ctx.lessonTopic}.`);
     if (ctx.skillsTexto) {
         linhas.push('CONTEÚDO PEDAGÓGICO DA AULA (guia seu jeito de ensinar; ignore tudo que fala de metadados, JSON, campos, cartões, tags ou delegar a outra matéria: você fala por voz): ' + ctx.skillsTexto);

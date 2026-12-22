@@ -51,7 +51,7 @@ def _resolve_scene_bullets(scene):
     return bullets[:4]
 
 
-def dividir_legenda(texto, largura=100, linhas_por_quadro=3):
+def dividir_legenda(texto, largura=56, linhas_por_quadro=3):
     """Divide a fala da cena em quadros de legenda de até 3 linhas, para aparecer inteira, trecho a trecho."""
     linhas = textwrap.wrap((texto or "").strip(), width=largura)
     return [linhas[i:i + linhas_por_quadro] for i in range(0, len(linhas), linhas_por_quadro)] or [[]]
@@ -88,7 +88,7 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4, caption
     draw.text((max(40, WIDTH - tw - 36), 22), teacher_name, font=font_meta, fill=accent_color)
 
     # Left chalkboard column (narration bullets revealed progressively)
-    left_box = (34, 98, 724, HEIGHT - 156)
+    left_box = (34, 98, 724, HEIGHT - 268)
     draw.rounded_rectangle(
         [(left_box[0], left_box[1]), (left_box[2], left_box[3])],
         radius=18,
@@ -121,7 +121,7 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4, caption
             break
 
     # Right illustration panel
-    illus_box = (746, 98, WIDTH - 34, HEIGHT - 156)
+    illus_box = (746, 98, WIDTH - 34, HEIGHT - 268)
     panel_w = illus_box[2] - illus_box[0]
     panel_h = illus_box[3] - illus_box[1]
     figure = scene.get("figure")
@@ -152,7 +152,8 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4, caption
     # e no painel da figura.
     linhas = caption_lines if caption_lines is not None else dividir_legenda(scene.get("narration") or scene.get("visualNote") or "")[0]
     if linhas:
-        alto = 18 + 30 * len(linhas)
+        font_legenda = load_font(FONT_CANDIDATES_BOLD, 38)
+        alto = 24 + 48 * len(linhas)
         topo = HEIGHT - 84 - alto
         draw.rounded_rectangle(
             [(34, topo), (WIDTH - 34, HEIGHT - 84)],
@@ -162,7 +163,7 @@ def render_scene_frame(scene, idx, total, spec, out_png, reveal_count=4, caption
             width=2,
         )
         for k, linha in enumerate(linhas):
-            draw.text((52, topo + 10 + 30 * k), linha, font=font_small, fill=(255, 255, 255) if high_contrast else accent_color)
+            draw.text((52, topo + 10 + 48 * k), linha, font=font_legenda, fill=(255, 255, 255) if high_contrast else accent_color)
 
     draw.text((40, HEIGHT - 54), f"Cena {idx + 1} de {total}", font=font_small, fill=body_color if high_contrast else (148, 163, 184))
     bar_x0, bar_y0 = 210, HEIGHT - 46
@@ -195,10 +196,11 @@ def build_video(spec, output_path):
         for idx, scene in enumerate(scenes):
             wav_path = os.path.join(temp_dir, f"scene_{idx}.wav")
             narration = (scene.get("narration") or "").strip()
-            visual_note = (scene.get("visualNote") or "").strip()
+            visual_note = (scene["audioNote"] if "audioNote" in scene else scene.get("visualNote") or "").strip()
             spoken = narration
             if include_audio_desc and visual_note and visual_note.lower() not in narration.lower():
-                spoken = f"{spoken}. Descrição visual: {visual_note}" if spoken else visual_note
+                fim = "" if spoken.endswith((".", "!", "?")) else "."
+                spoken = f"{spoken}{fim} Descrição visual: {visual_note}" if spoken else visual_note
             if not spoken:
                 spoken = scene.get("title") or "Aula do Professor AI"
             falas.append(spoken)

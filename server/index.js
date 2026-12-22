@@ -92,9 +92,24 @@ const VALID_TRAIL_STAGES = new Set(['explicacao', 'pratica', 'exercicio', 'revis
 
 const VISION_MODES = {
     cego: 'Estudante cego (leitor de tela TalkBack e voz): descreva verbalmente qualquer esquema, gráfico, figura ou movimento em linguagem linear clara e gere audioDescription rica; nunca suponha que o aluno está vendo uma imagem.',
-    baixa_visao: 'Estudante com baixa visão: combine explicações curtas e claras com notas visuais objetivas de alto contraste e descrições verbais equivalentes.',
-    vidente: 'Estudante vidente: combine explicação clara com lousa visual organizada, sugestões de esquemas visuais (imageSuggestion) e vídeos educativos.'
+    baixa_visao: 'Estudante com baixa visão: combine explicações curtas e claras com notas visuais objetivas de alto contraste e descrições de imagens e esquemas BEM CONCISAS (uma ou duas frases, só o essencial).',
+    vidente: 'Estudante vidente: combine explicação clara com lousa visual organizada, sugestões de esquemas visuais (imageSuggestion) e vídeos educativos. Ele enxerga: NÃO descreva verbalmente imagens, figuras nem cores, e deixe audioDescription vazio.'
 };
+
+/** Descrição de imagem conforme o perfil: cego recebe completa, baixa visão só o essencial, quem enxerga não recebe. */
+function descricaoPorModo(texto, modo) {
+    const limpo = String(texto || '').replace(/\s+/g, ' ').trim();
+    if (modo === 'vidente') return '';
+    if (modo !== 'baixa_visao' || limpo.length <= 220) return limpo;
+    const frases = limpo.match(/[^.!?]+(?:[.!?](?!\s|$)[^.!?]*)*[.!?]*/g) || [limpo];
+    let curto = '';
+    for (const f of frases.slice(0, 2)) {
+        if (curto && (curto + f).length > 220) break;
+        curto += f;
+    }
+    curto = curto.trim();
+    return curto.length <= 220 ? curto : curto.slice(0, 217).replace(/\s+\S*$/, '') + '...';
+}
 
 const VALID_DIAGRAM_TYPES = new Set(['fluxo', 'comparacao', 'mapa_conceitual', 'esquema']);
 
@@ -992,7 +1007,7 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
                 title: imgTitle || (boardNotes ? boardNotes.title : 'Esquema da aula'),
                 diagramType,
                 elements: safeElements,
-                audioDescription: rawAudioDesc
+                audioDescription: descricaoPorModo(rawAudioDesc, contextInfo.visionMode)
             };
         }
     }
@@ -1041,7 +1056,7 @@ const FIGURA_SISTEMA = [
     '{"type":"arc","cx":0,"cy":0,"r":40,"start":0,"end":90,"stroke":"#..","strokeWidth":3} (graus, sentido horário a partir da direita)',
     '{"type":"line","x1":0,"y1":0,"x2":100,"y2":0,"stroke":"#..","strokeWidth":3,"arrow":true,"dash":false}',
     '{"type":"polygon","points":[[x,y],[x,y],[x,y]],"fill":"#..","stroke":"#.."} e {"type":"polyline","points":[[x,y],...],"stroke":"#..","strokeWidth":4} (use polyline com muitos pontos para curvas e gráficos)',
-    '{"type":"text","x":0,"y":0,"text":"texto","size":28,"bold":true,"anchor":"left|center|right","fill":"#.."} (use \n para quebrar linha; o texto NÃO quebra sozinho, então calcule a largura para caber)',
+    '{"type":"text","x":0,"y":0,"text":"texto","size":28,"bold":true,"anchor":"left|center|right","fill":"#.."} (y é a linha de base do texto, como no SVG: dentro de uma caixa, use y perto do centro da caixa + um terço do size; use \n para quebrar linha; o texto NÃO quebra sozinho, então calcule a largura para caber)',
     '',
     'REGRAS DA FIGURA:',
     '1. Ela precisa ensinar o ponto principal DESTA aula, com os valores, nomes, datas, medidas e relações do conteúdo real. Nada de figura decorativa, genérica ou de outro assunto.',
@@ -1054,7 +1069,7 @@ const FIGURA_SISTEMA = [
     '2. Ordem fixa: primeiro o que é a figura e a ideia principal em uma ou duas frases; depois percorra de cima para baixo e da esquerda para a direita, dizendo formas, cores, posições, rótulos, valores e como as partes se ligam (setas, proporções); por fim, diga o que o estudante deve concluir.',
     '3. Gráfico: diga os eixos, as unidades, a escala e liste os pontos (x e y) e se a curva cresce, decresce ou muda. Figura geométrica: vértices, medidas, ângulos e relações. Mapa ou linha do tempo: lugares ou datas na ordem. Esquema ou fluxo: cada etapa numerada, 1, 2, 3.',
     '4. Nunca escreva "como você vê" nem "veja ao lado". Fale em linguagem natural, em texto puro, sem Markdown, sem símbolos soltos (escreva "3 sobre 4", "x ao quadrado", "raiz quadrada de 16").',
-    '5. Tamanho: o que for preciso para entender, normalmente entre 600 e 1600 caracteres.',
+    '5. Tamanho conforme o perfil visual: estudante cego, o que for preciso para entender, normalmente entre 600 e 1600 caracteres; baixa visão, BEM concisa, uma ou duas frases entre 80 e 220 caracteres; vidente, uma frase só (não será mostrada).',
     '',
     'Se o estudante tem baixa visão: fundo #000000, traços e textos em branco e amarelo (#FFD600), strokeWidth 5 ou mais, textos de 32 pixels ou mais, no máximo 4 elementos.',
     'Se o estudante é cego: a figura continua sendo feita (ele pode estudar com alguém que enxerga), mas a descrição é a parte principal e deve ser a mais completa.'
@@ -1785,6 +1800,7 @@ async function askGeminiCli(cliEntry, requestContext) {
         fallbackPhase,
         requestContext.grade,
         {
+            visionMode: requestContext.visionMode,
             subject: requestContext.subject,
             lessonTopic: requestContext.lessonTopic,
             mode: requestContext.mode
@@ -3507,7 +3523,7 @@ const server = http.createServer(async (req, res) => {
                 elevenVoice: agenteVoz.escolherVoz(teacher),
                 includeAudioDescription: visionMode !== 'vidente',
                 highContrast: visionMode === 'baixa_visao',
-                scenes: storyboard.scenes
+                scenes: storyboard.scenes.map(sc => ({ ...sc, audioNote: descricaoPorModo(sc.visualNote, visionMode) }))
             }, null, 2), 'utf8');
 
             const genResult = await runPythonMediaGenerator(
@@ -3520,7 +3536,8 @@ const server = http.createServer(async (req, res) => {
 
             const transcriptLines = storyboard.scenes.map((sc, i) => {
                 const header = `Cena ${i + 1}: ${sc.title}`;
-                const desc = sc.visualNote ? `Descrição visual: ${sc.visualNote}` : '';
+                const nota = descricaoPorModo(sc.visualNote, visionMode);
+                const desc = nota ? `Descrição visual: ${nota}` : '';
                 return [header, sc.narration, desc].filter(Boolean).join('\n');
             });
 
@@ -3674,7 +3691,7 @@ const server = http.createServer(async (req, res) => {
                 teacherName: teacher.name,
                 diagramType: 'modelo',
                 altText,
-                audioDescription: longDesc
+                audioDescription: descricaoPorModo(longDesc, visionMode)
             });
         } catch (err) {
             sendJson(res, err.status || 500, {
