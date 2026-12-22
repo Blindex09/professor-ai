@@ -308,6 +308,7 @@ public class MainActivity extends Activity {
     private Button interruptTeacherButton;
     private Button finishVoiceButton;
     private TextView trailErrorView;
+    private final java.util.Map<String, String> foreignPhrases = new java.util.LinkedHashMap<>();
     /** Ditar e anexar: só na conversa; na trilha não aparecem. */
     private LinearLayout conversaExtrasRow;
     private Button searchVoiceButton;
@@ -2975,7 +2976,8 @@ public class MainActivity extends Activity {
         currentImageDescription = "";
         currentImageBitmap = null;
         activeImageRequestId++;
-        boardTitle = result.boardTitle;
+        rememberForeignPhrases(result.foreignPhrases);
+            boardTitle = result.boardTitle;
         boardPoints.clear();
         boardPoints.addAll(result.boardPoints);
         boardHighlight = result.boardHighlight;
@@ -4368,6 +4370,7 @@ public class MainActivity extends Activity {
             currentImageDescription = "";
             currentImageBitmap = null;
             activeImageRequestId++;
+            rememberForeignPhrases(result.foreignPhrases);
             boardTitle = result.boardTitle;
             boardPoints.clear();
             boardPoints.addAll(result.boardPoints);
@@ -5602,6 +5605,23 @@ public class MainActivity extends Activity {
         suggestedVideoScenesJson = "";
     }
 
+    private void rememberForeignPhrases(java.util.Map<String, String> phrases) {
+        foreignPhrases.putAll(phrases);
+    }
+
+    /** Marca o idioma de cada trecho para o leitor de tela trocar a pronúncia (WCAG 3.1.2). */
+    private CharSequence withLanguageSpans(String text) {
+        android.text.SpannableString out = new android.text.SpannableString(text);
+        for (java.util.Map.Entry<String, String> phrase : foreignPhrases.entrySet()) {
+            for (int at = text.indexOf(phrase.getKey()); at >= 0;
+                    at = text.indexOf(phrase.getKey(), at + phrase.getKey().length())) {
+                out.setSpan(new android.text.style.LocaleSpan(java.util.Locale.forLanguageTag(phrase.getValue())),
+                    at, at + phrase.getKey().length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        return out;
+    }
+
     private void appendHistory(String role, String text) {
         appendHistory(role, text, "");
     }
@@ -5869,7 +5889,7 @@ public class MainActivity extends Activity {
             }
             for (int p = 0; p < paragraphs.size(); p++) {
                 TextView pView = new TextView(this);
-                pView.setText(paragraphs.get(p));
+                pView.setText(withLanguageSpans(paragraphs.get(p)));
                 pView.setTextSize(scaledSp(16));
                 pView.setTextColor(palette.textPrimary);
                 pView.setLineSpacing(0f, 1.45f);

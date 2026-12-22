@@ -57,6 +57,8 @@ final class TutorClient {
         final String learnerInsight;
         final String imageSuggestionJson;
         final String imageAudioDescription;
+        /** Trechos em outro idioma marcados pelo modelo: texto -> código do idioma (WCAG 3.1.2). */
+        final java.util.Map<String, String> foreignPhrases = new java.util.LinkedHashMap<>();
         final String detectedSubject;
         final String detectedLessonTopic;
         final String switchedFromSubject;
@@ -779,7 +781,7 @@ final class TutorClient {
             String knowledgeStatus = freshObj != null ? freshObj.optString("status", "").trim() : "";
             String knowledgeUpdatedAt = freshObj != null ? freshObj.optString("updatedAt", "").trim() : "";
             int activeApostilasCount = freshObj != null ? freshObj.optInt("activeApostilasCount", 0) : 0;
-            return Result.successWithMeta(answer, teacherName, phaseLabel, nextAction,
+            Result parsed = Result.successWithMeta(answer, teacherName, phaseLabel, nextAction,
                 nextActionLabel, shouldAdvanceTrail, videoTitle, videoScenesJson,
                 boardTitle, boardPoints, boardHighlight, learnerInsight,
                 imageSuggestionJson, imageAudioDescription, detectedSubject,
@@ -787,6 +789,14 @@ final class TutorClient {
                 autoShowVideo, exerciseTitle, exercisePrompt, exerciseHint, exerciseOptions,
                 guestSpecialist, guestSubject, hostSubject, hostTeacherName, hostReturnMessage,
                 knowledgeStatus, knowledgeUpdatedAt, activeApostilasCount);
+            JSONArray foreign = classroomObj != null ? classroomObj.optJSONArray("foreignPhrases") : null;
+            for (int i = 0; foreign != null && i < foreign.length(); i++) {
+                JSONObject f = foreign.optJSONObject(i);
+                if (f == null) continue;
+                String phrase = sanitizePlainText(f.optString("text", "")).trim();
+                if (!phrase.isEmpty()) parsed.foreignPhrases.put(phrase, f.optString("lang", ""));
+            }
+            return parsed;
         } catch (JSONException error) {
             return Result.failure("Resposta inválida recebida do servidor.");
         }

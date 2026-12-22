@@ -1026,10 +1026,16 @@ function parseProfessorMeta(rawText, fallbackPhase, grade, contextInfo = {}) {
         }
     }
 
+    const foreignPhrases = (metaObj && Array.isArray(metaObj.foreignPhrases) ? metaObj.foreignPhrases : [])
+        .map(f => ({ text: sanitizePlainText(String((f && f.text) || '')).trim().slice(0, 200), lang: String((f && f.lang) || '').trim() }))
+        .filter(f => f.text && /^[a-z]{2,3}(-[A-Za-z0-9]{2,4})?$/.test(f.lang))
+        .slice(0, 30);
+
     return {
         text: cleanText,
         delegateToSubject,
         classroom: {
+            foreignPhrases,
             phase,
             phaseLabel: CLASSROOM_PHASE_LABELS[phase],
             nextAction,
@@ -1374,6 +1380,7 @@ function buildStudentStdin({ trailMemoryText, grade, subject, mode, lessonTopic,
         lines.push('- Os valores de phase são: acolhimento, retomada, explicacao, pratica, exercicio, revisao ou fechamento.');
         lines.push('- Os valores de nextAction são: continuar_explicacao, fazer_pergunta, propor_exercicio, corrigir_resposta, revisar_dificuldade, concluir_etapa ou exibir_video.');
         lines.push('- Para mostrar um exercício automático interativo na tela (sem esperar o aluno clicar), preencha exerciseCard com {"title":"Desafio rápido","prompt":"Enunciado claro do exercício","options":["A) opção 1","B) opção 2","C) opção 3"],"hint":"Dica curta sem dar a resposta"} (ou null quando não estiver propondo exercício nesse turno).');
+        lines.push('- Se a resposta tiver palavra ou frase em outro idioma (inglês, espanhol etc.), acrescente nos metadados "foreignPhrases":[{"text":"trecho exatamente como aparece na resposta","lang":"en-US"}] para o leitor de tela pronunciar certo; sem outro idioma, omita.');
         lines.push('- Os valores de diagramType em imageSuggestion são: fluxo, comparacao, mapa_conceitual ou esquema (deixe imageSuggestion null somente se não ajudar).');
         lines.push('- Quando um mini-vídeo curto enriquecer o meio da aula sem o aluno precisar clicar, avise na sua fala ("Vou passar um vídeo rapidinho agora na tela para deixar mais claro") e preencha videoSuggestion com {"title":"Título curto","autoPlay":true,"scenes":[{"title":"Cena 1","narration":"Narração falada","visualNote":"Descrição visual acessível"}]} junto com nextAction "exibir_video"; caso contrário deixe null.');
     }
